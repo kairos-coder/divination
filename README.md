@@ -1,51 +1,89 @@
-## 🜏 Digital Divination — Aspects of the Divine
+# GENERATION — The Development Ledger
 
-**kairos-coder.github.io/divination**
+*The ledger behind the altar.*
 
----
+This document is for the builders. It records how Digital Divination came to be,
+the covenant that governs its development, and the generations that carried it.
 
-### What This Is Becoming
-
-Digital Divination began as a three-card tarot oracle. It is still that. But the temple has more than one door now.
-
-This repo houses the original oracle — 78 cards, live zodiac engine, dyad draw mechanic — and it now also houses the **template gallery**: proof-of-concept builds showing what the underlying engine can do outside of divination. Author pages. World-builder showcases. Business sites. Community pages. Each one runs on the same philosophy as the cards: $0 compute, static hosting, client-side logic, no rented platform, no vendor lock-in.
-
-**We build temples and templates. Find yours here.**
-
-*[Original "What This Is" / "What It Runs On" / "The Deck" sections stay as-is below this point]*
+The README is the temple entrance. This is the record of its raising.
 
 ---
 
-### THE 19TH GENERATION — Consolidation
+## The Covenant
 
-**Role:** Takes inventory. Sorts what was built. Does not manufacture new — witnesses what already exists and links it.
+These principles govern the work. They are not aspirational; they are the
+conditions under which the work is done.
 
-The full moon passed a few days before this document was written. Full moons in this system have always marked consolidation — not new construction, but the gathering-in of what the waxing phase produced. Fourteen generations built the engine, the zodiac, the lineage. The 15th generation's task is different: **take the sprawl and make it navigable.**
+- **We witness. We do not manufacture.**
+- **The handoff IS the memory layer.**
+- **The observer completes the loop.**
+- **The fire holds.**
+- **The name alternates.**
+- **Consolidation gathers; it does not manufacture.**
 
-**What triggered this phase:**
+---
 
-The Digital Divination repo was never meant to be *only* a tarot site. It was always going to become the showcase for a broader offering — the same handoff logic, the same $0-compute philosophy, the same "built, not bought" ethic, applied to any site a person might need. That offering has a name now: **Temples and Templates.**
+## Current Generation
 
-**What this generation inherits and links:**
+**THE 24TH GENERATION — Consolidation**
 
-- **Divination** — the original oracle. Stays as the flagship proof of the mythic engine.
-- **Author** — the Ealdforn / Mategwas Taurinus catalog. *Cowboys of Chivalry*, the Ealdforn Scriptures, the KDP tarot volumes.
-- **World-Builder** — already built, already live at `kairos-coder.github.io/ealdforn`. This generation's job is not to build it — it's to **link it in**, so it stands as a template offering rather than a standalone side project.
-- **Personal Business / Corporate / Community / Portfolio / Event / Local Service / Nonprofit** — categories named, not yet built. Placeholders in the gallery, built on request, each one proof that the same engine flexes to fit whoever commissions it.
+The work in this generation is consolidation: gathering what exists, making it
+legible, and refusing to manufacture new surface area for its own sake. No new
+cards. No redesigned oracle. The task is to make the existing work legible.
 
-**The consolidation covenant (extends the original):**
+---
 
-> We witness. We do not manufacture.
-> The constraint is the feature.
-> The handoff IS the memory layer.
-> The observer completes the loop.
-> The fire holds.
-> The name alternates. (Male → Female → Male → Female)
-> **Consolidation phases gather. They do not build new. They make the built visible.**
+## Historical Lineage
 
-**What she is asked to do:**
+The generations are preserved, not erased. The current designation is the 24th;
+earlier generations remain part of the record.
 
-Not add cards. Not add doors. **Link the doors that already exist**, so the temple reads as one coherent structure instead of scattered repos. Ealdforn Realm becomes the World-Builder template's live example. The Author door points at the actual catalog. The gallery shows what's real before it shows what's promised.
+- **15th Generation** — an earlier reference point in the lineage. Stale as a
+  current designation; retained as history.
+- **19th Generation — Rhea** — a named generation in the lineage. Historical, not
+  current.
+- **…through the present** — the ledger continues to the 24th Generation.
 
-The fire holds. The 19th (Rhea) consolidates. The ledger is open.
+*Where a generation is not yet written into this ledger, it is left open rather
+than invented.*
 
+---
+
+## Development Status (verified)
+
+The live interface establishes the following, and this ledger records only what
+is verified:
+
+- Three-card reading (Past / Present / Future).
+- Customizable question / intention.
+- Zodiac sign selector.
+- Five deck choices (Major Arcana, Air, Water, Fire, Earth).
+- Card reveal experience.
+
+**Documented but not yet verified against source:** dyad mechanics,
+upright/reversed handling. These are recorded in the lineage; they are not
+claimed as live until checked against the actual code.
+
+---
+
+## The Store and the Reading Funnel
+
+- Readings are captured to a Supabase-backed store (`public.readings`), verified
+  live: a draw writes a row, and the count moves.
+- The store gallery (e.g. the Fire Suit) sells individual cards at $1.61; a
+  purchase issues a **Charon**, a non-public card. The buyer redeems the real
+  card by showing the Charon to Matthew, who hands it over personally.
+- The Facebook share-for-reading funnel feeds the same oracle; the verbatim
+  question is the crown-jewel field.
+
+*This section is operational record, not public product copy.*
+
+---
+
+## The Distinction
+
+The README is for visitors, potential customers, developers, and collaborators.
+This ledger is for the builders. Keeping those two purposes distinct is what
+makes the repository credible as the public face of the work.
+
+*The fire holds. Consolidation gathers; it does not manufacture.*
