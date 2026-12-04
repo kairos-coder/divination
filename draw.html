@@ -478,11 +478,6 @@ nav {
   }
 }
 </style>
-
-<style>
-.charon-link { display:block; margin-top:10px; text-align:center; color:#e8c060; border:1px solid #8a6020; padding:8px 10px; text-decoration:none; letter-spacing:.04em; background:rgba(200,148,58,.08); }
-.charon-link:hover { background:rgba(200,148,58,.2); }
-</style>
 </head>
 <body>
 
@@ -858,94 +853,7 @@ const App = (() => {
     reset();
   }
 
-  async const STRIPE_LINKS = {
- "major_19": "https://buy.stripe.com/28E8wPfnKd25doQ76U2Ji01",
- "major_05": "https://buy.stripe.com/dRmfZhejGgeh98Abna2Ji02",
- "major_11": "https://buy.stripe.com/dRm14ncbybY1acEezm2Ji03",
- "major_00": "https://buy.stripe.com/fZuaEX1wUbY1ckM4YM2Ji06",
- "major_01": "https://buy.stripe.com/4gM3cv5Na2nr3Ogdvi2Ji07",
- "major_02": "https://buy.stripe.com/bJecN5b7u2nrfwYaj62Ji08",
- "major_03": "https://buy.stripe.com/9B6cN5ejGd252Kc8aY2Ji09",
- "major_04": "https://buy.stripe.com/9B68wP0sQ4vzbgI9f22Ji0a",
- "major_06": "https://buy.stripe.com/9B69AT3F23rvesU9f22Ji0b",
- "major_07": "https://buy.stripe.com/3cI8wPdfCgeh5Wo4YM2Ji0c",
- "major_08": "https://buy.stripe.com/bJe3cvdfC6DHckM62Q2Ji0d",
- "major_09": "https://buy.stripe.com/aFa00j5Nad2584wbna2Ji0e",
- "major_10": "https://buy.stripe.com/7sY9ATdfCfadacE3UI2Ji0f",
- "major_12": "https://buy.stripe.com/14A9ATb7ud25ckMbna2Ji0g",
- "major_13": "https://buy.stripe.com/eVq8wPcbybY198A62Q2Ji0h",
- "major_14": "https://buy.stripe.com/aFa5kDa3q4vz2Kc76U2Ji0i",
- "major_15": "https://buy.stripe.com/00w6oH7Vi2nr70s4YM2Ji0j",
- "major_16": "https://buy.stripe.com/3cI4gz4J6d2570s1MA2Ji0k",
- "major_17": "https://buy.stripe.com/7sY9AT1wUbY1ckMdvi2Ji0l",
- "major_18": "https://buy.stripe.com/00waEX7Vi5zD2Kcezm2Ji0m",
- "major_20": "https://buy.stripe.com/5kQcN56Re6DH1G876U2Ji0n",
- "major_21": "https://buy.stripe.com/cNidR93F2aTXfwY4YM2Ji0o",
- "fire_ace": "https://buy.stripe.com/6oU14n2AY2nr98A62Q2Ji0p",
- "fire_02": "https://buy.stripe.com/fZufZh7Vi8LPacEgHu2Ji0q",
- "fire_03": "https://buy.stripe.com/7sY8wPa3q7HLgB2dvi2Ji0r",
- "fire_04": "https://buy.stripe.com/14AfZhgrO2nrdoQ1MA2Ji0s",
- "fire_05": "https://buy.stripe.com/6oU3cvejGe6998Advi2Ji0t",
- "fire_06": "https://buy.stripe.com/fZu7sLfnK7HLfwYfDq2Ji0u",
- "fire_07": "https://buy.stripe.com/4gM14nfnKfad3Ogezm2Ji0v",
- "fire_08": "https://buy.stripe.com/9B6eVd5Na2nresUbna2Ji0w",
- "fire_09": "https://buy.stripe.com/fZu5kDgrOgehckMaj62Ji0x",
- "fire_10": "https://buy.stripe.com/cNieVd6Re6DH2Kccre2Ji0y",
- "fire_page": "https://buy.stripe.com/fZu00j7Vi9PT98A8aY2Ji0z",
- "fire_knight": "https://buy.stripe.com/4gMeVd4J6e69bgI9f22Ji0A",
- "fire_queen": "https://buy.stripe.com/aFaaEXejG4vz2Kc9f22Ji0B",
- "fire_king": "https://buy.stripe.com/cNifZhgrOgeh3OggHu2Ji0C",
- "earth_ace": "https://buy.stripe.com/5kQ28r7Vi5zD3Og0Iw2Ji0D",
- "earth_02": "https://buy.stripe.com/28E5kD8Zm7HLacEgHu2Ji0E",
- "earth_03": "https://buy.stripe.com/fZu6oH1wU0fj4Sk9f22Ji0F",
- "earth_04": "https://buy.stripe.com/aFaeVdfnK5zD5Wo62Q2Ji0G",
- "earth_05": "https://buy.stripe.com/bJe8wP6Refad70s4YM2Ji0H",
- "earth_06": "https://buy.stripe.com/00w9AT7ViaTX84w62Q2Ji0I",
- "earth_07": "https://buy.stripe.com/fZufZhfnK3rv4Skdvi2Ji0J",
- "earth_08": "https://buy.stripe.com/5kQ3cv3F23rv5Wo76U2Ji0K",
- "earth_09": "https://buy.stripe.com/fZudR9a3qgeh1G862Q2Ji0L",
- "earth_10": "https://buy.stripe.com/8x26oHb7u3rv1G876U2Ji0M",
- "earth_page": "https://buy.stripe.com/3cIaEX8Zm3rv3Og2QE2Ji0N",
- "earth_knight": "https://buy.stripe.com/14A5kD0sQ1jn3Og3UI2Ji0O",
- "earth_queen": "https://buy.stripe.com/fZueVd4J67HL1G876U2Ji0P",
- "earth_king": "https://buy.stripe.com/bJe00j2AY1jn0C476U2Ji0Q",
- "water_ace": "https://buy.stripe.com/9B66oH4J60fj1G88aY2Ji0R",
- "water_02": "https://buy.stripe.com/8x2aEX5NabY12Kc3UI2Ji0S",
- "water_03": "https://buy.stripe.com/4gM5kDcby1jndoQ8aY2Ji0T",
- "water_04": "https://buy.stripe.com/9B6cN51wUe69acEfDq2Ji0U",
- "water_05": "https://buy.stripe.com/bJe4gzgrO7HLfwYezm2Ji0W",
- "water_06": "https://buy.stripe.com/8x27sL2AY2nresU0Iw2Ji0X",
- "water_07": "https://buy.stripe.com/fZu8wP0sQ8LPgB28aY2Ji0Y",
- "water_08": "https://buy.stripe.com/14AfZhcby0fj84wfDq2Ji0Z",
- "water_09": "https://buy.stripe.com/cNi5kDdfC6DH1G8fDq2Ji10",
- "water_10": "https://buy.stripe.com/6oUeVd8Zm2nrgB20Iw2Ji11",
- "water_page": "https://buy.stripe.com/eVqdR96Re5zDdoQezm2Ji12",
- "water_knight": "https://buy.stripe.com/3cIbJ1b7u5zDacEcre2Ji13",
- "water_queen": "https://buy.stripe.com/bJebJ12AY0fjdoQ0Iw2Ji14",
- "water_king": "https://buy.stripe.com/3cI28rgrOfadesUgHu2Ji15",
- "air_ace": "https://buy.stripe.com/bJecN56Re1jnbgIezm2Ji16",
- "air_02": "https://buy.stripe.com/28EdR92AY0fj3Ogcre2Ji17",
- "air_03": "https://buy.stripe.com/7sYfZh3F2e6970s0Iw2Ji18",
- "air_04": "https://buy.stripe.com/8x214n2AY9PT98Aezm2Ji19",
- "air_05": "https://buy.stripe.com/dRm6oH5Na8LPfwY0Iw2Ji1a",
- "air_06": "https://buy.stripe.com/7sYdR92AYaTX1G84YM2Ji1b",
- "air_07": "https://buy.stripe.com/00w9AT4J6aTX5Wo3UI2Ji1c",
- "air_08": "https://buy.stripe.com/14A9ATgrOd254Sk76U2Ji1d",
- "air_09": "https://buy.stripe.com/9B69AT4J68LP4Sk1MA2Ji1e",
- "air_10": "https://buy.stripe.com/8x228rdfC8LPesUaj62Ji1f",
- "air_page": "https://buy.stripe.com/4gMbJ14J66DH3Og1MA2Ji1g",
- "air_knight": "https://buy.stripe.com/eVq8wPgrOfad2KcgHu2Ji1h",
- "air_queen": "https://buy.stripe.com/3cI8wPcby5zD2Kc1MA2Ji1i",
- "air_king": "https://buy.stripe.com/eVqeVdcbygeh1G8aj62Ji1j",
- "major_hidden": "https://buy.stripe.com/6oU9ATgrO2nrdoQ1MA2Ji1k"
-};
-
-function charonLink(card) {
-  const url = STRIPE_LINKS[card.id] || 'https://buy.stripe.com/eVq8wPfnKaTX98A9f22Ji00';
-  return '<a class="charon-link" href="' + url + '" target="_blank" rel="noopener">\u{1F711} Carry this card \u2014 its Charon \u00B7 $1.61</a>';
-}
-
-function reveal() {
+  async function reveal() {
     const btn = document.getElementById('revealBtn');
     const originalText = btn.textContent;
     btn.disabled = true;
@@ -983,9 +891,9 @@ function reveal() {
 
       currentReading = { past, present, future, question, period, birthSign };
 
-      document.getElementById('frontPast').innerHTML    = Divine.renderCard(past,    'past')    + charonLink(past);
-      document.getElementById('frontPresent').innerHTML = Divine.renderCard(present, 'present') + charonLink(present);
-      document.getElementById('frontFuture').innerHTML  = Divine.renderCard(future,  'future')  + charonLink(future);
+      document.getElementById('frontPast').innerHTML    = Divine.renderCard(past,    'past');
+      document.getElementById('frontPresent').innerHTML = Divine.renderCard(present, 'present');
+      document.getElementById('frontFuture').innerHTML  = Divine.renderCard(future,  'future');
 
       const cardPast    = document.getElementById('cardPast');
       const cardPresent = document.getElementById('cardPresent');
