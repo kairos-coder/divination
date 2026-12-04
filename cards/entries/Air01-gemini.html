@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ace of Air — Thoth · Digital Divination</title>
+<style>
+:root{--bg:#08090c;--surface:#10131a;--surface-2:#151923;--ink:#e9e1cf;--parchment:#d6cbb4;--muted:#9b9282;--gold:#e5b254;--gold-bright:#f6cb73;--air:#8fb6c9;--line:rgba(229,178,84,.18);--shadow:0 22px 54px rgba(0,0,0,.65)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink)}
+body{font:16px/1.72 Georgia,"Times New Roman",serif;min-height:100vh;background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(229,178,84,.11),transparent 70%),radial-gradient(ellipse 70% 55% at 85% 24%,rgba(143,182,201,.06),transparent 65%),linear-gradient(180deg,#08090c 0%,#0b0e14 55%,#07080b 100%);position:relative;overflow-x:hidden;padding:1.25rem 1rem 3.5rem}
+.lantern-breath{position:fixed;inset:-15%;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 22%,rgba(229,178,84,.08),rgba(229,178,84,.02) 38%,transparent 68%);animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+.page{position:relative;z-index:1;max-width:29rem;margin:0 auto}
+.card-frame{position:relative;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:14px;padding:.75rem;box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.02) inset;margin-bottom:1.5rem}
+.card-frame::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;box-shadow:0 0 34px rgba(229,178,84,.09);animation:halo 7s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
+.card-frame img{display:block;width:100%;height:auto;border-radius:9px;background:#0c0f15;border:1px solid rgba(233,225,207,.08)}
+.identity{text-align:center;margin-bottom:1.2rem}
+.eyebrow{font:11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.45rem}
+h1{font-size:1.85rem;line-height:1.18;font-weight:normal;color:#f5efe2;letter-spacing:.01em}
+.figure-line{margin-top:.3rem;font-size:1.08rem;font-style:italic;color:var(--parchment)}
+.meta{margin-top:.7rem;font:12px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.meta span{color:var(--air)}
+.keywords{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:1.75rem}
+.kw{font:12px/1.2 system-ui,-apple-system,sans-serif;color:var(--parchment);background:rgba(233,225,207,.04);border:1px solid rgba(233,225,207,.13);border-radius:999px;padding:.34rem .7rem;letter-spacing:.02em}
+section{background:rgba(16,19,26,.76);border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.25rem;margin-bottom:1.1rem;backdrop-filter:blur(4px)}
+h2{font:11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;padding-bottom:.45rem;border-bottom:1px solid rgba(229,178,84,.13)}
+.story p{color:var(--parchment);margin-bottom:.85rem}
+.story p:last-child{margin-bottom:0}
+.reading p{color:var(--ink)}
+.cta-wrap{margin:1.55rem 0 1.35rem}
+.charon-btn{display:block;width:100%;text-align:center;text-decoration:none;background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#110d06;font:600 15px/1.25 system-ui,-apple-system,sans-serif;letter-spacing:.04em;padding:1rem 1.25rem;border-radius:10px;border:1px solid rgba(255,244,214,.45);box-shadow:0 10px 28px rgba(229,178,84,.24),0 0 0 1px rgba(0,0,0,.35) inset;transition:transform .16s ease,box-shadow .2s ease,filter .2s ease}
+.charon-btn:hover{filter:brightness(1.04);box-shadow:0 14px 34px rgba(229,178,84,.36)}
+.charon-btn:active{transform:scale(.99)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.door{display:block;text-align:center;text-decoration:none;color:var(--parchment);background:rgba(16,19,26,.85);border:1px solid rgba(233,225,207,.16);border-radius:9px;padding:.78rem .85rem;font:13px/1.3 system-ui,-apple-system,sans-serif;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.door:hover{border-color:var(--gold);color:var(--gold-bright);background:rgba(229,178,84,.06)}
+@media (min-width:600px){body{padding:2rem 1.25rem 4rem}h1{font-size:2.05rem}section{padding:1.35rem 1.45rem}}
+</style>
+</head>
+<body>
+<div class="lantern-breath" aria-hidden="true"></div>
+<main class="page">
+  <div class="card-frame">
+    <img src="../../data/images/minor/air/air_ace.png" alt="Ace of Air — Thoth">
+  </div>
+  <header class="identity">
+    <div class="eyebrow">Ruled by Hermes</div>
+    <h1>Ace of Air</h1>
+    <div class="figure-line">Thoth</div>
+    <div class="meta">Egyptian · <span>Air</span> · Ace</div>
+  </header>
+  <div class="keywords" aria-label="Keywords">
+    <span class="kw">the leak</span>
+    <span class="kw">hidden knowledge</span>
+    <span class="kw">revelation</span>
+    <span class="kw">the first word</span>
+    <span class="kw">writing</span>
+  </div>
+  <section class="story">
+    <h2>THE STORY</h2>
+    <p>Before the first stone of Hermopolis was squared, Thoth kept his ledger on reed-stem and black soot, writing only what the moon allowed to be seen. The pharaohs of the inner court wanted a closed room—one decree stamped in wax, one name left off the roll.</p>
+    <p>At midnight an ibis landed on the temple sill with a single strip of papyrus tied to its leg. No guard saw the scribe cross the courtyard, yet by morning every washerman along the canal knew the true tally of the granary.</p>
+    <p>Thoth did not argue with the seal. He dipped his reed once more, named the thing plainly, and left the ink to dry in the open air.</p>
+  </section>
+  <section class="reading">
+    <h2>UPRIGHT</h2>
+    <p>Thoth, ibis-headed god of writing, records every word, every deed, every secret. He invented language and gave it to humanity. The Ace of Air is the leak — the truth that breaks containment, the document that changes everything. Information wants to be free. Thoth knew this before the first word was written.</p>
+  </section>
+  <section class="reading">
+    <h2>REVERSED</h2>
+    <p>The record sealed. Thoth's scroll hidden. The leak that was planted, not real. Verify before you amplify. Even the god of writing can forge a document.</p>
+  </section>
+  <div class="cta-wrap">
+    <a class="charon-btn" href="https://buy.stripe.com/bJecN56Re1jnbgIezm2Ji16">Carry this card — its Charon · $1.61</a>
+  </div>
+  <nav class="doors" aria-label="Page navigation">
+    <a class="door" href="../../draw.html">Draw three, free</a>
+    <a class="door" href="../../store/air.html">Back to the Air gallery</a>
+  </nav>
+</main>
+</body>
+</html>
