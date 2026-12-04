@@ -51,7 +51,7 @@
     @media (prefers-reduced-motion:reduce){#glow,#goldsway,
 /* --- ground + phi forge glow, pooled at bottom center --- */
 #fire-forge{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     /* pooled forge core, low */
     radial-gradient(ellipse 70% 55% at 50% 108%,
@@ -83,7 +83,7 @@
 
 /* --- spark canvas sits above the glow, below content --- */
 #fire-sparks{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
   width:100%;height:100%;
 }
 

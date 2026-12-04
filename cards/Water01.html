@@ -48,9 +48,9 @@
     .door:hover,.door:focus,.door:active{border-color:#c9a35a;background:#131a22;outline:none}
     footer{margin-top:2.6rem;text-align:center;font-size:.68rem;color:#4c5866;letter-spacing:.1em;line-height:1.7}
     footer a{color:#6b7a8c}
-    @media (prefers-reduced-motion:reduce){#glow,#goldsway,#suitglow{position:fixed;inset:0;background:radial-gradient(ellipse 85% 55% at 50% 0%,rgba(64,150,180,.26),rgba(40,110,150,.08) 50%,transparent 75%);animation:swell 11s ease-in-out infinite;pointer-events:none;z-index:0}
+    @media (prefers-reduced-motion:reduce){#glow,#goldsway,#suitglow{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 85% 55% at 50% 0%,rgba(64,150,180,.26),rgba(40,110,150,.08) 50%,transparent 75%);animation:swell 11s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes swell{50%{transform:translateX(-13%);opacity:.6}}
-#suittex{position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(140,200,225,.055) 0 34px,transparent 34px 96px);animation:sink 26s linear infinite;pointer-events:none;z-index:0}
+#suittex{position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,rgba(140,200,225,.055) 0 34px,transparent 34px 96px);animation:sink 26s linear infinite;pointer-events:none;z-index:0}
 @keyframes sink{to{background-position:0 480px}}
 </style>
     </head>
