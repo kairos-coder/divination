@@ -55,24 +55,24 @@
   background:
     /* pooled forge core, low */
     radial-gradient(ellipse 70% 55% at 50% 108%,
-      rgba(255,68,0,0.06) 0%,
-      rgba(255,68,0,0.035) 28%,
-      rgba(255,68,0,0.012) 52%,
+      rgba(255,68,0,0.20) 0%,
+      rgba(255,68,0,0.11) 28%,
+      rgba(255,68,0,0.045) 52%,
       transparent 72%),
     /* secondary warmth just above the pool */
     radial-gradient(ellipse 45% 30% at 50% 96%,
-      rgba(255,100,34,0.05) 0%,
+      rgba(255,100,34,0.16) 0%,
       transparent 70%),
     /* very faint sky warmth so the page isn't flat black */
     radial-gradient(ellipse 90% 60% at 50% 0%,
-      rgba(255,68,0,0.025) 0%,
+      rgba(255,68,0,0.07) 0%,
       transparent 65%);
   animation:forgePulse 2.618s ease-in-out infinite;
   filter:drop-shadow(0 0 40px rgba(255,100,34,0.4));
 }
 @keyframes forgePulse{
   0%,100%{
-    opacity:.72;
+    opacity:.8;
     filter:drop-shadow(0 0 34px rgba(255,100,34,0.4));
   }
   50%{
@@ -186,7 +186,7 @@
   function spawn(x, y, opts){
     opts = opts || {};
     var big = !!opts.big;
-    var r = big ? (2.2 + Math.random() * 2.2) : (0.7 + Math.random() * 1.4);
+    var r = big ? (2.6 + Math.random() * 2.6) : (1.1 + Math.random() * 1.8);
     sparks.push({
       x: x,
       y: y,
@@ -203,7 +203,7 @@
   // continuous emission from the forge pool (bottom center band)
   function emitTick(){
     if (sparks.length >= MAX) return;
-    if (Math.random() < 0.55){
+    if (Math.random() < 0.8){
       var x = W * (0.28 + Math.random() * 0.44);
       var y = H * (0.94 + Math.random() * 0.06);
       spawn(x, y);
@@ -248,7 +248,7 @@
         s.vy *= 0.995;            // slight deceleration, drifting up
         var t = s.life / s.max;
         if (t >= 1){ sparks.splice(i, 1); continue; }
-        var alpha = (1 - t) * (s.big ? 0.85 : 0.7);
+        var alpha = (1 - t) * (s.big ? 0.95 : 0.85);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = s.c;
         ctx.beginPath();
