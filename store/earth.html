@@ -151,7 +151,7 @@
             .ribbon { padding:0.6rem 1rem; }
             .ribbon-center { font-size:0.55rem; }
         }
-    </style>
+    .story-btn{display:block;text-align:center;margin-top:.45rem;color:#c9a86a;text-decoration:none;font-size:.85rem;letter-spacing:.04em}.story-btn:hover{color:#e8cf8f;text-decoration:underline}</style>
 </head>
 <body>
 
@@ -236,6 +236,7 @@ async function loadGallery() {
     }
 }
 
+const CARD_PAGES = {'earth_ace':'Earth01','earth_02':'Earth02','earth_03':'Earth03','earth_04':'Earth04','earth_05':'Earth05','earth_06':'Earth06','earth_07':'Earth07','earth_08':'Earth08','earth_09':'Earth09','earth_10':'Earth10','earth_page':'Earth11','earth_knight':'Earth12','earth_queen':'Earth13','earth_king':'Earth14','major_03':'TheEmpress','major_02':'TheHighPriestess','major_07':'TheChariot'};
 function renderCard(card, container, isMajor) {
     const imagePath = card.image ? `../${card.image}` : `../data/images/major/${card.id}.png`;
     const stripeLink = STRIPE_LINKS[card.id] || DEFAULT_STRIPE_LINK;
@@ -255,6 +256,7 @@ function renderCard(card, container, isMajor) {
                 <div class="card-meaning">${card.upright || card.meaning || ''}</div>
                 ${rulingGod ? `<div class="card-ruling">${arcanaNote}${rulingGod}</div>` : ''}
                 <a href="${stripeLink}" class="buy-btn" target="_blank" rel="noopener">🜃 Buy Card · $1.61</a>
+                                ${CARD_PAGES[card.id] ? `<a href="../cards/${CARD_PAGES[card.id]}.html" class="story-btn">Read its story →</a>` : ''}
             </div>
         </div>
     `;
