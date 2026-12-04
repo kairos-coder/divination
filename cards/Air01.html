@@ -48,11 +48,18 @@
     .door:hover,.door:focus,.door:active{border-color:#c9a35a;background:#131a22;outline:none}
     footer{margin-top:2.6rem;text-align:center;font-size:.68rem;color:#4c5866;letter-spacing:.1em;line-height:1.7}
     footer a{color:#6b7a8c}
-    @media (prefers-reduced-motion:reduce){#glow{animation:none}}
-    </style>
+    @media (prefers-reduced-motion:reduce){#glow,#goldsway,#drift{animation:none}}
+    
+#goldsway{position:fixed;inset:0;background:radial-gradient(ellipse at 50% -5%,rgba(240,184,79,.4),transparent 62%);animation:goldsway 7s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes goldsway{50%{transform:translateX(22%);opacity:.35}}
+#drift{position:fixed;inset:0;background:repeating-linear-gradient(100deg,rgba(169,180,192,.08) 0 46px,transparent 46px 110px);animation:drift 30s linear infinite;pointer-events:none;z-index:0}
+@keyframes drift{to{background-position:900px 0}}
+</style>
     </head>
     <body>
     <div id="glow"></div>
+<div id="goldsway"></div>
+<div id="drift"></div>
     <main>
     <nav><a href="../index.html">&larr; Temple</a><a href="../store/air.html">Air Suit</a></nav>
     
