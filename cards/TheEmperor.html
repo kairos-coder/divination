@@ -54,6 +54,16 @@
 @keyframes goldsway{50%{transform:translateX(22%);opacity:.35}}
 #drift{position:fixed;inset:0;background:repeating-linear-gradient(100deg,rgba(169,180,192,.08) 0 46px,transparent 46px 110px);animation:drift 30s linear infinite;pointer-events:none;z-index:0}
 @keyframes drift{to{background-position:900px 0}}
+
+.decknav{display:flex;justify-content:space-between;align-items:flex-start;margin:1.8rem 0 .2rem}
+.decknav a{color:#e8be6e;text-decoration:none;text-align:center;text-shadow:0 0 16px rgba(232,190,110,.5);transition:transform .25s ease}
+.decknav a:hover{transform:scale(1.12)}
+.decknav .arr{display:block;font-size:1.9rem;line-height:1;animation:arrowsway 2.618s ease-in-out infinite alternate}
+.decknav .next .arr{animation-delay:-1.309s}
+@keyframes arrowsway{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.decknav .cap{display:block;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:#8a97a8;margin-top:.35rem;max-width:9rem}
+.decknav .pos{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#c9a35a;padding-top:.5rem;text-align:center}
+@media (prefers-reduced-motion:reduce){.decknav .arr{animation:none}}
 </style>
     </head>
     <body>
@@ -102,6 +112,7 @@
     <a class="buy" href="https://buy.stripe.com/9B68wP0sQ4vzbgI9f22Ji0a">Carry this card &mdash; its Charon &middot; $1.61</a>
     <p class="buynote">One card, one ferryman&rsquo;s token. Show the token, receive the card.</p>
     
+    <nav class="decknav"><a class="prev" href="Air14.html"><span class="arr">&#8592;</span><span class="cap">King of Air</span></a><span class="pos">15 of 17</span><a class="next" href="Justice.html"><span class="arr">&#8594;</span><span class="cap">Justice</span></a></nav>
     <div class="doors">
       <a class="door" href="../draw.html">Draw three, free</a>
       <a class="door" href="../store/air.html">Back to the Air gallery</a>
