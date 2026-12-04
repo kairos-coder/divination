@@ -151,7 +151,10 @@
             .ribbon { padding:0.6rem 1rem; }
             .ribbon-center { font-size:0.55rem; }
         }
-    </style>
+    
+.story-btn{display:block;text-align:center;margin-top:.55rem;padding:.5rem .4rem;color:#c9a35a;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(201,163,90,.35);border-radius:3px;transition:all .25s}
+.story-btn:hover{color:#e8be6e;border-color:rgba(232,190,110,.7);box-shadow:0 0 16px rgba(232,190,110,.25)}
+</style>
 </head>
 <body>
 
@@ -210,6 +213,28 @@ const STRIPE_LINKS = {
     'air_king': 'https://buy.stripe.com/eVqeVdcbygeh1G8aj62Ji1j',
 };
 
+
+// Card pages — every card's own story page
+const CARD_PAGES = {
+    'major_04': 'TheEmperor.html',
+    'major_08': 'Justice.html',
+    'major_01': 'TheMagician.html',
+    'air_ace': 'Air01.html',
+    'air_02': 'Air02.html',
+    'air_03': 'Air03.html',
+    'air_04': 'Air04.html',
+    'air_05': 'Air05.html',
+    'air_06': 'Air06.html',
+    'air_07': 'Air07.html',
+    'air_08': 'Air08.html',
+    'air_09': 'Air09.html',
+    'air_10': 'Air10.html',
+    'air_page': 'Air11.html',
+    'air_knight': 'Air12.html',
+    'air_queen': 'Air13.html',
+    'air_king': 'Air14.html'
+};
+
 async function loadGallery() {
     try {
         const [majorRes, minorRes] = await Promise.all([
@@ -255,6 +280,7 @@ function renderCard(card, container, isMajor) {
                 <div class="card-meaning">${card.upright || card.meaning || ''}</div>
                 ${rulingGod ? `<div class="card-ruling">${arcanaNote}${rulingGod}</div>` : ''}
                 <a href="${stripeLink}" class="buy-btn" target="_blank" rel="noopener">💨 Buy Card · $1.61</a>
+                ${CARD_PAGES[card.id] ? `<a href="../cards/${CARD_PAGES[card.id]}" class="story-btn">Read its story →</a>` : ''}
             </div>
         </div>
     `;
