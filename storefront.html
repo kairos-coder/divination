@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Divination — The Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0a0b0d;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
+    #glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(ellipse 65% 45% at 50% 0%,rgba(232,190,110,.16),rgba(232,190,110,.04) 45%,transparent 72%);
+      animation:breathe 7s ease-in-out infinite}
+    @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
+    main{position:relative;z-index:1;max-width:36rem;margin:0 auto;padding:1.4rem 1.1rem 3.5rem}
+    header{text-align:center;margin-bottom:1.8rem}
+    h1{font-size:1.5rem;letter-spacing:.16em;text-transform:uppercase;color:#e8d9b0;font-weight:400;margin:0}
+    header p{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6b7a8c;margin:.5rem 0 0}
+    .sigil{font-size:1.6rem;color:#c9a35a;margin-bottom:.4rem}
+    section{margin:2.2rem 0 0}
+    h2{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#6b7a8c;font-weight:400;margin:0 0 .9rem;border-top:1px solid #1e2530;padding-top:1.2rem}
+    .product{display:block;padding:1.05rem 1.05rem 1.1rem;margin:.7rem 0;border:1px solid #2a3542;border-radius:4px;
+      background:linear-gradient(#11161d,#0c1015);text-decoration:none;color:#d9c9a3;
+      transition:border-color .3s,box-shadow .3s,transform .15s}
+    .product:active{transform:scale(.995);border-color:#c9a35a}
+    .product:hover,.product:focus{border-color:#c9a35a;box-shadow:0 0 20px rgba(232,190,110,.13);outline:none}
+    .tag{display:inline-block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#0a0b0d;
+      background:#c9a35a;border-radius:2px;padding:.15rem .45rem;margin-bottom:.5rem}
+    .product h3{margin:0 0 .3rem;font-size:1.05rem;color:#e8d9b0;font-weight:400;letter-spacing:.04em}
+    .product p{margin:.2rem 0 0;font-size:.86rem;color:#a8997a}
+    .price{display:block;margin-top:.6rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a35a}
+    .quick{font-size:.8rem;color:#6b7a8c;text-align:center;margin:.2rem 0 0}
+    .galleries{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .gal{display:block;padding:1.2rem .9rem;border:1px solid #2a3542;border-radius:4px;text-align:center;
+      text-decoration:none;color:#d9c9a3;background:linear-gradient(#11161d,#0c1015);
+      transition:border-color .3s,box-shadow .3s}
+    .gal:hover,.gal:focus,.gal:active{border-color:#c9a35a;box-shadow:0 0 18px rgba(232,190,110,.12);outline:none}
+    .gal .glyph{font-size:1.5rem;display:block;margin-bottom:.35rem}
+    .gal .name{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#e8d9b0}
+    .gal .sub{font-size:.68rem;color:#6b7a8c;margin-top:.25rem}
+    .free{display:block;text-align:center;padding:1.1rem;margin-top:1rem;border:1px dashed #3a4452;border-radius:4px;
+      text-decoration:none;color:#c9a35a;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
+      transition:border-color .3s,background .3s}
+    .free:hover,.free:focus,.free:active{border-color:#c9a35a;background:#0e1319;outline:none}
+    footer{margin-top:3rem;text-align:center;font-size:.7rem;color:#4c5866;letter-spacing:.1em;line-height:1.7}
+    footer a{color:#6b7a8c}
+    @media (prefers-reduced-motion:reduce){#glow{animation:none}}
+    </style>
+    </head>
+    <body>
+    <div id="glow"></div>
+    <main>
+    <header>
+      <div class="sigil">&#128302;</div>
+      <h1>Digital Divination</h1>
+      <p>The Store &middot; Art, Made to Order</p>
+    </header>
+    
+    <section>
+    <h2>The Temple</h2>
+    
+    <a class="product" href="https://buy.stripe.com/28E3cv5Na5zDgB28aY2Ji04">
+      <span class="tag">The Bundle</span>
+      <h3>Your Personal Arcana</h3>
+      <p>You, or a loved one, as a Major Arcana figure in the painted style. High-res wall art, true tarot size, phone wallpaper, a written interpretation, your own private shrine page, and a short reel. Directed and finished by hand. One revision. Delivered within 7 business days.</p>
+      <span class="price">$29 &middot; Custom Digital Card</span>
+    </a>
+    
+    <a class="product" href="https://buy.stripe.com/00weVd0sQe69bgIbna2Ji0V">
+      <span class="tag">The Service</span>
+      <h3>Custom Marketing Reel</h3>
+      <p>A 15&ndash;30 second vertical reel for your book, shop, or project &mdash; scripted, voiced, and cut by hand. Delivered as a finished file ready to post. One revision included. Delivered within 7 days.</p>
+      <span class="price">$19 &middot; Made by the House of Ealdforn</span>
+    </a>
+    
+    <a class="product" href="https://donate.stripe.com/fZucN58ZmgehfwYbna2Ji05">
+      <span class="tag">The Bowl</span>
+      <h3>Alms for the Keeper</h3>
+      <p>For the light, and for whoever keeps it. Free readings, free stories, doors left open. If a door here ever let you through, leave what you can in the bowl. The lantern burns either way &mdash; it burns longer with oil.</p>
+      <span class="price">$3.14 preset &middot; Pay what you can</span>
+    </a>
+    </section>
+    
+    <section>
+    <h2>The Cards &middot; $1.61 each</h2>
+    <p class="quick">Fifty-six Minor Arcana &middot; Twelve Olympians &middot; the Ferryman&rsquo;s Toll</p>
+    <div class="galleries">
+      <a class="gal" href="https://kairos-coder.github.io/divination/store/fire.html">
+        <span class="glyph">&#128293;</span><span class="name">Fire</span><span class="sub">Light &middot; The Forge</span>
+      </a>
+      <a class="gal" href="https://kairos-coder.github.io/divination/store/water.html">
+        <span class="glyph">&#127754;</span><span class="name">Water</span><span class="sub">Tide &middot; The Deep</span>
+      </a>
+      <a class="gal" href="https://kairos-coder.github.io/divination/store/earth.html">
+        <span class="glyph">&#127793;</span><span class="name">Earth</span><span class="sub">Root &middot; The Hearth</span>
+      </a>
+      <a class="gal" href="https://kairos-coder.github.io/divination/store/air.html">
+        <span class="glyph">&#128168;</span><span class="name">Air</span><span class="sub">Breath &middot; The Word</span>
+      </a>
+    </div>
+    </section>
+    
+    <section>
+    <h2>The Free Door</h2>
+    <a class="free" href="https://kairos-coder.github.io/divination/draw.html">&#128302; Draw Three Cards &middot; Free</a>
+    </section>
+    
+    <footer>
+    The deck was always free. The offering is voluntary.<br>
+    <a href="https://kairos-coder.github.io/divination/">Return to the Temple</a>
+    </footer>
+    </main>
+    </body>
+    </html>
