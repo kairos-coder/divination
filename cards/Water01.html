@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Ace of Water — Oshun · Digital Divination</title>
+    <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#0a0b0d;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
+    #glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+      background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(232,190,110,.14),rgba(232,190,110,.03) 45%,transparent 72%);
+      animation:breathe 8s ease-in-out infinite}
+    @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+    main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:1.2rem 1.1rem 3.5rem}
+    a{color:#c9a35a;text-underline-offset:3px}
+    nav{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1e2530;padding-bottom:.6rem;margin-bottom:1.5rem}
+    nav a{text-decoration:none;color:#6b7a8c}
+    nav a:hover{color:#c9a35a}
+    .cardwrap{text-align:center;margin:1.2rem 0 1.6rem}
+    .cardwrap img{max-width:78%;height:auto;border-radius:6px;border:1px solid #3a4452;
+      box-shadow:0 0 40px rgba(232,190,110,.14),0 8px 30px rgba(0,0,0,.6)}
+    h1{font-size:1.55rem;letter-spacing:.1em;color:#e8d9b0;font-weight:400;text-align:center;margin:.2rem 0 0}
+    .figure{text-align:center;font-size:.95rem;color:#c9a35a;letter-spacing:.08em;margin:.3rem 0 0}
+    .meta{text-align:center;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:#6b7a8c;margin:.7rem 0 1.4rem}
+    .keywords{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin:0 0 1.8rem;padding:0;list-style:none}
+    .keywords li{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#a8997a;
+      border:1px solid #2a3542;border-radius:2px;padding:.2rem .5rem;background:#0d1116}
+    section{margin:2rem 0 0}
+    h2{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:#6b7a8c;font-weight:400;
+      margin:0 0 .8rem;border-top:1px solid #1e2530;padding-top:1.2rem}
+    .story p{margin:.7rem 0;font-size:.96rem;color:#c4b694}
+    .face{margin:1rem 0;padding:1rem 1.05rem;border-left:2px solid #c9a35a;background:rgba(13,17,22,.8);border-radius:0 4px 4px 0}
+    .face h3{margin:0 0 .45rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#c9a35a;font-weight:400}
+    .face p{margin:0;font-size:.94rem;color:#c4b694}
+    .face.rev{border-left-color:#6b7a8c}
+    .face.rev h3{color:#8a97a6}
+    .buy{display:block;text-align:center;margin:2.2rem 0 .6rem;padding:1rem 1rem;
+      background:linear-gradient(#c9a35a,#a8843f);color:#0a0b0d;text-decoration:none;
+      border-radius:4px;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;font-weight:bold;
+      box-shadow:0 0 24px rgba(232,190,110,.22);transition:box-shadow .3s,transform .15s}
+    .buy:active{transform:scale(.995)}
+    .buy:hover,.buy:focus{box-shadow:0 0 34px rgba(232,190,110,.4);outline:none}
+    .buynote{text-align:center;font-size:.7rem;color:#6b7a8c;letter-spacing:.06em;margin:0 0 2rem}
+    .doors{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.6rem}
+    .door{display:block;text-align:center;padding:.9rem .7rem;border:1px solid #2a3542;border-radius:4px;
+      text-decoration:none;color:#c9a35a;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+      background:#0d1116;transition:border-color .3s,background .3s}
+    .door:hover,.door:focus,.door:active{border-color:#c9a35a;background:#131a22;outline:none}
+    footer{margin-top:2.6rem;text-align:center;font-size:.68rem;color:#4c5866;letter-spacing:.1em;line-height:1.7}
+    footer a{color:#6b7a8c}
+    @media (prefers-reduced-motion:reduce){#glow,#goldsway,#suitglow{position:fixed;inset:0;background:radial-gradient(ellipse 85% 55% at 50% 0%,rgba(64,150,180,.26),rgba(40,110,150,.08) 50%,transparent 75%);animation:swell 11s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes swell{50%{transform:translateX(-13%);opacity:.6}}
+#suittex{position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(140,200,225,.055) 0 34px,transparent 34px 96px);animation:sink 26s linear infinite;pointer-events:none;z-index:0}
+@keyframes sink{to{background-position:0 480px}}
+</style>
+    </head>
+    <body>
+    <div id="glow"></div>
+<div id="suitglow"></div>
+<div id="suittex"></div>
+    <main>
+    <nav><a href="../index.html">&larr; Temple</a><a href="../store/water.html">Water Suit</a></nav>
+    
+    <div class="cardwrap">
+      <img src="../data/images/minor/water/water_ace.png" alt="Ace of Water — Oshun">
+    </div>
+    
+    <h1>Ace of Water</h1>
+    <p class="figure">Oshun</p>
+    <p class="meta">Yoruba &middot; Water &middot; Ace</p>
+    
+    <ul class="keywords">
+<li>the reach</li><li>the message of love</li><li>vulnerability</li><li>the first move</li><li>fresh water</li>
+</ul>
+    
+    <section class="story">
+<h2>The Story</h2>
+<p>Oshun was the last of the orishas to be sent down to make the world, and when she arrived the world was already made and had no water in it.</p>
+<p>The others had done the work. They had raised the hills and set the sun and were sitting in the dry dust, very pleased, and very thirsty.</p>
+<p>Oshun went to the edge of the sky and let down her brass bracelet, and the sea came up through it, sweet and fresh, and spread out over the dust, and the dust became soil, and the soil became green.</p>
+<p>She did not say I told you so. She did not say you should have waited for me. She filled a calabash and passed it round, and the others drank, and were ashamed, and drank anyway.</p>
+<p>The Ace of Water is the first cup. It is offered to you by someone who has every right to withhold it, and offers it anyway, and that is not weakness. That is the whole of the world's green.</p>
+</section>
+    
+    <section>
+    <h2>Upright</h2>
+    <div class="face">
+    <h3>The Card, Upright</h3>
+    <p>Oshun, orisha of love and fresh water, reaches toward you with honey and a mirror. The Ace of Water is the vulnerable reach, the message sent into the void, the heart opened without guarantee. Connection begins with risk. She is the sweet water that sustains life.</p>
+    </div>
+    </section>
+    
+    <section>
+    <h2>Reversed</h2>
+    <div class="face rev">
+    <h3>The Card, Reversed</h3>
+    <p>The mirror cracked. The reach that found no one. Oshun's waters muddied. The message that was sent but never received. Try again — but with clearer water.</p>
+    </div>
+    
+    </section>
+    
+    <a class="buy" href="https://buy.stripe.com/9B66oH4J60fj1G88aY2Ji0R">Carry this card &mdash; its Charon &middot; $1.61</a>
+    <p class="buynote">One card, one ferryman&rsquo;s token. Show the token, receive the card.</p>
+    
+    <div class="doors">
+      <a class="door" href="../draw.html">Draw three, free</a>
+      <a class="door" href="../store/water.html">Back to the Water gallery</a>
+    </div>
+    
+    <footer>
+    Digital Divination &middot; The deck was always free.<br>
+    <a href="../index.html">Return to the Temple</a>
+    </footer>
+    </main>
+    </body>
+    </html>
