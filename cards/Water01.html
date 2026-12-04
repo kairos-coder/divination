@@ -7,10 +7,7 @@
     <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:#0a0b0d;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
-    #glow{position:fixed;inset:0;pointer-events:none;z-index:0;
-      background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(232,190,110,.14),rgba(232,190,110,.03) 45%,transparent 72%);
-      animation:breathe 8s ease-in-out infinite}
-    @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
     main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:1.2rem 1.1rem 3.5rem}
     a{color:#c9a35a;text-underline-offset:3px}
     nav{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1e2530;padding-bottom:.6rem;margin-bottom:1.5rem}
@@ -70,7 +67,7 @@
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     radial-gradient(ellipse 80% 50% at 50% 18%,
-      rgba(100,180,220,0.10) 0%,
+      rgba(100,180,220,0.17) 0%,
       rgba(13,68,112,0.06) 38%,
       transparent 72%),
     radial-gradient(ellipse 60% 40% at 50% 92%,
@@ -99,11 +96,7 @@
 </style>
     </head>
     <body>
-    <div id="glow"></div>
-<div id="water-column" aria-hidden="true"></div>
-<canvas id="water-rays" aria-hidden="true"></canvas>
-<div id="water-glow" aria-hidden="true"></div>
-    <main>
+        <main>
     <nav><a href="../index.html">&larr; Temple</a><a href="../store/water.html">Water Suit</a></nav>
     
     <div class="cardwrap">
@@ -157,6 +150,9 @@
     <a href="../index.html">Return to the Temple</a>
     </footer>
     </main>
+<div id="water-column" aria-hidden="true"></div>
+<canvas id="water-rays" aria-hidden="true"></canvas>
+<div id="water-glow" aria-hidden="true"></div>
     <script>
 (function(){
   "use strict";
@@ -195,9 +191,9 @@
   // prebuild a vertical gradient for one ray
   function rayGradient(){
     var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0.00, "rgba(100,180,220,0.03)");
-    g.addColorStop(0.35, "rgba(100,180,220,0.018)");
-    g.addColorStop(0.72, "rgba(100,180,220,0.006)");
+    g.addColorStop(0.00, "rgba(100,180,220,0.075)");
+    g.addColorStop(0.35, "rgba(100,180,220,0.045)");
+    g.addColorStop(0.72, "rgba(100,180,220,0.016)");
     g.addColorStop(1.00, "rgba(100,180,220,0)");
     return g;
   }

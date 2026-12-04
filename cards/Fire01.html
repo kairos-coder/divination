@@ -7,10 +7,7 @@
     <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;background:#0a0b0d;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
-    #glow{position:fixed;inset:0;pointer-events:none;z-index:0;
-      background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(232,190,110,.14),rgba(232,190,110,.03) 45%,transparent 72%);
-      animation:breathe 8s ease-in-out infinite}
-    @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+        @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
     main{position:relative;z-index:1;max-width:34rem;margin:0 auto;padding:1.2rem 1.1rem 3.5rem}
     a{color:#c9a35a;text-underline-offset:3px}
     nav{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #1e2530;padding-bottom:.6rem;margin-bottom:1.5rem}
@@ -55,7 +52,7 @@
   background:
     /* pooled forge core, low */
     radial-gradient(ellipse 70% 55% at 50% 108%,
-      rgba(255,68,0,0.20) 0%,
+      rgba(255,68,0,0.26) 0%,
       rgba(255,68,0,0.11) 28%,
       rgba(255,68,0,0.045) 52%,
       transparent 72%),
@@ -96,10 +93,7 @@
 </style>
     </head>
     <body>
-    <div id="glow"></div>
-<div id="fire-forge" aria-hidden="true"></div>
-<canvas id="fire-sparks" aria-hidden="true"></canvas>
-    <main>
+        <main>
     <nav><a href="../index.html">&larr; Temple</a><a href="../store/fire.html">Fire Suit</a></nav>
     
     <div class="cardwrap">
@@ -154,6 +148,8 @@
     <a href="../index.html">Return to the Temple</a>
     </footer>
     </main>
+<div id="fire-forge" aria-hidden="true"></div>
+<canvas id="fire-sparks" aria-hidden="true"></canvas>
     <script>
 (function(){
   "use strict";
@@ -179,14 +175,14 @@
   window.addEventListener("resize", resize, { passive:true });
 
   // phone-light cap
-  var MAX = 90;
+  var MAX = 150;
   var COLORS = ["#ff4400", "#ff8833"];
   var sparks = [];
 
   function spawn(x, y, opts){
     opts = opts || {};
     var big = !!opts.big;
-    var r = big ? (2.6 + Math.random() * 2.6) : (1.1 + Math.random() * 1.8);
+    var r = big ? (3.0 + Math.random() * 3.0) : (1.3 + Math.random() * 2.2);
     sparks.push({
       x: x,
       y: y,
@@ -203,7 +199,7 @@
   // continuous emission from the forge pool (bottom center band)
   function emitTick(){
     if (sparks.length >= MAX) return;
-    if (Math.random() < 0.8){
+    if (Math.random() < 0.95){
       var x = W * (0.28 + Math.random() * 0.44);
       var y = H * (0.94 + Math.random() * 0.06);
       spawn(x, y);
@@ -213,7 +209,7 @@
 
   // bursts every 3–5s
   function burst(){
-    var count = 10 + ((Math.random() * 5) | 0); // a dozen-ish
+    var count = 16 + ((Math.random() * 8) | 0);
     var cx = W * (0.35 + Math.random() * 0.30);
     var cy = H * (0.95 + Math.random() * 0.03);
     for (var i = 0; i < count; i++){
