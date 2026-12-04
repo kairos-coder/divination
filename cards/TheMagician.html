@@ -64,13 +64,27 @@
 .decknav .cap{display:block;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:#8a97a8;margin-top:.35rem;max-width:9rem}
 .decknav .pos{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#c9a35a;padding-top:.5rem;text-align:center}
 @media (prefers-reduced-motion:reduce){.decknav .arr{animation:none}}
+
+.godbg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.godbg .layer{position:absolute;inset:-20%}
+
+#godbg-hermes{background:radial-gradient(ellipse 85% 50% at 50% 0%,rgba(60,190,175,.13),transparent 60%),linear-gradient(180deg,#060a0c,#080a0d)}
+#godbg-hermes .trails{position:absolute;inset:-30%;
+ background:repeating-linear-gradient(58deg,transparent 0 130px,rgba(232,190,110,.09) 130px 134px,transparent 134px 210px,rgba(70,210,190,.07) 210px 213px,transparent 213px 300px);
+ animation:hermesdash 7s linear infinite}
+@keyframes hermesdash{from{background-position:0 0}to{background-position:520px -300px}}
+#godbg-hermes .trails2{position:absolute;inset:-30%;
+ background:repeating-linear-gradient(58deg,transparent 0 190px,rgba(70,210,190,.06) 190px 196px,transparent 196px 340px);
+ animation:hermesdash 11s linear infinite reverse}
+.cardwrap img{animation:hermescast 1.618s ease-in-out infinite}
+@keyframes hermescast{0%,100%{filter:drop-shadow(0 0 16px rgba(70,210,190,.35))}50%{filter:drop-shadow(0 0 36px rgba(232,190,110,.6))}}
+@media (prefers-reduced-motion:reduce){#godbg-hermes .trails,#godbg-hermes .trails2,.cardwrap img{animation:none}}
 </style>
     </head>
     <body>
+<div class="godbg" id="godbg-hermes"><div class="trails"></div><div class="trails2"></div></div>
     <div id="glow"></div>
-<div id="goldsway"></div>
-<div id="drift"></div>
-    <main>
+<main>
     <nav><a href="../index.html">&larr; Temple</a><a href="../store/air.html">Air Suit</a></nav>
     
     <div class="cardwrap">

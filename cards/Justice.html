@@ -64,13 +64,26 @@
 .decknav .cap{display:block;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:#8a97a8;margin-top:.35rem;max-width:9rem}
 .decknav .pos{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#c9a35a;padding-top:.5rem;text-align:center}
 @media (prefers-reduced-motion:reduce){.decknav .arr{animation:none}}
+
+.godbg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.godbg .layer{position:absolute;inset:-20%}
+
+#godbg-athena{background:radial-gradient(ellipse 85% 50% at 50% 0%,rgba(190,175,130,.16),transparent 60%),linear-gradient(180deg,#08090b,#0a0b0d)}
+#godbg-athena .columns{position:absolute;inset:0;
+ background:repeating-linear-gradient(90deg,transparent 0 110px,rgba(205,185,130,.055) 110px 138px,rgba(205,185,130,.015) 138px 150px,transparent 150px 260px)}
+#godbg-athena .beam{position:absolute;left:12%;right:12%;top:21%;height:2px;
+ background:linear-gradient(90deg,transparent,#d8be78 18%,#f2df9e 50%,#d8be78 82%,transparent);
+ box-shadow:0 0 22px rgba(216,190,120,.55);animation:athenabalance 7s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes athenabalance{0%,100%{transform:rotate(-.7deg)}50%{transform:rotate(.7deg)}}
+.cardwrap img{animation:athenacast 7s ease-in-out infinite}
+@keyframes athenacast{0%,100%{filter:drop-shadow(0 0 20px rgba(205,185,130,.35))}50%{filter:drop-shadow(0 0 34px rgba(220,200,145,.55))}}
+@media (prefers-reduced-motion:reduce){#godbg-athena .beam,.cardwrap img{animation:none}}
 </style>
     </head>
     <body>
+<div class="godbg" id="godbg-athena"><div class="columns"></div><div class="beam"></div></div>
     <div id="glow"></div>
-<div id="goldsway"></div>
-<div id="drift"></div>
-    <main>
+<main>
     <nav><a href="../index.html">&larr; Temple</a><a href="../store/air.html">Air Suit</a></nav>
     
     <div class="cardwrap">
