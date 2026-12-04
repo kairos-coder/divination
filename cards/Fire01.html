@@ -129,7 +129,7 @@
   function genVeins(){
     veins = [];
     for (var i = 0; i < 12; i++){
-      var pts = [], x = Math.random() * W, y = H * 0.62 + Math.random() * H * 0.38;
+      var pts = [], x = Math.random() * W, y = H * 0.02 + Math.random() * H * 0.40;
       for (var j = 0; j < 6; j++){ x += (Math.random() - 0.5) * 80; y += (Math.random() - 0.7) * 40; pts.push({x:x, y:y}); }
       veins.push({ points: pts, brightness: 0.15 + Math.random() * 0.3, speed: 0.5 + Math.random() * 1.5 });
     }
@@ -156,7 +156,7 @@
     if (sparks.length > 120) sparks.splice(0, sparks.length - 120);
   }
   function burst(){
-    spawnSparks(W * (0.35 + Math.random() * 0.3), H * (0.92 + Math.random() * 0.05), 10 + (Math.random() * 6 | 0));
+    spawnSparks(W * (0.35 + Math.random() * 0.3), H * (0.05 + Math.random() * 0.08), 10 + (Math.random() * 6 | 0));
     setTimeout(burst, 3000 + Math.random() * 2000);
   }
   setTimeout(burst, 1200);
@@ -172,7 +172,7 @@
 
     // ground of the volcano — warm dark, from the Gaia page
     var bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a0604"); bg.addColorStop(0.5, "#100806"); bg.addColorStop(1, "#0a0503");
+    bg.addColorStop(0, "rgba(13,7,4,1)"); bg.addColorStop(0.45, "rgba(16,8,6,0.55)"); bg.addColorStop(1, "rgba(10,5,3,0)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
     // lava veins, each breathing on its own sine
@@ -186,7 +186,7 @@
     }
 
     // the forge glow, low and central, breathing on the phi beat
-    var cx = W / 2, cy = H * 0.94, R = Math.max(W, H) * 0.55;
+    var cx = W / 2, cy = H * 0.08, R = Math.max(W, H) * 0.5;
     var beat = 0.5 + 0.5 * Math.sin(t * (Math.PI * 2 / 2.618));
     var g = ctx.createRadialGradient(cx, cy, 10, cx, cy, R);
     g.addColorStop(0, "rgba(255,136,51," + (0.20 + 0.13 * beat) + ")");
@@ -195,7 +195,7 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
     // embers rising through the zone
-    if (Math.random() < 0.55) spawnEmber(W * 0.3 + Math.random() * W * 0.4, H * (0.75 + Math.random() * 0.25));
+    if (Math.random() < 0.55) spawnEmber(W * 0.3 + Math.random() * W * 0.4, H * (0.08 + Math.random() * 0.4));
     ctx.globalCompositeOperation = "lighter";
     for (var e = embers.length - 1; e >= 0; e--){
       var em = embers[e]; em.x += em.vx; em.y += em.vy; em.life -= 0.006;
