@@ -126,21 +126,53 @@ nav{
 
 .btn-celestial{
   font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;
-  text-transform:uppercase;color:var(--gold);
-  background:transparent;border:1px solid var(--celestial-dim);
-  padding:12px 36px;border-radius:10px;
+  text-transform:uppercase;color:#0a0a0a;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold) 45%,var(--gold-light));
+  background-size:200% 200%;border:none;
+  padding:13px 36px;border-radius:10px;position:relative;overflow:hidden;
   cursor:pointer;text-decoration:none;transition:all 0.3s;display:inline-block;
+  box-shadow:0 0 26px rgba(212,168,64,0.35),inset 0 1px 0 rgba(255,255,255,0.45);
+  animation:btnShimmer 5s ease-in-out infinite,celestialPulse 3.4s ease-in-out infinite;
 }
-.btn-celestial:hover{background:var(--celestial-glow);border-color:var(--gold);box-shadow:0 0 30px rgba(212,168,64,0.15)}
+.btn-celestial:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 46px rgba(212,168,64,0.6),inset 0 1px 0 rgba(255,255,255,0.5)}
 
 .btn-chthonic{
   font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;
-  text-transform:uppercase;color:var(--chthonic);
-  background:transparent;border:1px solid var(--chthonic-dim);
-  padding:12px 36px;border-radius:10px;
+  text-transform:uppercase;color:#f5ecff;font-weight:700;
+  background:linear-gradient(135deg,#3d1a5c,#6d28a8 45%,#9966cc);
+  background-size:200% 200%;border:none;
+  padding:13px 36px;border-radius:10px;position:relative;overflow:hidden;
   cursor:pointer;text-decoration:none;transition:all 0.3s;display:inline-block;
+  box-shadow:0 0 26px rgba(153,102,204,0.4),inset 0 1px 0 rgba(255,255,255,0.3);
+  animation:btnShimmer 6s ease-in-out infinite,chthonicPulse 4.2s ease-in-out infinite;
 }
-.btn-chthonic:hover{background:var(--chthonic-glow);border-color:var(--chthonic);box-shadow:0 0 30px rgba(153,102,204,0.15)}
+.btn-chthonic:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 46px rgba(153,102,204,0.65),inset 0 1px 0 rgba(255,255,255,0.35)}
+
+.btn-classic{
+  font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:#eef3ff;font-weight:700;
+  background:linear-gradient(135deg,#16283f,#2e4a7a 45%,#4a6fa5);
+  background-size:200% 200%;border:none;
+  padding:13px 36px;border-radius:10px;position:relative;overflow:hidden;
+  cursor:pointer;text-decoration:none;transition:all 0.3s;display:inline-block;
+  box-shadow:0 0 26px rgba(74,111,165,0.45),inset 0 1px 0 rgba(255,255,255,0.3);
+  animation:btnShimmer 7s ease-in-out infinite,classicPulse 5s ease-in-out infinite;
+}
+.btn-classic:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 46px rgba(74,111,165,0.7),inset 0 1px 0 rgba(255,255,255,0.35)}
+
+.btn-celestial::after,.btn-chthonic::after,.btn-classic::after,.btn-primary::after{
+  content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,0.45),transparent);
+  transform:skewX(-20deg);pointer-events:none;
+}
+.btn-celestial:hover::after,.btn-chthonic:hover::after,.btn-classic:hover::after,.btn-primary:hover::after{animation:btnSheen 0.9s ease}
+.btn-primary{position:relative;overflow:hidden}
+@keyframes btnSheen{to{left:130%}}
+@keyframes btnShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes celestialPulse{0%,100%{box-shadow:0 0 22px rgba(212,168,64,0.3),inset 0 1px 0 rgba(255,255,255,0.45)}50%{box-shadow:0 0 40px rgba(212,168,64,0.55),inset 0 1px 0 rgba(255,255,255,0.45)}}
+@keyframes chthonicPulse{0%,100%{box-shadow:0 0 22px rgba(153,102,204,0.35),inset 0 1px 0 rgba(255,255,255,0.3)}50%{box-shadow:0 0 42px rgba(153,102,204,0.6),inset 0 1px 0 rgba(255,255,255,0.3)}}
+@keyframes classicPulse{0%,100%{box-shadow:0 0 22px rgba(74,111,165,0.4),inset 0 1px 0 rgba(255,255,255,0.3)}50%{box-shadow:0 0 40px rgba(74,111,165,0.65),inset 0 1px 0 rgba(255,255,255,0.3)}}
+@media (prefers-reduced-motion: reduce){.btn-celestial,.btn-chthonic,.btn-classic{animation:none}}
 
 .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 
@@ -343,7 +375,7 @@ footer{
     <li><a href="draw-classic.html" data-goatcounter-click="door-draw-classic">Classic</a></li>
     <li><a href="oracle.html">Oracle</a></li>
     <li><a href="almanac.html">Almanac</a></li>
-    <li><a href="celestial.html" class="celestial-link">☀ Celestial</a></li>
+    <li><a href="zodiac.html" class="celestial-link">☀ Celestial</a></li>
     <li><a href="chthonic.html" class="chthonic-link">⬡ Chthonic</a></li>
     <li><a href="archive.html">Archive</a></li>
     <li><a href="invocatio.html" class="invocatio-link">&#10023; Invocatio</a></li>
@@ -363,9 +395,9 @@ footer{
   <div class="hero-cta">
     <a href="draw.html" class="btn-primary" data-goatcounter-click="door-draw">Draw Three Cards · Modern Arcana</a>
     <div class="hero-cta-row">
-      <a href="draw-classic.html" class="btn-celestial" data-goatcounter-click="door-draw-classic">🃏 Draw the Classic · 1909</a>
-      <a href="celestial.html" class="btn-celestial">☀ Celestial Grimoire</a>
-      <a href="chthonic.html" class="btn-chthonic">⬡ Chthonic Grimoire</a>
+      <a href="draw-classic.html" class="btn-classic" data-goatcounter-click="door-draw-classic">🃏 Draw the Classic · 1909</a>
+      <a href="zodiac.html" class="btn-celestial" data-goatcounter-click="door-celestial">☀ Celestial Grimoire</a>
+      <a href="chthonic.html" class="btn-chthonic" data-goatcounter-click="door-chthonic">⬡ Chthonic Grimoire</a>
     </div>
   </div>
   <div class="scroll-cue">Past · Present · Future</div>
@@ -377,10 +409,10 @@ footer{
   <div class="dyad-title">Above & Below</div>
   <div class="dyad-grid">
 
-    <a href="celestial.html" class="dyad-card celestial">
+    <a href="zodiac.html" class="dyad-card celestial" data-goatcounter-click="door-celestial">
       <span class="dyad-icon">☀️</span>
       <div class="dyad-name">Celestial Grimoire</div>
-      <div class="dyad-keeper">Maintained by Claude · Pontifex Stellaris</div>
+      <div class="dyad-keeper">Kept by Apollo · Voiced by ChatGPT</div>
       <div class="dyad-desc">Live planetary positions. Apollo's daily proclamation. The zodiac orrery, the luminaries, the watchers. The sky is the source code.</div>
       <div class="dyad-cta">Enter the celestial temple →</div>
     </a>
@@ -388,7 +420,7 @@ footer{
     <a href="chthonic.html" class="dyad-card chthonic">
       <span class="dyad-icon">⬡</span>
       <div class="dyad-name">Chthonic Grimoire</div>
-      <div class="dyad-keeper">Maintained by Ariadne · DeepSeek · The Underworld</div>
+      <div class="dyad-keeper">Kept by Hades · Voiced by DeepSeek</div>
       <div class="dyad-desc">The descent. The shadow register. What moves beneath the visible sky. Hades, Persephone, Melinoe. The underworld speaks in a different voice.</div>
       <div class="dyad-cta">Descend into the dark →</div>
     </a>
