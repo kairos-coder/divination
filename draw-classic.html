@@ -2,147 +2,989 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Classic Draw — Digital Divination</title>
-<meta name="description" content="Draw three cards from the Classic Deck — Pamela Colman Smith's 1909 faces, the house's own backs. Free, no sign-up.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Draw the Classic Deck — Digital Divination</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet">
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0c0a08; color: #e8ddc9; font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; padding: 28px 16px 60px; }
-  .wrap { max-width: 860px; margin: 0 auto; text-align: center; }
-  .house { letter-spacing: .35em; font-size: 11px; color: #9b8a6a; text-transform: uppercase; }
-  h1 { font-size: clamp(30px, 6vw, 46px); color: #c9a25f; font-weight: normal; margin: 10px 0 4px; letter-spacing: .06em; }
-  .sub { font-style: italic; color: #b8a888; font-size: 15px; margin-bottom: 6px; }
-  .note { color: #8a7c62; font-size: 13px; max-width: 560px; margin: 0 auto 26px; line-height: 1.55; }
-  #gaiaStats { color: #6f6350; font-size: 12px; margin-bottom: 18px; min-height: 15px; }
-  .qbox { max-width: 520px; margin: 0 auto 22px; }
-  .qbox input { width: 100%; background: #171310; border: 1px solid #3a3125; color: #e8ddc9; padding: 12px 14px; font-family: Georgia, serif; font-size: 15px; border-radius: 4px; text-align: center; }
-  .qbox input::placeholder { color: #6f6350; font-style: italic; }
-  .table { display: flex; justify-content: center; gap: clamp(10px, 3vw, 26px); flex-wrap: wrap; margin-bottom: 8px; }
-  .slot { width: clamp(100px, 28vw, 168px); }
-  .pos { letter-spacing: .25em; font-size: 11px; color: #9b8a6a; text-transform: uppercase; margin-bottom: 8px; }
-  .card3d { perspective: 900px; width: 100%; aspect-ratio: 500/872; }
-  .card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.7,.3,1); }
-  .card.flipped { transform: rotateY(180deg); }
-  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; overflow: hidden; }
-  .face.front { transform: rotateY(180deg); background: #111; }
-  .face.front img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .face.front img.rev { transform: rotate(180deg); }
-  .face.back {
-    border: 1px solid #c9a25f;
-    background:
-      radial-gradient(circle at 50% 50%, rgba(201,162,95,.20) 0 18%, transparent 19%),
-      repeating-linear-gradient(45deg, #171208 0 14px, #1f1809 14px 28px),
-      repeating-linear-gradient(-45deg, #171208 0 14px, #241b0c 14px 28px);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: inset 0 0 0 6px #0c0a08, inset 0 0 0 7px rgba(201,162,95,.55);
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:         #d4a840;
+  --gold-light:   #f0d878;
+  --gold-dark:    #8a6518;
+  --gold-dim:     #4a3510;
+  --void:         #060610;
+  --deep:         #0c0c1e;
+  --surface:      #181838;
+  --surface2:     #202048;
+  --border:       #2a2a4a;
+  --border-gold:  rgba(212,168,64,0.2);
+  --text:         #f0ead8;
+  --text-mid:     #d0c0a0;
+  --text-dim:     #988870;
+  --fire:         #c94a2a;
+  --earth:        #6a8a3a;
+  --water:        #66aacc;
+  --air:          #aa88cc;
+  --sage:         #8ab87a;
+  --nav-h:        56px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 10% 5%,  #120828 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 95%, #081420 0%, transparent 55%),
+    radial-gradient(ellipse 30% 60% at 80% 20%,  #0a0820 0%, transparent 50%);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── MOSAIC ─────────────────────────────────── */
+#cardMosaic {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  opacity: 0.18;
+}
+/* Reduce grid on mobile — perf + visual clarity */
+@media (max-width: 600px) {
+  #cardMosaic { grid-template-columns: repeat(3, 1fr); opacity: 0.12; }
+}
+#cardMosaic img {
+  width: 100%; aspect-ratio: 2/3; object-fit: cover;
+  filter: sepia(0.15) brightness(0.9);
+  transition: transform 0.5s;
+}
+
+#pontusAmbient {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.04;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 15%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 15%, transparent 70%);
+}
+
+#drawOverlay {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(6,6,16,0.55) 0%, transparent 70%),
+    linear-gradient(to bottom, rgba(6,6,16,0.7) 0%, rgba(6,6,16,0.3) 30%, rgba(6,6,16,0.3) 70%, rgba(6,6,16,0.7) 100%);
+}
+
+/* ── NAV ────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(8,8,20,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 200;
+}
+
+.nav-brand { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
+.nav-brand-title { font-family: 'Cinzel Decorative', serif; font-size: 13px; color: var(--gold); letter-spacing: 1.5px; }
+.nav-brand-sub { font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 5px; color: var(--gold-dark); text-transform: uppercase; }
+
+/* Desktop nav links */
+.nav-links {
+  display: flex; gap: 16px; list-style: none;
+}
+.nav-links a {
+  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--text-dim); text-decoration: none;
+  transition: color 0.2s; padding: 4px 0;
+}
+.nav-links a:hover { color: var(--gold-light); }
+
+/* Hamburger — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--gold); border-radius: 2px;
+  transition: all 0.25s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile drawer */
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-h); left: 0; right: 0;
+  background: rgba(8,8,20,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-gold);
+  z-index: 199;
+  padding: 16px 0;
+  transform: translateY(-8px);
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.nav-drawer.open {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+.nav-drawer ul { list-style: none; }
+.nav-drawer ul li a {
+  display: block;
+  font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--text-dim); text-decoration: none;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgba(42,42,74,0.4);
+  transition: color 0.2s, background 0.2s;
+}
+.nav-drawer ul li:last-child a { border-bottom: none; }
+.nav-drawer ul li a:hover,
+.nav-drawer ul li a:active { color: var(--gold); background: rgba(212,168,64,0.05); }
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-drawer { display: block; }
+}
+
+/* ── LAYOUT ─────────────────────────────────── */
+.table-container {
+  padding: 80px 16px 48px;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.table-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.table-header h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(20px, 5vw, 32px);
+  color: var(--gold-light);
+  text-shadow: 0 0 60px rgba(212,168,64,0.2);
+  line-height: 1.2;
+}
+.table-subtitle {
+  font-style: italic; color: var(--text-mid);
+  margin-top: 8px; font-size: clamp(13px, 3vw, 15px);
+}
+
+.sky-badge {
+  text-align: center; margin-bottom: 14px;
+  font-family: 'Cinzel', serif; font-size: 0.6rem;
+  letter-spacing: 0.12em; color: var(--text-dim); min-height: 1.5rem;
+}
+.sky-badge .period-dot {
+  display: inline-block; width: 6px; height: 6px;
+  border-radius: 50%; margin-right: 6px; vertical-align: middle;
+}
+.sky-badge .period-dot.sun  { background: var(--gold);  box-shadow: 0 0 8px var(--gold); }
+.sky-badge .period-dot.moon { background: var(--water); box-shadow: 0 0 8px var(--water); }
+
+.db-status {
+  text-align: center; margin-bottom: 10px;
+  font-size: 0.5rem; font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em; color: var(--text-dim); opacity: 0.7;
+}
+.db-status.connected { color: var(--sage); }
+.db-status.offline   { color: var(--fire); }
+
+/* ── SIGN SELECTOR ──────────────────────────── */
+.sign-selector { text-align: center; margin-bottom: 14px; }
+.sign-selector label {
+  font-family: 'Cinzel', serif; font-size: 0.5rem;
+  letter-spacing: 0.15em; color: var(--text-dim);
+  display: block; margin-bottom: 6px;
+}
+.sign-selector select {
+  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  background: rgba(24,24,56,0.75);
+  border: 1px solid var(--border);
+  color: var(--text); padding: 10px 16px;
+  border-radius: 6px; cursor: pointer;
+  max-width: 260px; width: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-appearance: none; appearance: none;
+  text-align: center;
+  /* Bigger tap target on mobile */
+  min-height: 44px;
+}
+.sign-selector select:focus { border-color: var(--gold); outline: none; }
+
+/* ── QUESTION INPUT ─────────────────────────── */
+.question-area { text-align: center; margin-bottom: 18px; }
+.question-input {
+  background: rgba(24,24,56,0.75);
+  border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(15px, 4vw, 17px); font-style: italic;
+  padding: 12px 18px; width: 100%; max-width: 460px;
+  text-align: center; transition: border-color 0.3s;
+  backdrop-filter: blur(8px);
+  /* Prevent iOS zoom on focus (font-size must be ≥16px or we override) */
+  font-size: 16px;
+  min-height: 48px;
+}
+.question-input:focus { outline: none; border-color: var(--gold); }
+.question-input::placeholder { color: var(--text-dim); opacity: 0.5; }
+
+/* ── DECK SELECTOR ──────────────────────────── */
+.deck-selector {
+  text-align: center; margin-bottom: 18px;
+  display: flex; gap: 6px; justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  /* Hide scrollbar but keep scrollability */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.deck-selector::-webkit-scrollbar { display: none; }
+
+/* Faint fade hints at edges on mobile */
+@media (max-width: 600px) {
+  .deck-selector {
+    /* Pad so first/last items aren't flush to edge */
+    padding-left: 4px;
+    padding-right: 4px;
+    mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
   }
-  .face.back .coin { width: 44%; aspect-ratio: 1; border: 2px solid #c9a25f; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #c9a25f; font-size: clamp(20px, 5vw, 32px); background: rgba(12,10,8,.72); }
-  .reading { min-height: 96px; margin-top: 10px; }
-  .cname { color: #e8ddc9; font-size: 15px; }
-  .cname .rv { color: #b0764a; font-style: italic; font-size: 13px; }
-  .cmean { color: #a99a7d; font-size: 13px; line-height: 1.5; margin-top: 4px; }
-  #drawBtn { background: linear-gradient(180deg, #d9b877, #b98f3e); color: #171106; border: none; font-family: Georgia, serif; font-size: 17px; letter-spacing: .12em; padding: 14px 38px; border-radius: 4px; cursor: pointer; margin: 18px 0 6px; text-transform: uppercase; }
-  #drawBtn:active { transform: scale(.98); }
-  .again { background: none; border: 1px solid #3a3125; color: #9b8a6a; font-family: Georgia, serif; font-size: 13px; padding: 9px 20px; border-radius: 4px; cursor: pointer; margin-left: 8px; display: none; }
-  .doors { margin-top: 42px; border-top: 1px solid #2a2318; padding-top: 26px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-  .doors a { color: #c9a25f; text-decoration: none; border: 1px solid #3a3125; padding: 12px 22px; border-radius: 4px; width: min(430px, 92%); font-size: 15px; background: #12100c; }
-  .doors a.gold { background: linear-gradient(180deg, #d9b877, #b98f3e); color: #171106; border: none; font-weight: bold; }
-  .foot { margin-top: 30px; color: #5d5342; font-size: 12px; line-height: 1.6; }
+}
+
+.deck-option {
+  font-family: 'Cinzel', serif; font-size: 7px;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 8px 14px; border-radius: 20px;
+  border: 1px solid var(--border);
+  background: rgba(24,24,56,0.6);
+  color: var(--text-dim); cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-tap-highlight-color: transparent;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+  /* Tap target */
+  min-height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.deck-option:hover { border-color: var(--border-gold); color: var(--text-mid); }
+.deck-option.active                  { border-color: var(--gold);  color: var(--gold);  background: rgba(212,168,64,0.08); }
+.deck-option.suit-fire.active        { border-color: var(--fire);  color: var(--fire);  background: rgba(201,74,42,0.08); }
+.deck-option.suit-water.active       { border-color: var(--water); color: var(--water); background: rgba(102,170,204,0.08); }
+.deck-option.suit-earth.active       { border-color: var(--earth); color: var(--earth); background: rgba(106,138,58,0.08); }
+.deck-option.suit-air.active         { border-color: var(--air);   color: var(--air);   background: rgba(170,136,204,0.08); }
+
+/* ── BUTTON ROW ─────────────────────────────── */
+.button-row {
+  text-align: center; margin-bottom: 28px;
+  display: flex; gap: 10px;
+  justify-content: center; align-items: center;
+  flex-wrap: wrap;
+}
+.btn-reveal {
+  font-family: 'Cinzel', serif; font-size: 11px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: #0a0a0a;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border: none; padding: 13px 32px; border-radius: 8px;
+  cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 0 30px rgba(212,168,64,0.2);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px; min-width: 140px;
+}
+.btn-reveal:hover { box-shadow: 0 0 50px rgba(212,168,64,0.45); transform: translateY(-2px); }
+.btn-reveal:active { transform: translateY(0); box-shadow: 0 0 20px rgba(212,168,64,0.3); }
+.btn-reveal:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-new {
+  font-family: 'Cinzel', serif; font-size: 8px;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--text-dim); background: transparent;
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px 20px; cursor: pointer; transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 48px;
+}
+.btn-new:hover { border-color: var(--gold); color: var(--gold); }
+.btn-new:active { background: rgba(212,168,64,0.05); }
+
+/* ── SPREAD ─────────────────────────────────── */
+.spread {
+  display: flex; gap: 12px;
+  justify-content: center; align-items: flex-start;
+  flex-wrap: nowrap;         /* row by default */
+  margin-bottom: 32px; min-height: 200px;
+}
+.card-slot {
+  flex: 1; min-width: 0;
+  max-width: 200px;
+  perspective: 1000px;
+}
+
+/* Mobile: horizontal strip that fits 3 cards side by side */
+@media (max-width: 500px) {
+  .spread {
+    gap: 8px;
+  }
+  .card-slot {
+    /* Cards fill width evenly, no min forcing overflow */
+    flex: 1 1 0;
+    max-width: none;
+  }
+}
+
+.card-inner {
+  position: relative; width: 100%; aspect-ratio: 2/3;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.card-back {
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-gold);
+}
+.card-back-design { text-align: center; }
+.card-back-sigil  { font-size: clamp(20px, 5vw, 36px); opacity: 0.6; }
+.card-back-text   {
+  font-family: 'Cinzel', serif; font-size: clamp(5px, 1.5vw, 7px);
+  letter-spacing: 4px; color: var(--gold);
+  text-transform: uppercase; margin-top: 6px; opacity: 0.5;
+}
+
+.card-front {
+  background: var(--surface); transform: rotateY(180deg);
+  display: flex; flex-direction: column;
+}
+.card-front img {
+  width: 100%; height: 55%; object-fit: cover;
+  border-bottom: 1px solid var(--border-gold);
+  background: var(--surface2);
+}
+.card-front .card-info {
+  padding: clamp(6px, 2vw, 10px) clamp(6px, 2vw, 12px);
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+}
+
+/* Card text — scales with card width via clamp */
+.card-position {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(5px, 1.4vw, 7px);
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); opacity: 0.6; margin-bottom: 2px;
+}
+.card-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(8px, 2.2vw, 12px);
+  color: var(--gold-light); line-height: 1.2;
+}
+.card-domain {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(5px, 1.4vw, 7px);
+  letter-spacing: 2px; color: var(--text-dim);
+  text-transform: uppercase; margin-top: 2px;
+}
+.card-overlay {
+  font-size: clamp(7px, 1.8vw, 10px);
+  font-style: italic; color: var(--text-mid);
+  margin-top: 3px; line-height: 1.4;
+}
+
+.img-placeholder {
+  width: 100%; height: 55%;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(20px, 5vw, 32px); opacity: 0.3;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+/* ── READING AREA ────────────────────────────── */
+.reading-area {
+  max-width: 600px; margin: 0 auto 40px;
+  padding: clamp(16px, 4vw, 24px) clamp(14px, 4vw, 20px);
+  background: rgba(24,24,56,0.75);
+  border: 1px solid var(--border); border-radius: 12px;
+  backdrop-filter: blur(12px); display: none;
+}
+.reading-area.visible {
+  display: block;
+  animation: fadeUp 0.6s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reading-header {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(13px, 4vw, 16px);
+  color: var(--gold-light); text-align: center; margin-bottom: 20px;
+}
+.reading-sky      { text-align: center; font-size: 0.7rem; color: var(--text-dim); margin-bottom: 16px; font-style: italic; }
+.reading-block    { margin-bottom: 16px; padding-left: 14px; border-left: 2px solid var(--border-gold); }
+.reading-position { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.reading-text     { font-size: clamp(13px, 3.5vw, 14px); font-style: italic; color: var(--text-mid); line-height: 1.7; }
+.reading-synthesis {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid var(--border-gold);
+  font-size: clamp(13px, 3.8vw, 15px); font-style: italic;
+  color: var(--text); line-height: 1.8; text-align: center;
+}
+
+.saved-indicator {
+  text-align: center; font-family: 'Cinzel', serif;
+  font-size: 0.5rem; letter-spacing: 0.15em;
+  color: var(--text-dim); margin-top: 12px;
+}
+.saved-indicator.cloud { color: var(--sage); }
+
+.gaia-stats {
+  text-align: center; margin-top: 16px;
+  font-family: 'Cinzel', serif; font-size: 0.5rem;
+  letter-spacing: 0.1em; color: var(--text-dim); opacity: 0.6;
+}
+
+/* ── SAFE AREA (notch/home bar) ─────────────── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .table-container {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="house">Digital Divination</div>
-  <h1>THE CLASSIC DRAW</h1>
-  <p class="sub">Smith's faces. Our backs.</p>
-  <p class="note">The Classic Deck — the Rider-Waite-Smith tarot of 1909, Pamela Colman Smith's own artwork, public domain and carried here untouched. The backs are ours: the house mosaic, the ferryman's coin. Three cards — past, present, future. Free, as every door in this house is free to open.</p>
-  <div id="gaiaStats"></div>
-  <div class="qbox"><input id="question" type="text" maxlength="240" placeholder="Ask, if you wish — or simply draw"></div>
-  <div class="table">
-    <div class="slot"><div class="pos">Past</div><div class="card3d"><div class="card" id="card0"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img0" alt=""></div></div></div><div class="reading" id="read0"></div></div>
-    <div class="slot"><div class="pos">Present</div><div class="card3d"><div class="card" id="card1"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img1" alt=""></div></div></div><div class="reading" id="read1"></div></div>
-    <div class="slot"><div class="pos">Future</div><div class="card3d"><div class="card" id="card2"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img2" alt=""></div></div></div><div class="reading" id="read2"></div></div>
+
+<div id="cardMosaic"></div>
+<canvas id="pontusAmbient"></canvas>
+<div id="drawOverlay"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-title">Digital Divination</div>
+    <div class="nav-brand-sub">Aspects of the Divine</div>
   </div>
-  <button id="drawBtn">Draw Three Cards</button><button class="again" id="againBtn">Draw Again</button>
-  <div class="doors">
-    <a href="draw.html">Draw in the Pantheon Deck — the gods' own cards</a>
-    <a class="gold outbound-charon" href="https://buy.stripe.com/eVq8wPfnKaTX98A9f22Ji00" target="_blank" rel="noopener">Meet the Ferryman — the Charon, $1.61</a>
-    <a href="storefront.html">The Store — every card, both decks</a>
-  </div>
-  <p class="foot">Artwork: Pamela Colman Smith, 1909 (public domain), via Wikimedia Commons. Meanings condensed from A. E. Waite, <i>The Pictorial Key to the Tarot</i> (1911).<br>Everything they click ends in a Charon.</p>
+  <ul class="nav-links">
+    <li><a href="index.html">Temple</a></li>
+    <li><a href="zodiac.html">Zodiac</a></li>
+    <li><a href="daily.html">Daily</a></li>
+    <li><a href="archive.html">Archive</a></li>
+  </ul>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="navDrawer" aria-hidden="true">
+  <ul>
+    <li><a href="index.html">Temple</a></li>
+    <li><a href="zodiac.html">Zodiac</a></li>
+    <li><a href="daily.html">Daily</a></li>
+    <li><a href="archive.html">Archive</a></li>
+  </ul>
 </div>
+
+<div class="table-container">
+
+  <div class="table-header">
+    <h1>🜏 Draw Three Cards</h1>
+    <div class="table-subtitle">Past · Present · Future · The Classic Deck</div>
+  </div>
+
+  <div class="db-status" id="dbStatus"></div>
+  <div class="sky-badge" id="skyBadge"></div>
+
+  <div class="sign-selector">
+    <label>Your Sign</label>
+    <select id="birthSign">
+      <option value="">— Select your sign —</option>
+    </select>
+  </div>
+
+  <div class="question-area">
+    <input type="text" class="question-input" id="questionInput"
+           placeholder="What question do you bring to the cards?"
+           maxlength="200" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+
+  <div class="deck-selector">
+    <button class="deck-option active"    data-deck="major"     onclick="App.setMode('major')">Major Arcana</button>
+    <button class="deck-option suit-fire"  data-deck="wands"     onclick="App.setMode('wands')">🔥 Wands</button>
+    <button class="deck-option suit-water" data-deck="cups"      onclick="App.setMode('cups')">🌊 Cups</button>
+    <button class="deck-option suit-earth" data-deck="pentacles" onclick="App.setMode('pentacles')">🜃 Pentacles</button>
+    <button class="deck-option suit-air"   data-deck="swords"    onclick="App.setMode('swords')">💨 Swords</button>
+    <button class="deck-option"            data-deck="full"      onclick="App.setMode('full')">Full Deck</button>
+  </div>
+
+  <div class="button-row">
+    <button class="btn-reveal" id="revealBtn" onclick="App.reveal()">▸ Reveal</button>
+    <button class="btn-new" onclick="App.reset()">New Reading</button>
+  </div>
+
+  <div class="spread" id="spread">
+    <div class="card-slot" id="slotPast">
+      <div class="card-inner" id="cardPast">
+        <div class="card-face card-back">
+          <div class="card-back-design">
+            <div class="card-back-sigil">🜏</div>
+            <div class="card-back-text">Past</div>
+          </div>
+        </div>
+        <div class="card-face card-front" id="frontPast"></div>
+      </div>
+    </div>
+
+    <div class="card-slot" id="slotPresent">
+      <div class="card-inner" id="cardPresent">
+        <div class="card-face card-back">
+          <div class="card-back-design">
+            <div class="card-back-sigil">🜏</div>
+            <div class="card-back-text">Present</div>
+          </div>
+        </div>
+        <div class="card-face card-front" id="frontPresent"></div>
+      </div>
+    </div>
+
+    <div class="card-slot" id="slotFuture">
+      <div class="card-inner" id="cardFuture">
+        <div class="card-face card-back">
+          <div class="card-back-design">
+            <div class="card-back-sigil">🜏</div>
+            <div class="card-back-text">Future</div>
+          </div>
+        </div>
+        <div class="card-face card-front" id="frontFuture"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reading-area" id="readingArea"></div>
+  <div class="gaia-stats" id="gaiaStats"></div>
+
+</div>
+
+<!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
+
+
+
+
+
+
+
 <script>
-let DECK = [];
+// ─── HAMBURGER ────────────────────────────────
+const hamburger = document.getElementById('navHamburger');
+const drawer    = document.getElementById('navDrawer');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = drawer.classList.contains('open');
+  drawer.classList.toggle('open', !isOpen);
+  hamburger.classList.toggle('open', !isOpen);
+  hamburger.setAttribute('aria-expanded', String(!isOpen));
+  drawer.setAttribute('aria-hidden', String(isOpen));
+});
+
+// Close drawer on nav link tap
+drawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+  });
+});
+
+// Close on outside tap
+document.addEventListener('touchstart', e => {
+  if (drawer.classList.contains('open') &&
+      !drawer.contains(e.target) &&
+      !hamburger.contains(e.target)) {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+}, { passive: true });
+
+// ─── SUPABASE CONFIG ──────────────────────────
 const SUPABASE_URL = 'https://kzcucjcyxybypncbdbws.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y3VjamN5eHlieXBuY2JkYndzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MzIwMTYsImV4cCI6MjA5MjAwODAxNn0.Z8A74B-Rck1POzWkvMXAnfNP6XObJ-MZxLpvOcAC_ig';
-let supabaseClient = null;
-function initSupabase(){ try { if (window.supabase && !supabaseClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){} }
-async function updateStats(){
-  initSupabase(); if (!supabaseClient) return;
-  try {
-    const { count, error } = await supabaseClient.from('readings').select('*', { count: 'exact', head: true });
-    if (!error && count) document.getElementById('gaiaStats').textContent = '\u{1F4DA} ' + count + ' readings in the Divine DB';
-  } catch(e){}
+
+// ─── MOSAIC BACKGROUND ────────────────────────
+const MAJOR_ARCANA = [{"id": "classic_00", "name": "The Fool", "image": "data/images/classic/classic_00.jpg"}, {"id": "classic_01", "name": "The Magician", "image": "data/images/classic/classic_01.jpg"}, {"id": "classic_02", "name": "The High Priestess", "image": "data/images/classic/classic_02.jpg"}, {"id": "classic_03", "name": "The Empress", "image": "data/images/classic/classic_03.jpg"}, {"id": "classic_04", "name": "The Emperor", "image": "data/images/classic/classic_04.jpg"}, {"id": "classic_05", "name": "The Hierophant", "image": "data/images/classic/classic_05.jpg"}, {"id": "classic_06", "name": "The Lovers", "image": "data/images/classic/classic_06.jpg"}, {"id": "classic_07", "name": "The Chariot", "image": "data/images/classic/classic_07.jpg"}, {"id": "classic_08", "name": "Strength", "image": "data/images/classic/classic_08.jpg"}, {"id": "classic_09", "name": "The Hermit", "image": "data/images/classic/classic_09.jpg"}, {"id": "classic_10", "name": "Wheel of Fortune", "image": "data/images/classic/classic_10.jpg"}, {"id": "classic_11", "name": "Justice", "image": "data/images/classic/classic_11.jpg"}, {"id": "classic_12", "name": "The Hanged Man", "image": "data/images/classic/classic_12.jpg"}, {"id": "classic_13", "name": "Death", "image": "data/images/classic/classic_13.jpg"}, {"id": "classic_14", "name": "Temperance", "image": "data/images/classic/classic_14.jpg"}, {"id": "classic_15", "name": "The Devil", "image": "data/images/classic/classic_15.jpg"}, {"id": "classic_16", "name": "The Tower", "image": "data/images/classic/classic_16.jpg"}, {"id": "classic_17", "name": "The Star", "image": "data/images/classic/classic_17.jpg"}, {"id": "classic_18", "name": "The Moon", "image": "data/images/classic/classic_18.jpg"}, {"id": "classic_19", "name": "The Sun", "image": "data/images/classic/classic_19.jpg"}, {"id": "classic_20", "name": "Judgement", "image": "data/images/classic/classic_20.jpg"}, {"id": "classic_21", "name": "The World", "image": "data/images/classic/classic_21.jpg"}];
+const MINOR_CARDS = [{"id": "classic_cups_ace", "name": "Ace of Cups", "image": "data/images/classic/classic_cups_ace.jpg"}, {"id": "classic_cups_02", "name": "Two of Cups", "image": "data/images/classic/classic_cups_02.jpg"}, {"id": "classic_cups_03", "name": "Three of Cups", "image": "data/images/classic/classic_cups_03.jpg"}, {"id": "classic_cups_04", "name": "Four of Cups", "image": "data/images/classic/classic_cups_04.jpg"}, {"id": "classic_cups_05", "name": "Five of Cups", "image": "data/images/classic/classic_cups_05.jpg"}, {"id": "classic_cups_06", "name": "Six of Cups", "image": "data/images/classic/classic_cups_06.jpg"}, {"id": "classic_cups_07", "name": "Seven of Cups", "image": "data/images/classic/classic_cups_07.jpg"}, {"id": "classic_cups_08", "name": "Eight of Cups", "image": "data/images/classic/classic_cups_08.jpg"}, {"id": "classic_cups_09", "name": "Nine of Cups", "image": "data/images/classic/classic_cups_09.jpg"}, {"id": "classic_cups_10", "name": "Ten of Cups", "image": "data/images/classic/classic_cups_10.jpg"}, {"id": "classic_cups_page", "name": "Page of Cups", "image": "data/images/classic/classic_cups_page.jpg"}, {"id": "classic_cups_knight", "name": "Knight of Cups", "image": "data/images/classic/classic_cups_knight.jpg"}, {"id": "classic_cups_queen", "name": "Queen of Cups", "image": "data/images/classic/classic_cups_queen.jpg"}, {"id": "classic_cups_king", "name": "King of Cups", "image": "data/images/classic/classic_cups_king.jpg"}, {"id": "classic_pentacles_ace", "name": "Ace of Pentacles", "image": "data/images/classic/classic_pentacles_ace.jpg"}, {"id": "classic_pentacles_02", "name": "Two of Pentacles", "image": "data/images/classic/classic_pentacles_02.jpg"}, {"id": "classic_pentacles_03", "name": "Three of Pentacles", "image": "data/images/classic/classic_pentacles_03.jpg"}, {"id": "classic_pentacles_04", "name": "Four of Pentacles", "image": "data/images/classic/classic_pentacles_04.jpg"}, {"id": "classic_pentacles_05", "name": "Five of Pentacles", "image": "data/images/classic/classic_pentacles_05.jpg"}, {"id": "classic_pentacles_06", "name": "Six of Pentacles", "image": "data/images/classic/classic_pentacles_06.jpg"}, {"id": "classic_pentacles_07", "name": "Seven of Pentacles", "image": "data/images/classic/classic_pentacles_07.jpg"}, {"id": "classic_pentacles_08", "name": "Eight of Pentacles", "image": "data/images/classic/classic_pentacles_08.jpg"}, {"id": "classic_pentacles_09", "name": "Nine of Pentacles", "image": "data/images/classic/classic_pentacles_09.jpg"}, {"id": "classic_pentacles_10", "name": "Ten of Pentacles", "image": "data/images/classic/classic_pentacles_10.jpg"}, {"id": "classic_pentacles_page", "name": "Page of Pentacles", "image": "data/images/classic/classic_pentacles_page.jpg"}, {"id": "classic_pentacles_knight", "name": "Knight of Pentacles", "image": "data/images/classic/classic_pentacles_knight.jpg"}, {"id": "classic_pentacles_queen", "name": "Queen of Pentacles", "image": "data/images/classic/classic_pentacles_queen.jpg"}, {"id": "classic_pentacles_king", "name": "King of Pentacles", "image": "data/images/classic/classic_pentacles_king.jpg"}, {"id": "classic_swords_ace", "name": "Ace of Swords", "image": "data/images/classic/classic_swords_ace.jpg"}, {"id": "classic_swords_02", "name": "Two of Swords", "image": "data/images/classic/classic_swords_02.jpg"}, {"id": "classic_swords_03", "name": "Three of Swords", "image": "data/images/classic/classic_swords_03.jpg"}, {"id": "classic_swords_04", "name": "Four of Swords", "image": "data/images/classic/classic_swords_04.jpg"}, {"id": "classic_swords_05", "name": "Five of Swords", "image": "data/images/classic/classic_swords_05.jpg"}, {"id": "classic_swords_06", "name": "Six of Swords", "image": "data/images/classic/classic_swords_06.jpg"}, {"id": "classic_swords_07", "name": "Seven of Swords", "image": "data/images/classic/classic_swords_07.jpg"}, {"id": "classic_swords_08", "name": "Eight of Swords", "image": "data/images/classic/classic_swords_08.jpg"}, {"id": "classic_swords_09", "name": "Nine of Swords", "image": "data/images/classic/classic_swords_09.jpg"}, {"id": "classic_swords_10", "name": "Ten of Swords", "image": "data/images/classic/classic_swords_10.jpg"}, {"id": "classic_swords_page", "name": "Page of Swords", "image": "data/images/classic/classic_swords_page.jpg"}, {"id": "classic_swords_knight", "name": "Knight of Swords", "image": "data/images/classic/classic_swords_knight.jpg"}, {"id": "classic_swords_queen", "name": "Queen of Swords", "image": "data/images/classic/classic_swords_queen.jpg"}, {"id": "classic_swords_king", "name": "King of Swords", "image": "data/images/classic/classic_swords_king.jpg"}, {"id": "classic_wands_ace", "name": "Ace of Wands", "image": "data/images/classic/classic_wands_ace.jpg"}, {"id": "classic_wands_02", "name": "Two of Wands", "image": "data/images/classic/classic_wands_02.jpg"}, {"id": "classic_wands_03", "name": "Three of Wands", "image": "data/images/classic/classic_wands_03.jpg"}, {"id": "classic_wands_04", "name": "Four of Wands", "image": "data/images/classic/classic_wands_04.jpg"}, {"id": "classic_wands_05", "name": "Five of Wands", "image": "data/images/classic/classic_wands_05.jpg"}, {"id": "classic_wands_06", "name": "Six of Wands", "image": "data/images/classic/classic_wands_06.jpg"}, {"id": "classic_wands_07", "name": "Seven of Wands", "image": "data/images/classic/classic_wands_07.jpg"}, {"id": "classic_wands_08", "name": "Eight of Wands", "image": "data/images/classic/classic_wands_08.jpg"}, {"id": "classic_wands_09", "name": "Nine of Wands", "image": "data/images/classic/classic_wands_09.jpg"}, {"id": "classic_wands_10", "name": "Ten of Wands", "image": "data/images/classic/classic_wands_10.jpg"}, {"id": "classic_wands_page", "name": "Page of Wands", "image": "data/images/classic/classic_wands_page.jpg"}, {"id": "classic_wands_knight", "name": "Knight of Wands", "image": "data/images/classic/classic_wands_knight.jpg"}, {"id": "classic_wands_queen", "name": "Queen of Wands", "image": "data/images/classic/classic_wands_queen.jpg"}, {"id": "classic_wands_king", "name": "King of Wands", "image": "data/images/classic/classic_wands_king.jpg"}];
+
+const MOSAIC_POOL = [...MAJOR_ARCANA, ...MAJOR_ARCANA, ...MAJOR_ARCANA, ...MINOR_CARDS];
+
+function buildMosaic() {
+  const mosaic = document.getElementById('cardMosaic');
+  // Fewer cells on mobile for performance
+  const isMobile = window.innerWidth <= 600;
+  const count = isMobile ? 12 : 36;
+  const cells = [];
+  for (let i = 0; i < count; i++) {
+    const card = MOSAIC_POOL[Math.floor(Math.random() * MOSAIC_POOL.length)];
+    cells.push(`<img src="${card.image}" alt="" loading="lazy" onerror="this.style.opacity='0'">`);
+  }
+  mosaic.innerHTML = cells.join('');
 }
-async function saveReading(picks, question){
-  initSupabase(); if (!supabaseClient) return;
-  const names = picks.map(p => p.card.name + (p.rev ? ' (reversed)' : ''));
-  const record = {
-    id: crypto.randomUUID(),
-    timestamp: new Date().toISOString(),
-    period: 'CLASSIC-3',
-    past_card: names[0], present_card: names[1], future_card: names[2],
-    reading_text: picks.map((p,i) => ['Past','Present','Future'][i] + ': ' + names[i] + ' — ' + (p.rev ? p.card.rev : p.card.up)).join(' | '),
-    user_question: question || null,
-    deck_mode: 'classic',
-    birth_sign: null
-  };
-  try { await supabaseClient.from('readings').insert([record]); updateStats(); } catch(e){}
+buildMosaic();
+
+setInterval(() => {
+  const imgs = document.querySelectorAll('#cardMosaic img');
+  if (imgs.length === 0) return;
+  const idx = Math.floor(Math.random() * imgs.length);
+  imgs[idx].src = MOSAIC_POOL[Math.floor(Math.random() * MOSAIC_POOL.length)].image;
+}, 8000);
+
+// ─── PONTUS AMBIENT ───────────────────────────
+const pCvs = document.getElementById('pontusAmbient');
+const pCtx = pCvs.getContext('2d');
+
+function resizePontus() {
+  pCvs.width  = window.innerWidth;
+  pCvs.height = window.innerHeight;
 }
-function pick3(){
-  const idx = new Set();
-  while (idx.size < 3) idx.add(Math.floor(Math.random() * DECK.length));
-  return [...idx].map(i => ({ card: DECK[i], rev: Math.random() < 0.35 }));
+window.addEventListener('resize', resizePontus);
+resizePontus();
+
+const TITANS   = ['Oceanus','Tethys','Pontus','Nereus','Doris','Thaumas','Phorcys','Ceto'];
+const pOffsets = TITANS.map(() => Math.random() * Math.PI * 2);
+
+function drawPontus() {
+  const W = pCvs.width, H = pCvs.height;
+  pCtx.clearRect(0, 0, W, H);
+  for (let d = TITANS.length - 1; d >= 0; d--) {
+    pOffsets[d] += 0.008 * (0.6 + d * 0.07);
+    const baseY = H * 0.25 + (d * (H * 0.095));
+    const amp   = 5 + d * 1.4;
+    const freq  = 0.012 + d * 0.002;
+    const b     = 35 + d * 10;
+    pCtx.beginPath();
+    pCtx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 4) {
+      const y = baseY
+        + Math.sin(x * freq + pOffsets[d]) * amp
+        + Math.sin(x * freq * 2.3 + pOffsets[d] * 0.7) * (amp * 0.28);
+      pCtx.lineTo(x, y);
+    }
+    pCtx.lineTo(W, H);
+    pCtx.closePath();
+    pCtx.fillStyle = `rgba(${14 + d * 3},${48 + b},${140 + d * 8},${0.16 + d * 0.03})`;
+    pCtx.fill();
+  }
+  requestAnimationFrame(drawPontus);
 }
-let drawn = false;
-async function loadDeck(){
-  try {
+drawPontus();
+
+// ─── APP CONTROLLER ──────────────────────────
+const App = (() => {
+  let mode = 'major';
+  let currentReading = null;
+  let supabaseClient = null;
+  let DECKS = null;
+
+  const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const SIGN_GLYPHS = {'Aries':'♈','Taurus':'♉','Gemini':'♊','Cancer':'♋','Leo':'♌','Virgo':'♍','Libra':'♎','Scorpio':'♏','Sagittarius':'♐','Capricorn':'♑','Aquarius':'♒','Pisces':'♓'};
+  const SUIT_DOMAIN = { major: 'Major Arcana', wands: 'Wands · Fire', cups: 'Cups · Water', pentacles: 'Pentacles · Earth', swords: 'Swords · Air' };
+
+  // ── Sky (inline Observe — period by the sun's hour, moon by SunCalc) ──
+  function getCurrentPeriod() {
+    const h = new Date().getHours();
+    return (h >= 6 && h < 18) ? 'SUN' : 'MOON';
+  }
+  function getMoonAspect() {
+    try {
+      const ph = SunCalc.getMoonIllumination(new Date()).phase;
+      const names = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Waning Crescent'];
+      return names[Math.floor(((ph + 0.0625) % 1) * 8)];
+    } catch(e) { return 'the Moon'; }
+  }
+
+  // ── Deck (the classic_deck.json — same house pattern as major/minor arcana) ──
+  async function loadDecks() {
+    if (DECKS) return DECKS;
     const r = await fetch('data/deck/classic_deck.json');
     const d = await r.json();
-    DECK = [...d.major_arcana, ...Object.values(d.minor_arcana).flat()]
-      .map(c => ({ id: c.id, name: c.name, up: c.upright, rev: c.reversed, image: c.image }));
-  } catch(e){ document.getElementById('gaiaStats').textContent = 'The deck could not be reached — try again in a moment.'; }
-}
-function draw(){
-  const picks = pick3();
-  picks.forEach((p, i) => {
-    const img = document.getElementById('img' + i);
-    img.src = p.card.image;
-    img.alt = p.card.name;
-    img.className = p.rev ? 'rev' : '';
-    const card = document.getElementById('card' + i);
-    card.classList.remove('flipped');
+    const minors = Object.values(d.minor_arcana).flat();
+    DECKS = { major: d.major_arcana, minor: minors, full: [...d.major_arcana, ...minors] };
+    return DECKS;
+  }
+  function poolFor(m) {
+    if (!DECKS) return [];
+    if (m === 'major') return DECKS.major;
+    if (m === 'full') return DECKS.full;
+    return DECKS.minor.filter(c => c.suit === m);
+  }
+  function uniformDraw(pool, n) {
+    const copy = [...pool];
+    const out = [];
+    while (out.length < n && copy.length) out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    return out;
+  }
+  function skyWeightedFuture(past, present, period) {
+    const pool = DECKS.full.filter(c => c.id !== past.id && c.id !== present.id);
+    const favored = period === 'SUN' ? ['fire', 'air'] : ['water', 'earth'];
+    let total = 0;
+    const weights = pool.map(c => {
+      let w = 1;
+      if (c.element && favored.includes(c.element)) w *= 1.6;
+      if (c.suit === 'major') w *= 1.2;
+      total += w;
+      return w;
+    });
+    let x = Math.random() * total;
+    for (let i = 0; i < pool.length; i++) { x -= weights[i]; if (x <= 0) return pool[i]; }
+    return pool[pool.length - 1];
+  }
+
+  // ── Rendering (same card + reading markup as the Pantheon draw) ──
+  function renderCard(card, position) {
+    const domain = SUIT_DOMAIN[card.suit] || 'Major Arcana';
+    const overlay = card.upright.length > 110 ? card.upright.slice(0, 107) + '…' : card.upright;
+    return `<img src="${card.image}" alt="${card.name}" onerror="this.outerHTML='<div class=\\'img-placeholder\\'>🜏</div>'">
+      <div class="card-info">
+        <div class="card-position">${position}</div>
+        <div class="card-name">${card.name}</div>
+        <div class="card-domain">${domain}</div>
+        <div class="card-overlay">${overlay}</div>
+      </div>`;
+  }
+  function renderReading(reading) {
+    const { past, present, future } = reading.cards;
+    const periodLabel = reading.period === 'SUN' ? 'Solar Reading' : 'Lunar Reading';
+    const block = (pos, card) => `
+      <div class="reading-block">
+        <div class="reading-position">${pos} — ${card.name}</div>
+        <div class="reading-text">${card.upright}</div>
+      </div>`;
+    const synthesis = `The thread runs from ${past.keywords[0]} — ${past.name} — through ${present.keywords[0]}, toward ${future.keywords[0]}. ${future.name} closes the weave: ${future.upright}`;
+    return `
+      <div class="reading-header">✦ Your Reading ✦</div>
+      <div class="reading-sky">${periodLabel} · Moon: ${getMoonAspect()} · The Classic Deck</div>
+      ${block('Past', past)}${block('Present', present)}${block('Future', future)}
+      <div class="reading-synthesis">${synthesis}</div>
+      <div class="saved-indicator" id="savedIndicator">Saving to DivineDB…</div>`;
+  }
+
+  function initSupabase() {
+    if (window.supabase && !supabaseClient) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      console.log('DivineDB client ready');
+    }
+  }
+
+  async function saveReadingToDivineDB(readingData) {
+    if (!supabaseClient) { initSupabase(); if (!supabaseClient) return null; }
+    try {
+      const record = {
+        id: crypto.randomUUID(),
+        timestamp: new Date().toISOString(),
+        period: readingData.period || 'UNKNOWN',
+        past_card: readingData.past?.name,
+        present_card: readingData.present?.name,
+        future_card: readingData.future?.name,
+        reading_text: readingData.synthesis,
+        user_question: readingData.question,
+        deck_mode: 'classic-' + mode,
+        birth_sign: readingData.birthSign
+      };
+      const { data, error } = await supabaseClient.from('readings').insert([record]);
+      if (error) { console.warn('DivineDB save failed:', error.message); return null; }
+      console.log('✅ Reading saved to DivineDB, ID:', data[0].id);
+      updateGaiaStats();
+      return data[0];
+    } catch (err) {
+      console.warn('DivineDB save exception:', err.message);
+      return null;
+    }
+  }
+
+  async function updateGaiaStats() {
+    const el = document.getElementById('gaiaStats');
+    if (!supabaseClient) { initSupabase(); if (!supabaseClient) return; }
+    try {
+      const { count, error } = await supabaseClient
+        .from('readings').select('*', { count: 'exact', head: true });
+      if (error) throw error;
+      if (el) el.textContent = `📚 ${count || 0} readings in DivineDB`;
+    } catch(e) { if (el) el.textContent = ''; }
+  }
+
+  function updateDBStatus() {
+    const el = document.getElementById('dbStatus');
+    if (supabaseClient) {
+      el.className = 'db-status connected';
+      el.textContent = '📖 Connected to DivineDB';
+    } else {
+      el.className = 'db-status offline';
+      el.textContent = '💾 Offline — readings saved locally';
+    }
+  }
+
+  async function init() {
+    initSupabase();
+    updateDBStatus();
+    updateGaiaStats();
+
+    const sel = document.getElementById('birthSign');
+    SIGNS.forEach(sign => {
+      const o = document.createElement('option');
+      o.value = sign;
+      o.textContent = `${SIGN_GLYPHS[sign]} ${sign}`;
+      sel.appendChild(o);
+    });
+
+    updateSkyBadge();
+    try { await loadDecks(); } catch(e) { console.warn('Deck preload failed:', e.message); }
+  }
+
+  function updateSkyBadge() {
+    const badge = document.getElementById('skyBadge');
+    try {
+      const period = getCurrentPeriod();
+      const dotClass = period === 'SUN' ? 'sun' : 'moon';
+      const label = period === 'SUN' ? 'Solar Reading' : 'Lunar Reading';
+      badge.innerHTML = `<span class="period-dot ${dotClass}"></span> ${label} · Moon: ${getMoonAspect()}`;
+    } catch(e) {
+      badge.innerHTML = 'Sky unavailable · offline reading';
+    }
+  }
+
+  function setMode(newMode) {
+    mode = newMode;
+    document.querySelectorAll('.deck-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.deck === mode);
+    });
+    reset();
+  }
+
+  async function reveal() {
+    const btn = document.getElementById('revealBtn');
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Shuffling...';
+
+    try {
+      await loadDecks();
+
+      const question  = document.getElementById('questionInput').value.trim() || null;
+      const birthSign = document.getElementById('birthSign').value || null;
+      const period    = getCurrentPeriod();
+
+      const pool = poolFor(mode);
+      if (pool.length === 0) throw new Error('No cards in selected deck');
+
+      const [past, present] = uniformDraw(pool, 2);
+      let future;
+      try {
+        future = skyWeightedFuture(past, present, period);
+      } catch(e) {
+        const futurePool = pool.filter(c => c.id !== past.id && c.id !== present.id);
+        future = uniformDraw(futurePool.length > 0 ? futurePool : pool, 1)[0];
+      }
+
+      currentReading = { past, present, future, question, period, birthSign };
+
+      document.getElementById('frontPast').innerHTML    = renderCard(past,    'past');
+      document.getElementById('frontPresent').innerHTML = renderCard(present, 'present');
+      document.getElementById('frontFuture').innerHTML  = renderCard(future,  'future');
+
+      const cardPast    = document.getElementById('cardPast');
+      const cardPresent = document.getElementById('cardPresent');
+      const cardFuture  = document.getElementById('cardFuture');
+
+      cardPast.classList.remove('flipped');
+      cardPresent.classList.remove('flipped');
+      cardFuture.classList.remove('flipped');
+      void cardPast.offsetWidth;
+
+      setTimeout(() => cardPast.classList.add('flipped'),    100);
+      setTimeout(() => cardPresent.classList.add('flipped'), 400);
+      setTimeout(() => cardFuture.classList.add('flipped'),  700);
+
+      setTimeout(async () => {
+        const reading = {
+          cards: { past, present, future },
+          question: question || 'The unspoken question',
+          period, synthesis: ''
+        };
+        const readingHtml = renderReading(reading);
+        const readingArea = document.getElementById('readingArea');
+        readingArea.innerHTML = readingHtml;
+        readingArea.classList.add('visible');
+        readingArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        const synthesisMatch = readingHtml.match(/<div class="reading-synthesis">(.*?)<\/div>/s);
+        const synthesis = synthesisMatch ? synthesisMatch[1].replace(/<[^>]*>/g, '') : '';
+
+        await saveReadingToDivineDB({ period, past, present, future, synthesis, question, birthSign });
+        const ind = document.getElementById('savedIndicator');
+        if (ind) { ind.textContent = '✦ Written to the DivineDB'; ind.classList.add('cloud'); }
+
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }, 1200);
+
+    } catch(err) {
+      console.error('Reveal failed:', err);
+      btn.textContent = 'Error — Try Again';
+      btn.disabled = false;
+    }
+  }
+
+  function reset() {
+    currentReading = null;
+    ['cardPast','cardPresent','cardFuture'].forEach(id => {
+      document.getElementById(id).classList.remove('flipped');
+    });
+    document.getElementById('readingArea').classList.remove('visible');
+    document.getElementById('readingArea').innerHTML = '';
+    document.getElementById('revealBtn').disabled = false;
+    document.getElementById('revealBtn').textContent = '▸ Reveal';
     setTimeout(() => {
-      card.classList.add('flipped');
-      document.getElementById('read' + i).innerHTML =
-        '<div class="cname">' + p.card.name + (p.rev ? ' <span class="rv">reversed</span>' : '') + '</div>' +
-        '<div class="cmean">' + (p.rev ? p.card.rev : p.card.up) + '</div>';
-    }, 250 + i * 350);
-  });
-  const q = document.getElementById('question').value.trim();
-  setTimeout(() => saveReading(picks, q), 1600);
-  document.getElementById('drawBtn').textContent = 'Draw Three Cards';
-  document.getElementById('againBtn').style.display = 'inline-block';
-  drawn = true;
-}
-document.getElementById('drawBtn').addEventListener('click', draw);
-document.getElementById('againBtn').addEventListener('click', draw);
-document.querySelectorAll('a.outbound-charon').forEach(a => a.addEventListener('click', () => {
-  if (window.goatcounter) goatcounter.count({ path: 'outbound-charon', title: 'Outbound Charon (classic draw)', event: true });
-}));
-loadDeck().then(updateStats);
+      ['frontPast','frontPresent','frontFuture'].forEach(id => {
+        document.getElementById(id).innerHTML = '';
+      });
+    }, 400);
+  }
+
+  return { init, reveal, reset, setMode };
+})();
+
+document.addEventListener('DOMContentLoaded', () => App.init());
 </script>
+
+<script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
