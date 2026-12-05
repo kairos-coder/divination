@@ -290,5 +290,14 @@ function renderCard(card, container, isMajor) {
 loadGallery();
 </script>
 
+<script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[href*="buy.stripe.com"], a[href*="donate.stripe.com"]');
+  if(a && window.goatcounter && window.goatcounter.count){
+    window.goatcounter.count({path: 'outbound-charon', title: 'outbound-charon', event: true});
+  }
+});
+</script>
 </body>
 </html>
