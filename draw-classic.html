@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Classic Draw — Digital Divination</title>
+<meta name="description" content="Draw three cards from the Classic Deck — Pamela Colman Smith's 1909 faces, the house's own backs. Free, no sign-up.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0c0a08; color: #e8ddc9; font-family: Georgia, 'Times New Roman', serif; min-height: 100vh; padding: 28px 16px 60px; }
+  .wrap { max-width: 860px; margin: 0 auto; text-align: center; }
+  .house { letter-spacing: .35em; font-size: 11px; color: #9b8a6a; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 6vw, 46px); color: #c9a25f; font-weight: normal; margin: 10px 0 4px; letter-spacing: .06em; }
+  .sub { font-style: italic; color: #b8a888; font-size: 15px; margin-bottom: 6px; }
+  .note { color: #8a7c62; font-size: 13px; max-width: 560px; margin: 0 auto 26px; line-height: 1.55; }
+  #gaiaStats { color: #6f6350; font-size: 12px; margin-bottom: 18px; min-height: 15px; }
+  .qbox { max-width: 520px; margin: 0 auto 22px; }
+  .qbox input { width: 100%; background: #171310; border: 1px solid #3a3125; color: #e8ddc9; padding: 12px 14px; font-family: Georgia, serif; font-size: 15px; border-radius: 4px; text-align: center; }
+  .qbox input::placeholder { color: #6f6350; font-style: italic; }
+  .table { display: flex; justify-content: center; gap: clamp(10px, 3vw, 26px); flex-wrap: wrap; margin-bottom: 8px; }
+  .slot { width: clamp(100px, 28vw, 168px); }
+  .pos { letter-spacing: .25em; font-size: 11px; color: #9b8a6a; text-transform: uppercase; margin-bottom: 8px; }
+  .card3d { perspective: 900px; width: 100%; aspect-ratio: 500/872; }
+  .card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.7,.3,1); }
+  .card.flipped { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; overflow: hidden; }
+  .face.front { transform: rotateY(180deg); background: #111; }
+  .face.front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .face.front img.rev { transform: rotate(180deg); }
+  .face.back {
+    border: 1px solid #c9a25f;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(201,162,95,.20) 0 18%, transparent 19%),
+      repeating-linear-gradient(45deg, #171208 0 14px, #1f1809 14px 28px),
+      repeating-linear-gradient(-45deg, #171208 0 14px, #241b0c 14px 28px);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 6px #0c0a08, inset 0 0 0 7px rgba(201,162,95,.55);
+  }
+  .face.back .coin { width: 44%; aspect-ratio: 1; border: 2px solid #c9a25f; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #c9a25f; font-size: clamp(20px, 5vw, 32px); background: rgba(12,10,8,.72); }
+  .reading { min-height: 96px; margin-top: 10px; }
+  .cname { color: #e8ddc9; font-size: 15px; }
+  .cname .rv { color: #b0764a; font-style: italic; font-size: 13px; }
+  .cmean { color: #a99a7d; font-size: 13px; line-height: 1.5; margin-top: 4px; }
+  #drawBtn { background: linear-gradient(180deg, #d9b877, #b98f3e); color: #171106; border: none; font-family: Georgia, serif; font-size: 17px; letter-spacing: .12em; padding: 14px 38px; border-radius: 4px; cursor: pointer; margin: 18px 0 6px; text-transform: uppercase; }
+  #drawBtn:active { transform: scale(.98); }
+  .again { background: none; border: 1px solid #3a3125; color: #9b8a6a; font-family: Georgia, serif; font-size: 13px; padding: 9px 20px; border-radius: 4px; cursor: pointer; margin-left: 8px; display: none; }
+  .doors { margin-top: 42px; border-top: 1px solid #2a2318; padding-top: 26px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .doors a { color: #c9a25f; text-decoration: none; border: 1px solid #3a3125; padding: 12px 22px; border-radius: 4px; width: min(430px, 92%); font-size: 15px; background: #12100c; }
+  .doors a.gold { background: linear-gradient(180deg, #d9b877, #b98f3e); color: #171106; border: none; font-weight: bold; }
+  .foot { margin-top: 30px; color: #5d5342; font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="house">Digital Divination</div>
+  <h1>THE CLASSIC DRAW</h1>
+  <p class="sub">Smith's faces. Our backs.</p>
+  <p class="note">The Classic Deck — the Rider-Waite-Smith tarot of 1909, Pamela Colman Smith's own artwork, public domain and carried here untouched. The backs are ours: the house mosaic, the ferryman's coin. Three cards — past, present, future. Free, as every door in this house is free to open.</p>
+  <div id="gaiaStats"></div>
+  <div class="qbox"><input id="question" type="text" maxlength="240" placeholder="Ask, if you wish — or simply draw"></div>
+  <div class="table">
+    <div class="slot"><div class="pos">Past</div><div class="card3d"><div class="card" id="card0"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img0" alt=""></div></div></div><div class="reading" id="read0"></div></div>
+    <div class="slot"><div class="pos">Present</div><div class="card3d"><div class="card" id="card1"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img1" alt=""></div></div></div><div class="reading" id="read1"></div></div>
+    <div class="slot"><div class="pos">Future</div><div class="card3d"><div class="card" id="card2"><div class="face back"><div class="coin">&#9972;</div></div><div class="face front"><img id="img2" alt=""></div></div></div><div class="reading" id="read2"></div></div>
+  </div>
+  <button id="drawBtn">Draw Three Cards</button><button class="again" id="againBtn">Draw Again</button>
+  <div class="doors">
+    <a href="draw.html">Draw in the Pantheon Deck — the gods' own cards</a>
+    <a class="gold outbound-charon" href="https://buy.stripe.com/eVq8wPfnKaTX98A9f22Ji00" target="_blank" rel="noopener">Meet the Ferryman — the Charon, $1.61</a>
+    <a href="storefront.html">The Store — every card, both decks</a>
+  </div>
+  <p class="foot">Artwork: Pamela Colman Smith, 1909 (public domain), via Wikimedia Commons. Meanings condensed from A. E. Waite, <i>The Pictorial Key to the Tarot</i> (1911).<br>Everything they click ends in a Charon.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+let DECK = [];
+const SUPABASE_URL = 'https://kzcucjcyxybypncbdbws.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt6Y3VjamN5eHlieXBuY2JkYndzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MzIwMTYsImV4cCI6MjA5MjAwODAxNn0.Z8A74B-Rck1POzWkvMXAnfNP6XObJ-MZxLpvOcAC_ig';
+let supabaseClient = null;
+function initSupabase(){ try { if (window.supabase && !supabaseClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch(e){} }
+async function updateStats(){
+  initSupabase(); if (!supabaseClient) return;
+  try {
+    const { count, error } = await supabaseClient.from('readings').select('*', { count: 'exact', head: true });
+    if (!error && count) document.getElementById('gaiaStats').textContent = '\u{1F4DA} ' + count + ' readings in the Divine DB';
+  } catch(e){}
+}
+async function saveReading(picks, question){
+  initSupabase(); if (!supabaseClient) return;
+  const names = picks.map(p => p.card.name + (p.rev ? ' (reversed)' : ''));
+  const record = {
+    id: crypto.randomUUID(),
+    timestamp: new Date().toISOString(),
+    period: 'CLASSIC-3',
+    past_card: names[0], present_card: names[1], future_card: names[2],
+    reading_text: picks.map((p,i) => ['Past','Present','Future'][i] + ': ' + names[i] + ' — ' + (p.rev ? p.card.rev : p.card.up)).join(' | '),
+    user_question: question || null,
+    deck_mode: 'classic',
+    birth_sign: null
+  };
+  try { await supabaseClient.from('readings').insert([record]); updateStats(); } catch(e){}
+}
+function pick3(){
+  const idx = new Set();
+  while (idx.size < 3) idx.add(Math.floor(Math.random() * DECK.length));
+  return [...idx].map(i => ({ card: DECK[i], rev: Math.random() < 0.35 }));
+}
+let drawn = false;
+async function loadDeck(){
+  try {
+    const r = await fetch('data/deck/classic_deck.json');
+    const d = await r.json();
+    DECK = [...d.major_arcana, ...Object.values(d.minor_arcana).flat()]
+      .map(c => ({ id: c.id, name: c.name, up: c.upright, rev: c.reversed, image: c.image }));
+  } catch(e){ document.getElementById('gaiaStats').textContent = 'The deck could not be reached — try again in a moment.'; }
+}
+function draw(){
+  const picks = pick3();
+  picks.forEach((p, i) => {
+    const img = document.getElementById('img' + i);
+    img.src = p.card.image;
+    img.alt = p.card.name;
+    img.className = p.rev ? 'rev' : '';
+    const card = document.getElementById('card' + i);
+    card.classList.remove('flipped');
+    setTimeout(() => {
+      card.classList.add('flipped');
+      document.getElementById('read' + i).innerHTML =
+        '<div class="cname">' + p.card.name + (p.rev ? ' <span class="rv">reversed</span>' : '') + '</div>' +
+        '<div class="cmean">' + (p.rev ? p.card.rev : p.card.up) + '</div>';
+    }, 250 + i * 350);
+  });
+  const q = document.getElementById('question').value.trim();
+  setTimeout(() => saveReading(picks, q), 1600);
+  document.getElementById('drawBtn').textContent = 'Draw Three Cards';
+  document.getElementById('againBtn').style.display = 'inline-block';
+  drawn = true;
+}
+document.getElementById('drawBtn').addEventListener('click', draw);
+document.getElementById('againBtn').addEventListener('click', draw);
+document.querySelectorAll('a.outbound-charon').forEach(a => a.addEventListener('click', () => {
+  if (window.goatcounter) goatcounter.count({ path: 'outbound-charon', title: 'Outbound Charon (classic draw)', event: true });
+}));
+loadDeck().then(updateStats);
+</script>
+</body>
+</html>
