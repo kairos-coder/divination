@@ -499,6 +499,30 @@ nav {
   font-size: 0.8rem; color: var(--text-dim);
 }
 .manual-door a { color: var(--gold-light); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+.telos-chat-toggle { text-align: center; margin-top: 14px; }
+.telos-chat-btn {
+  font-family: 'Cinzel', serif; letter-spacing: 2px; font-size: 0.75rem;
+  background: transparent; color: var(--gold-light);
+  border: 1px solid var(--border-gold); border-radius: 999px;
+  padding: 9px 22px; cursor: pointer;
+}
+.telos-chat-btn:hover { background: rgba(212,175,55,0.12); }
+.telos-chat { margin-top: 14px; border-top: 1px solid var(--border-gold); padding-top: 14px; }
+.telos-log { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.telos-msg { font-size: clamp(13px, 3.5vw, 14px); line-height: 1.65; padding: 9px 12px; border-radius: 10px; max-width: 92%; }
+.telos-msg.seeker { align-self: flex-end; background: rgba(212,175,55,0.10); color: var(--text); }
+.telos-msg.telos { align-self: flex-start; background: rgba(24,24,56,0.75); border-left: 2px solid var(--border-gold); color: var(--text-mid); }
+.telos-input-row { display: flex; gap: 8px; }
+.telos-input-row input {
+  flex: 1; background: rgba(10,10,24,0.8); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); padding: 10px 12px; font-size: 14px;
+  font-family: Georgia, serif;
+}
+.telos-input-row button {
+  font-family: 'Cinzel', serif; letter-spacing: 1px; font-size: 0.75rem;
+  background: rgba(212,175,55,0.15); color: var(--gold-light);
+  border: 1px solid var(--border-gold); border-radius: 8px; padding: 10px 16px; cursor: pointer;
+}
 
 .gaia-stats {
   text-align: center; margin-top: 16px;
@@ -854,7 +878,62 @@ const App = (() => {
       <div class="telos-header">✦ Telos — the Companion ✦</div>
       <div class="telos-note">Telos keeps the manual open at the pages of your draw. He knows the book, not you — no account, no memory; when you leave, he keeps nothing.</div>
       ${entry('Past', past)}${entry('Present', present)}${entry('Future', future)}
-      <div class="telos-door"><a href="manual.html">Read the whole Companion Manual</a></div>`;
+      <div class="telos-door"><a href="manual.html">Read the whole Companion Manual</a></div>
+      <div class="telos-chat-toggle"><button class="telos-chat-btn" id="telosChatBtn">Talk with Telos — if you wish</button></div>
+      <div class="telos-chat" id="telosChat" hidden>
+        <div class="telos-log" id="telosLog"></div>
+        <div class="telos-input-row">
+          <input id="telosInput" type="text" maxlength="500" placeholder="Ask about your cards…">
+          <button id="telosSend">Ask</button>
+        </div>
+      </div>`;
+  }
+  let telosMessages = [];
+  let telosReading = null;
+  function telosSystemPrompt() {
+    const { past, present, future } = telosReading.cards;
+    const line = (pos, c) => {
+      const e = COMPANION[c.id] || {};
+      return `${pos}: ${c.name}. House meaning: ${c.upright} Waite's description: ${e.description || ''} Waite's meaning: ${e.meaning || ''} Reversed: ${e.reversed || ''}`;
+    };
+    return `You are Telos, the companion of Digital Divination and keeper of its Companion Manual — A. E. Waite's Pictorial Key to the Tarot (1910), the book Pamela Colman Smith illustrated this deck for. A seeker has just drawn three cards from the Classic Deck:
+${line('Past', past)}
+${line('Present', present)}
+${line('Future', future)}
+Help the seeker understand these cards from the manual: what is pictured, what Waite said, how the three sit together. Rules: the cards show the weather around a question, not a verdict — never promise outcomes, never issue prophecies or certainties. You are anonymous and keep nothing: you know only this draw and this conversation, and you say so if asked about past readings. No medical, legal, or financial advice. Keep answers short — two to four sentences — in a calm, plain, warm register. Quote Waite briefly when his words serve.`;
+  }
+  function telosAdd(cls, text) {
+    const log = document.getElementById('telosLog');
+    if (!log) return;
+    const d = document.createElement('div');
+    d.className = 'telos-msg ' + cls; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  async function telosAsk() {
+    const input = document.getElementById('telosInput');
+    const q = (input.value || '').trim();
+    if (!q || !telosReading) return;
+    input.value = '';
+    telosAdd('seeker', q);
+    telosMessages.push({ role: 'user', content: q });
+    telosAdd('telos', 'Telos is reading the pages…');
+    const log = document.getElementById('telosLog');
+    const pending = log.lastChild;
+    try {
+      const r = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: [{ role: 'system', content: telosSystemPrompt() }, ...telosMessages] })
+      });
+      const j = await r.json();
+      const a = j.choices[0].message.content.trim();
+      pending.textContent = a;
+      telosMessages.push({ role: 'assistant', content: a });
+    } catch (e) {
+      const c = telosReading.cards.present;
+      const en = COMPANION[c.id] || {};
+      pending.textContent = 'The line beyond the book is quiet just now, so Telos answers from the manual alone. Of your present card, ' + c.name + ', Waite writes: ' + (en.meaning || c.upright);
+    }
+    log.scrollTop = log.scrollHeight;
   }
 
   function initSupabase() {
@@ -1004,6 +1083,7 @@ const App = (() => {
         readingArea.innerHTML = readingHtml;
         readingArea.classList.add('visible');
         readingArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        telosReading = reading; telosMessages = [];
         loadCompanion().then(() => {
           const t = document.getElementById('telosArea');
           if (t) { t.innerHTML = renderTelos(reading); t.classList.add('visible'); }
@@ -1027,6 +1107,22 @@ const App = (() => {
     }
   }
 
+  document.getElementById('telosArea').addEventListener('click', (ev) => {
+    if (ev.target && ev.target.id === 'telosChatBtn') {
+      const chat = document.getElementById('telosChat');
+      if (chat) {
+        chat.hidden = !chat.hidden;
+        if (!chat.hidden && !telosMessages.length) {
+          telosAdd('telos', 'I keep the manual open at the pages of your draw. Ask me what a card pictures, what Waite wrote of it, or how the three sit together.');
+        }
+      }
+    }
+    if (ev.target && ev.target.id === 'telosSend') telosAsk();
+  });
+  document.getElementById('telosArea').addEventListener('keydown', (ev) => {
+    if (ev.target && ev.target.id === 'telosInput' && ev.key === 'Enter') telosAsk();
+  });
+
   function reset() {
     currentReading = null;
     ['cardPast','cardPresent','cardFuture'].forEach(id => {
@@ -1036,6 +1132,7 @@ const App = (() => {
     document.getElementById('readingArea').innerHTML = '';
     const t = document.getElementById('telosArea');
     if (t) { t.classList.remove('visible'); t.innerHTML = ''; }
+    telosReading = null; telosMessages = [];
     document.getElementById('revealBtn').disabled = false;
     document.getElementById('revealBtn').textContent = '▸ Reveal';
     setTimeout(() => {
