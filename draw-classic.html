@@ -470,6 +470,36 @@ nav {
 }
 .saved-indicator.cloud { color: var(--sage); }
 
+.telos-area {
+  max-width: 600px; margin: 0 auto 24px;
+  padding: clamp(16px, 4vw, 24px) clamp(14px, 4vw, 20px);
+  background: rgba(14,14,34,0.82);
+  border: 1px solid var(--border-gold); border-radius: 12px;
+  display: none;
+}
+.telos-area.visible { display: block; animation: fadeUp 0.6s ease; }
+.telos-header {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(13px, 4vw, 16px);
+  color: var(--gold-light); text-align: center; margin-bottom: 8px;
+}
+.telos-note {
+  text-align: center; font-size: 0.72rem; color: var(--text-dim);
+  font-style: italic; margin-bottom: 18px; line-height: 1.6;
+}
+.telos-entry { margin-bottom: 18px; padding-left: 14px; border-left: 2px solid var(--border-gold); }
+.telos-entry:last-of-type { margin-bottom: 6px; }
+.telos-position { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+.telos-label { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-top: 8px; margin-bottom: 2px; }
+.telos-text { font-size: clamp(13px, 3.5vw, 14px); color: var(--text-mid); line-height: 1.7; }
+.telos-door { text-align: center; margin-top: 16px; font-size: 0.8rem; }
+.telos-door a { color: var(--gold-light); }
+.manual-door {
+  max-width: 600px; margin: 0 auto 32px; text-align: center;
+  font-size: 0.8rem; color: var(--text-dim);
+}
+.manual-door a { color: var(--gold-light); font-family: 'Cinzel', serif; letter-spacing: 1px; }
+
 .gaia-stats {
   text-align: center; margin-top: 16px;
   font-family: 'Cinzel', serif; font-size: 0.5rem;
@@ -591,6 +621,8 @@ nav {
   </div>
 
   <div class="reading-area" id="readingArea"></div>
+  <div class="telos-area" id="telosArea"></div>
+  <div class="manual-door"><a href="manual.html">The Companion Manual</a> — Waite's <em>Pictorial Key</em>, kept open by Telos</div>
   <div class="gaia-stats" id="gaiaStats"></div>
 
 </div>
@@ -795,6 +827,36 @@ const App = (() => {
       <div class="saved-indicator" id="savedIndicator">Saving to DivineDB…</div>`;
   }
 
+  let COMPANION = null;
+  async function loadCompanion() {
+    if (COMPANION) return COMPANION;
+    try {
+      const r = await fetch('data/deck/companion-entries.json');
+      COMPANION = await r.json();
+    } catch (e) { COMPANION = {}; }
+    return COMPANION;
+  }
+  function renderTelos(reading) {
+    const { past, present, future } = reading.cards;
+    const entry = (pos, card) => {
+      const e = COMPANION[card.id];
+      if (!e) return '';
+      const rev = e.reversed ? `<div class="telos-label">Reversed</div><div class="telos-text">${e.reversed}</div>` : '';
+      const desc = e.description ? `<div class="telos-label">What you see</div><div class="telos-text">${e.description}</div>` : '';
+      return `<div class="telos-entry">
+        <div class="telos-position">${pos} — ${card.name}</div>
+        ${desc}
+        <div class="telos-label">Waite's meaning</div><div class="telos-text">${e.meaning}</div>
+        ${rev}
+      </div>`;
+    };
+    return `
+      <div class="telos-header">✦ Telos — the Companion ✦</div>
+      <div class="telos-note">Telos keeps the manual open at the pages of your draw. He knows the book, not you — no account, no memory; when you leave, he keeps nothing.</div>
+      ${entry('Past', past)}${entry('Present', present)}${entry('Future', future)}
+      <div class="telos-door"><a href="manual.html">Read the whole Companion Manual</a></div>`;
+  }
+
   function initSupabase() {
     if (window.supabase && !supabaseClient) {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -942,6 +1004,10 @@ const App = (() => {
         readingArea.innerHTML = readingHtml;
         readingArea.classList.add('visible');
         readingArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        loadCompanion().then(() => {
+          const t = document.getElementById('telosArea');
+          if (t) { t.innerHTML = renderTelos(reading); t.classList.add('visible'); }
+        });
 
         const synthesisMatch = readingHtml.match(/<div class="reading-synthesis">(.*?)<\/div>/s);
         const synthesis = synthesisMatch ? synthesisMatch[1].replace(/<[^>]*>/g, '') : '';
@@ -968,6 +1034,8 @@ const App = (() => {
     });
     document.getElementById('readingArea').classList.remove('visible');
     document.getElementById('readingArea').innerHTML = '';
+    const t = document.getElementById('telosArea');
+    if (t) { t.classList.remove('visible'); t.innerHTML = ''; }
     document.getElementById('revealBtn').disabled = false;
     document.getElementById('revealBtn').textContent = '▸ Reveal';
     setTimeout(() => {
