@@ -227,6 +227,23 @@ nav {
   min-height: 44px;
 }
 .sign-selector select:focus { border-color: var(--gold); outline: none; }
+.sign-selector input[type="date"] {
+  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  background: rgba(24,24,56,0.75);
+  border: 1px solid var(--border);
+  color: var(--text); padding: 10px 16px;
+  border-radius: 6px; cursor: pointer;
+  max-width: 260px; width: 100%;
+  backdrop-filter: blur(8px);
+  color-scheme: dark;
+}
+.sign-selector input[type="date"]:focus { border-color: var(--gold); outline: none; }
+.birthday-block { margin-top: 12px; }
+.birth-card-line {
+  margin-top: 8px; font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; color: var(--gold-light);
+}
+.birthday-note { margin-top: 4px; font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.04em; }
 
 /* ── QUESTION INPUT ─────────────────────────── */
 .question-area { text-align: center; margin-bottom: 18px; }
@@ -584,6 +601,12 @@ nav {
     <select id="birthSign">
       <option value="">— Select your sign —</option>
     </select>
+    <div class="birthday-block">
+      <label>Or enter your birthday</label>
+      <input type="date" id="birthDate">
+      <div class="birth-card-line" id="birthCardLine" hidden></div>
+      <div class="birthday-note">The date stays on this page — only your sign rides with the reading.</div>
+    </div>
   </div>
 
   <div class="question-area">
@@ -1003,6 +1026,30 @@ Help the seeker understand these cards from the manual: what is pictured, what W
       o.textContent = `${SIGN_GLYPHS[sign]} ${sign}`;
       sel.appendChild(o);
     });
+
+    const bd = document.getElementById('birthDate');
+    if (bd) {
+      bd.max = new Date().toISOString().slice(0, 10);
+      bd.addEventListener('change', () => {
+        if (!bd.value) return;
+        const [yy, mm, dd] = bd.value.split('-').map(Number);
+        const ranges = [[1,19,'Capricorn','Aquarius'],[2,18,'Aquarius','Pisces'],[3,20,'Pisces','Aries'],[4,19,'Aries','Taurus'],[5,20,'Taurus','Gemini'],[6,20,'Gemini','Cancer'],[7,22,'Cancer','Leo'],[8,22,'Leo','Virgo'],[9,22,'Virgo','Libra'],[10,22,'Libra','Scorpio'],[11,21,'Scorpio','Sagittarius'],[12,21,'Sagittarius','Capricorn']];
+        const r = ranges[mm - 1];
+        const sign = dd <= r[1] ? r[2] : r[3];
+        sel.value = sign;
+        let n = String(yy) + String(mm).padStart(2, '0') + String(dd).padStart(2, '0');
+        let sum = n.split('').reduce((a, c) => a + Number(c), 0);
+        while (sum > 22) sum = String(sum).split('').reduce((a, c) => a + Number(c), 0);
+        const num = sum === 22 ? 0 : sum;
+        const majors = (DECKS.major || []);
+        const card = majors.find(c => parseInt(c.id.split('_')[1], 10) === num);
+        const line = document.getElementById('birthCardLine');
+        if (line) {
+          line.hidden = false;
+          line.textContent = card ? `${SIGN_GLYPHS[sign] || ''} ${sign} · Your birth card: ${card.name}` : `${sign}`;
+        }
+      });
+    }
 
     updateSkyBadge();
     try { await loadDecks(); } catch(e) { console.warn('Deck preload failed:', e.message); }
