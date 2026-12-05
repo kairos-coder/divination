@@ -4,23 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- SEO -->
-<meta name="description" content="Digital Divination — two decks by Ealdforn: the Modern Arcana, a 79-card oracle of the gods, and the Classic Arcana, the Rider-Waite-Smith tarot of 1909. Free three-card readings. Draw Past, Present, Future.">
+<meta name="description" content="Free three-card tarot reading — past, present, future — with no sign-up. Choose the 79-card Modern Pantheon deck or the classic Rider-Waite-Smith deck (1909).">
 <meta name="keywords" content="tarot, divination, oracle, Greek mythology, tarot reading, digital tarot, Ealdforn, free tarot reading, three card spread">
 <meta name="author" content="Mategwas Taurinus">
 
 <!-- Open Graph (Facebook, Discord previews) -->
-<meta property="og:title" content="Digital Divination — Aspects of the Divine">
-<meta property="og:description" content="Every age gets the gods it deserves. A 79-card oracle deck by Ealdforn. Draw your free three-card reading.">
-<meta property="og:image" content="https://kairos-coder.github.io/divination/data/images/major/sun.png">
+<meta property="og:title" content="Digital Divination — Free Three-Card Tarot Reading: Modern Pantheon & Classic Rider-Waite-Smith">
+<meta property="og:description" content="Draw three free tarot cards — past, present, future — with no sign-up. Choose the 79-card Modern Pantheon deck or the classic Rider-Waite-Smith deck from 1909, and sit with what the cards bring to mind.">
+<meta property="og:image" content="https://kairos-coder.github.io/divination/data/images/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Sun from the 1909 Rider-Waite-Smith deck beside Apollo, the Sun of the Modern Pantheon deck">
+<meta property="og:site_name" content="Digital Divination">
 <meta property="og:url" content="https://kairos-coder.github.io/divination/">
 <meta property="og:type" content="website">
 
 <!-- Twitter/X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Digital Divination — Aspects of the Divine">
-<meta name="twitter:description" content="Every age gets the gods it deserves. Draw your cards.">
-<meta name="twitter:image" content="https://kairos-coder.github.io/divination/data/images/major/sun.png">
-<title>Digital Divination — Free Three-Card Tarot Oracle by Ealdforn</title>
+<meta name="twitter:title" content="Digital Divination — Free Three-Card Tarot Reading: Modern Pantheon & Classic Rider-Waite-Smith">
+<meta name="twitter:description" content="Draw three free tarot cards — past, present, future — with no sign-up. Choose the 79-card Modern Pantheon deck or the classic Rider-Waite-Smith deck from 1909, and sit with what the cards bring to mind.">
+<meta name="twitter:image" content="https://kairos-coder.github.io/divination/data/images/og-share.jpg">
+<meta name="twitter:image:alt" content="The Sun from the 1909 Rider-Waite-Smith deck beside Apollo, the Sun of the Modern Pantheon deck">
+<title>Free Three-Card Tarot Reading Online | Digital Divination</title>
+<link rel="canonical" href="https://kairos-coder.github.io/divination/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -357,6 +365,22 @@ footer{
   .builders-desk{padding:3rem 1rem}
 }
 </style>
+
+<style>
+.seo-intro{max-width:820px;margin:0 auto;padding:2.2rem 1.4rem 0.4rem;text-align:center}
+.seo-lede{font-size:1.12rem;line-height:1.75;color:var(--text-mid)}
+.seo-decks{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.8rem;text-align:left}
+.seo-deck{border:1px solid var(--border-gold);background:var(--surface);padding:1.2rem 1.3rem;border-radius:6px}
+.seo-deck h2{font-family:'Cinzel',serif;font-size:0.95rem;letter-spacing:1px;color:var(--gold-light);margin-bottom:0.6rem;line-height:1.5}
+.seo-deck p{font-size:1rem;line-height:1.65;color:var(--text-mid)}
+.seo-deck a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--border-gold)}
+.faq-section{max-width:820px;margin:2.6rem auto 0;padding:0 1.4rem 2.4rem}
+.faq-section>h2{font-family:'Cinzel',serif;text-align:center;font-size:1.25rem;letter-spacing:2px;color:var(--gold-light);margin-bottom:1.6rem}
+.faq-item{border-top:1px solid var(--border-gold);padding:1.1rem 0.2rem}
+.faq-item h3{font-family:'Cinzel',serif;font-size:0.98rem;color:var(--gold);margin-bottom:0.45rem;letter-spacing:0.5px}
+.faq-item p{font-size:1.02rem;line-height:1.7;color:var(--text-mid)}
+@media(max-width:640px){.seo-decks{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -387,7 +411,7 @@ footer{
 <section class="hero">
   <div class="hero-sigil" onclick="location.href='draw.html'" title="Enter the Reading">🜏</div>
   <div class="hero-eyebrow">The Deck Is Shuffled</div>
-  <h1>Digital Divination</h1>
+  <h1>Free Three-Card Tarot Reading</h1>
   <span class="hero-ampersand">&</span>
   <div class="hero-subtitle">Aspects of the Divine</div>
   <div class="hero-tagline">Every age gets the gods it deserves.</div>
@@ -401,6 +425,21 @@ footer{
     </div>
   </div>
   <div class="scroll-cue">Past · Present · Future</div>
+</section>
+
+<!-- ── THE READING, IN PLAIN WORDS (SEO Cycle 2) ── -->
+<section class="seo-intro">
+  <p class="seo-lede">Draw three cards, free, with no sign-up and nothing to download. The first card looks back, the second stands where you are, and the third looks toward what may come next — not as a prediction, but as something to sit with and reflect on. You can draw from the Modern Arcana, a 79-card deck of the Greek gods made for this house, or from the Classic Arcana, the Rider-Waite-Smith deck as Pamela Colman Smith drew it in 1909.</p>
+  <div class="seo-decks">
+    <div class="seo-deck">
+      <h2>The Modern Deck: 79 Cards of the Greek Gods</h2>
+      <p>The house's own Pantheon deck — the gods of Olympus and older powers besides, dealt past, present, and future. <a href="draw.html" data-goatcounter-click="door-draw">Draw the Modern Arcana →</a></p>
+    </div>
+    <div class="seo-deck">
+      <h2>The Classic Deck: Rider-Waite-Smith, 1909</h2>
+      <p>The deck most readers learned on, with a scene on every card. <a href="draw-classic.html" data-goatcounter-click="door-draw-classic">Draw the Classic Arcana →</a></p>
+    </div>
+  </div>
 </section>
 
 <!-- ── GRIMOIRE DYAD ── -->
@@ -570,6 +609,43 @@ footer{
   </div>
 </section>
 
+<!-- ── QUESTIONS SEEKERS ASK (SEO Cycle 2) ── -->
+<section class="faq-section">
+  <h2>Questions Seekers Ask</h2>
+  <div class="faq-item">
+    <h3>Is this tarot reading really free?</h3>
+    <p>Yes. The three-card reading costs nothing, and there is nothing to buy before you draw. If a card stays with you, the deck and the books are there to follow — but the reading itself is free, and it stays free.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do I need to sign up or give an email address?</h3>
+    <p>No. There is no account, no email address, and no form standing between you and the cards. You arrive, you draw, and you leave with whatever the reading gave you.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What is a three-card tarot reading?</h3>
+    <p>Three cards are drawn and laid out as past, present, and future: what has shaped the matter, where it stands now, and what it may be moving toward. It is the smallest complete spread — enough to hold a question, and short enough to sit with in a few quiet minutes.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How does past, present, and future work?</h3>
+    <p>The first card looks back at what brought you here, the second at the present shape of things, and the third at the direction they seem to be taking. Read them together, as one story in three parts, rather than as three separate answers.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What is the difference between the Modern deck and the Classic deck?</h3>
+    <p>The Modern Arcana is the house's own deck: 79 cards of the Greek gods, made for this temple. The Classic Arcana is the Rider-Waite-Smith deck of 1909, the deck most readers learned on, with Pamela Colman Smith's images. The spread is the same either way; only the faces change, so choose whichever draws you.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do the cards tell the future?</h3>
+    <p>The cards show the weather around a question, not a verdict. They offer images to reflect on, not predictions to obey. A reading is a way of looking at a question from an angle you had not tried, and what you make of it is yours.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I draw again?</h3>
+    <p>Yes, you can draw as often as you like. But if you are asking the same question again because the first answer displeased you, sit with the first draw a little longer before shuffling. A second reading rarely clarifies what the first one was already saying.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What if I do not know anything about tarot?</h3>
+    <p>Then you are exactly who the reading is for. Each card carries its meaning with it on the page, and you need no prior knowledge to begin. Bring only a question, and a few minutes of attention.</p>
+  </div>
+</section>
+
 <footer>
   <div class="footer-sigil">🜏</div>
   <div class="footer-text">
@@ -676,17 +752,130 @@ drawP();
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Digital Divination",
-  "alternateName": "Aspects of the Divine",
-  "url": "https://kairos-coder.github.io/divination/",
-  "description": "A 79-card oracle deck by Ealdforn. Free three-card tarot readings, card galleries, books, and mythic readings.",
-  "inLanguage": "en",
-  "author": {
-    "@type": "Person",
-    "name": "Mategwas Taurinus",
-    "alternateName": "Ealdforn"
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kairos-coder.github.io/divination/#website",
+      "url": "https://kairos-coder.github.io/divination/",
+      "name": "Digital Divination",
+      "alternateName": "Aspects of the Divine",
+      "description": "Free three-card tarot readings from two complete decks — the 79-card Modern Pantheon Arcana and the Classic Rider-Waite-Smith deck of 1909.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Mategwas Taurinus",
+        "alternateName": "Ealdforn"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://kairos-coder.github.io/divination/#app",
+      "name": "Digital Divination — Free Three-Card Tarot Reading",
+      "url": "https://kairos-coder.github.io/divination/draw.html",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "isPartOf": {
+        "@id": "https://kairos-coder.github.io/divination/#website"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kairos-coder.github.io/divination/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this tarot reading really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The three-card reading costs nothing, and there is nothing to buy before you draw. If a card stays with you, the deck and the books are there to follow — but the reading itself is free, and it stays free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to sign up or give an email address?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no account, no email address, and no form standing between you and the cards. You arrive, you draw, and you leave with whatever the reading gave you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a three-card tarot reading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three cards are drawn and laid out as past, present, and future: what has shaped the matter, where it stands now, and what it may be moving toward. It is the smallest complete spread — enough to hold a question, and short enough to sit with in a few quiet minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does past, present, and future work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The first card looks back at what brought you here, the second at the present shape of things, and the third at the direction they seem to be taking. Read them together, as one story in three parts, rather than as three separate answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the Modern deck and the Classic deck?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Modern Arcana is the house's own deck: 79 cards of the Greek gods, made for this temple. The Classic Arcana is the Rider-Waite-Smith deck of 1909, the deck most readers learned on, with Pamela Colman Smith's images. The spread is the same either way; only the faces change, so choose whichever draws you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do the cards tell the future?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The cards show the weather around a question, not a verdict. They offer images to reflect on, not predictions to obey. A reading is a way of looking at a question from an angle you had not tried, and what you make of it is yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I draw again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can draw as often as you like. But if you are asking the same question again because the first answer displeased you, sit with the first draw a little longer before shuffling. A second reading rarely clarifies what the first one was already saying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I do not know anything about tarot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then you are exactly who the reading is for. Each card carries its meaning with it on the page, and you need no prior knowledge to begin. Bring only a question, and a few minutes of attention."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://kairos-coder.github.io/divination/#decks",
+      "name": "Digital Divination decks",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Modern Arcana — Pantheon Deck",
+          "url": "https://kairos-coder.github.io/divination/draw.html",
+          "description": "79-card oracle of the Greek gods by Ealdforn: 22 Major Arcana, 56 Minor Arcana across the suits of Fire, Earth, Water, and Air, plus one hidden card."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Classic Arcana — Rider-Waite-Smith (1909)",
+          "url": "https://kairos-coder.github.io/divination/draw-classic.html",
+          "description": "The 78-card Rider-Waite-Smith tarot as Pamela Colman Smith drew it in 1909."
+        }
+      ]
+    }
+  ]
 }
 </script>
 <script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
