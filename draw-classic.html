@@ -454,6 +454,7 @@ nav {
 .reading-sky      { text-align: center; font-size: 0.7rem; color: var(--text-dim); margin-bottom: 16px; font-style: italic; }
 .reading-block    { margin-bottom: 16px; padding-left: 14px; border-left: 2px solid var(--border-gold); }
 .reading-position { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.reading-meta     { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
 .reading-text     { font-size: clamp(13px, 3.5vw, 14px); font-style: italic; color: var(--text-mid); line-height: 1.7; }
 .reading-synthesis {
   margin-top: 20px; padding-top: 16px;
@@ -774,15 +775,7 @@ const App = (() => {
 
   // ── Rendering (same card + reading markup as the Pantheon draw) ──
   function renderCard(card, position) {
-    const domain = SUIT_DOMAIN[card.suit] || 'Major Arcana';
-    const overlay = card.upright.length > 110 ? card.upright.slice(0, 107) + '…' : card.upright;
-    return `<img src="${card.image}" alt="${card.name}" onerror="this.outerHTML='<div class=\\'img-placeholder\\'>🜏</div>'">
-      <div class="card-info">
-        <div class="card-position">${position}</div>
-        <div class="card-name">${card.name}</div>
-        <div class="card-domain">${domain}</div>
-        <div class="card-overlay">${overlay}</div>
-      </div>`;
+    return `<img src="${card.image}" alt="${card.name}" onerror="this.outerHTML='<div class=\\'img-placeholder\\'>🜏</div>'">`;
   }
   function renderReading(reading) {
     const { past, present, future } = reading.cards;
@@ -790,6 +783,7 @@ const App = (() => {
     const block = (pos, card) => `
       <div class="reading-block">
         <div class="reading-position">${pos} — ${card.name}</div>
+        <div class="reading-meta">${SUIT_DOMAIN[card.suit] || 'Major Arcana'} · ${card.keywords.join(' · ')}</div>
         <div class="reading-text">${card.upright}</div>
       </div>`;
     const synthesis = `The thread runs from ${past.keywords[0]} — ${past.name} — through ${present.keywords[0]}, toward ${future.keywords[0]}. ${future.name} closes the weave: ${future.upright}`;
