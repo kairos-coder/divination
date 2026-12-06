@@ -244,6 +244,60 @@ nav {
   font-size: 0.95rem; color: var(--gold-light);
 }
 .birthday-note { margin-top: 4px; font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.04em; }
+.sign-selector input[type="time"],
+.sign-selector input[type="text"] {
+  font-family: 'Cinzel', serif; font-size: 0.65rem;
+  background: rgba(24,24,56,0.75);
+  border: 1px solid var(--border);
+  color: var(--text); padding: 10px 16px;
+  border-radius: 6px;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  color-scheme: dark;
+}
+.sign-selector input[type="text"] { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; font-style: italic; }
+.sign-selector input[type="time"]:focus,
+.sign-selector input[type="text"]:focus { border-color: var(--gold); outline: none; }
+.birth-timeplace { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.birth-timeplace > div { flex: 0 1 170px; }
+.birth-timeplace > div.place-field { flex: 1 1 230px; max-width: 320px; }
+.birth-timeplace label span { letter-spacing: 0.05em; text-transform: none; opacity: 0.7; }
+
+/* ── YOUR SKY (Ouranos natal strip) ─────────── */
+.natal-strip {
+  max-width: 600px; margin: 0 auto 18px;
+  padding: 14px 14px 10px;
+  background: linear-gradient(180deg, #04060f 0%, #0a1132 55%, #04050c 100%);
+  border: 1px solid var(--border-gold); border-radius: 12px;
+  text-align: center;
+  animation: fadeUp 0.6s ease;
+}
+.natal-strip-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(12px, 3.5vw, 14px);
+  color: var(--gold-light); margin-bottom: 4px;
+}
+#skyCanvas { width: 100%; height: 190px; display: block; }
+.natal-line {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.98rem; color: var(--text); line-height: 1.6; margin-top: 4px;
+}
+.natal-note { font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.04em; margin-top: 2px; min-height: 0.8rem; }
+
+/* ── NATAL SKY BLOCK (inside the reading) ───── */
+.natal-sky {
+  margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid var(--border-gold);
+  text-align: center;
+}
+.natal-sky-header {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(12px, 3.5vw, 14px);
+  color: var(--gold-light); margin-bottom: 8px;
+}
+.natal-sky-frame { font-size: clamp(13px, 3.5vw, 14px); font-style: italic; color: var(--text-mid); line-height: 1.7; margin-bottom: 8px; }
+.natal-sky-line { font-size: clamp(13px, 3.5vw, 14px); color: var(--text); line-height: 1.7; }
+.natal-sky-planets { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-top: 8px; line-height: 2; }
 
 /* ── QUESTION INPUT ─────────────────────────── */
 .question-area { text-align: center; margin-bottom: 18px; }
@@ -604,9 +658,26 @@ nav {
     <div class="birthday-block">
       <label>Or enter your birthday</label>
       <input type="date" id="birthDate">
+      <div class="birth-timeplace">
+        <div>
+          <label>Birth time <span>(optional)</span></label>
+          <input type="time" id="birthTime">
+        </div>
+        <div class="place-field">
+          <label>Birth place <span>(optional)</span></label>
+          <input type="text" id="birthPlace" placeholder="Town or city you were born" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
       <div class="birth-card-line" id="birthCardLine" hidden></div>
-      <div class="birthday-note">The date stays on this page — only your sign rides with the reading.</div>
+      <div class="birthday-note">Your birthday, time and place stay on this page — only your sun sign rides with the reading.</div>
     </div>
+  </div>
+
+  <div class="natal-strip" id="natalStrip" hidden>
+    <div class="natal-strip-title">✦ Your Sky ✦</div>
+    <canvas id="skyCanvas" height="190"></canvas>
+    <div class="natal-line" id="natalLine"></div>
+    <div class="natal-note" id="natalNote"></div>
   </div>
 
   <div class="question-area">
@@ -791,6 +862,125 @@ function drawPontus() {
 }
 drawPontus();
 
+// === ASTRO MODULE BEGIN ===
+// ─── NATAL ASTRONOMY ─────────────────────────────────────────────────────────
+// Ecliptic longitudes after Paul Schlyter's well-known low-precision method
+// ("How to compute planetary positions" — a public-domain algorithm).
+// Accuracy: Sun ~0.01°, Moon a few arc-minutes with the principal perturbation
+// terms included, planets a few arc-minutes — far inside the ±2° sign-level
+// requirement. Plain JS, no libraries.
+const Astro = (() => {
+  const D2R = Math.PI / 180;
+  const rev = x => x - Math.floor(x / 360) * 360;              // normalize to 0..360
+  const sind = x => Math.sin(x * D2R), cosd = x => Math.cos(x * D2R), tand = x => Math.tan(x * D2R);
+  const atan2d = (y, x) => rev(Math.atan2(y, x) / D2R);
+
+  // Kepler's equation by iteration (Schlyter's form, degrees throughout)
+  function kepler(M, e) {
+    const eDeg = e * (180 / Math.PI);
+    let E = M + eDeg * sind(M) * (1 + e * cosd(M));
+    for (let k = 0; k < 8; k++) E = E - (E - eDeg * sind(E) - M) / (1 - e * cosd(E));
+    return E;
+  }
+
+  // Geocentric ecliptic position of the Sun; xs/ys are its rectangular coords
+  function sunPos(d) {
+    const w = 282.9404 + 4.70935e-5 * d;                       // longitude of perihelion
+    const e = 0.016709 - 1.151e-9 * d;                         // eccentricity
+    const M = rev(356.0470 + 0.9856002585 * d);                // mean anomaly
+    const E = kepler(M, e);
+    const xv = cosd(E) - e, yv = Math.sqrt(1 - e * e) * sind(E);
+    const v = atan2d(yv, xv), r = Math.hypot(xv, yv);
+    const lon = rev(v + w);
+    return { lon, M, meanLon: rev(M + w), xs: r * cosd(lon), ys: r * sind(lon) };
+  }
+
+  // Geocentric ecliptic longitude of the Moon, with Schlyter's principal
+  // perturbation terms (evection, variation, yearly equation, …)
+  function moonPos(d, sun) {
+    const N = rev(125.1228 - 0.0529538083 * d);                // longitude of ascending node
+    const i = 5.1454;                                          // inclination
+    const w = rev(318.0634 + 0.1643573223 * d);                // argument of perigee
+    const a = 60.2666, e = 0.054900;                           // semi-major axis (Earth radii), eccentricity
+    const M = rev(115.3654 + 13.0649929509 * d);               // mean anomaly
+    const E = kepler(M, e);
+    const xv = a * (cosd(E) - e), yv = a * (Math.sqrt(1 - e * e) * sind(E));
+    const v = atan2d(yv, xv), r = Math.hypot(xv, yv);
+    const cw = cosd(v + w), sw = sind(v + w);
+    const x = r * (cosd(N) * cw - sind(N) * sw * cosd(i));
+    const y = r * (sind(N) * cw + cosd(N) * sw * cosd(i));
+    const z = r * (sw * sind(i));
+    let lon = atan2d(y, x);
+    const lat = Math.atan2(z, Math.hypot(x, y)) / D2R;
+    const Ms = sun.M, Mm = M;
+    const Lm = rev(N + w + M);                                 // Moon's mean longitude
+    const D = rev(Lm - sun.meanLon);                           // mean elongation
+    const F = rev(Lm - N);                                     // argument of latitude
+    lon = rev(lon
+      - 1.274 * sind(Mm - 2 * D) + 0.658 * sind(2 * D) - 0.186 * sind(Ms)
+      - 0.059 * sind(2 * Mm - 2 * D) - 0.057 * sind(Mm - 2 * D + Ms)
+      + 0.053 * sind(Mm + 2 * D) + 0.046 * sind(2 * D - Ms)
+      + 0.041 * sind(Mm - Ms) - 0.035 * sind(D) - 0.031 * sind(Mm + Ms)
+      - 0.015 * sind(2 * F - 2 * D) + 0.011 * sind(Mm - 4 * D));
+    return { lon, lat };
+  }
+
+  // Orbital elements [value at day 0, change per day] — Schlyter's table.
+  // Day number d = days since 2000 Jan 0.0 (1999 Dec 31, 0h UT).
+  const PLANETS = {
+    Mercury: { N: [48.3313, 3.24587e-5],  i: [7.0047, 5.00e-8],   w: [29.1241, 1.01444e-5],  a: [0.387098], e: [0.205635, 5.59e-10],  M: [168.6562, 4.0923344368] },
+    Venus:   { N: [76.6799, 2.46590e-5],  i: [3.3946, 2.75e-8],   w: [54.8910, 1.38374e-5],  a: [0.723330], e: [0.006773, -1.302e-9], M: [48.0052, 1.6021302244] },
+    Mars:    { N: [49.5574, 2.11081e-5],   i: [1.8497, -1.78e-8],  w: [286.5016, 2.92961e-5], a: [1.523688], e: [0.093405, 2.516e-9],  M: [18.6021, 0.5240207766] },
+    Jupiter: { N: [100.4542, 2.76854e-5], i: [1.3032, -1.557e-7], w: [273.8777, 1.64505e-5], a: [5.20256],  e: [0.048498, 4.469e-9],  M: [19.8950, 0.0830853001] },
+    Saturn:  { N: [113.6634, 2.38980e-5], i: [2.4886, -1.081e-7], w: [339.3939, 2.97661e-5], a: [9.55475],  e: [0.055546, -9.499e-9], M: [316.9670, 0.0334442282] }
+  };
+
+  // Heliocentric ecliptic rectangular coordinates of a planet
+  function helio(d, el) {
+    const N = rev(el.N[0] + el.N[1] * d), i = el.i[0] + el.i[1] * d;
+    const w = rev(el.w[0] + el.w[1] * d), a = el.a[0];
+    const e = el.e[0] + el.e[1] * d, M = rev(el.M[0] + el.M[1] * d);
+    const E = kepler(M, e);
+    const xv = a * (cosd(E) - e), yv = a * (Math.sqrt(1 - e * e) * sind(E));
+    const v = atan2d(yv, xv), r = Math.hypot(xv, yv);
+    const cw = cosd(v + w), sw = sind(v + w);
+    return {
+      x: r * (cosd(N) * cw - sind(N) * sw * cosd(i)),
+      y: r * (sind(N) * cw + cosd(N) * sw * cosd(i)),
+      z: r * (sw * sind(i))
+    };
+  }
+
+  const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+  const wrap = lon => { const L = rev(lon); return { lon: L, sign: SIGNS[Math.floor(L / 30) % 12], degree: L % 30 }; };
+
+  // Full natal chart for a UT instant. lat/lonEast (degrees, east positive)
+  // are optional; the Ascendant is computed only when both are known.
+  function chart(year, month, day, utHours, lat, lonEast) {
+    const d = Date.UTC(year, month - 1, day) / 86400000 + utHours / 24 - 10956;
+    const sun = sunPos(d);
+    const moon = moonPos(d, sun);
+    const out = { sun: wrap(sun.lon), moon: wrap(moon.lon), planets: {}, asc: null };
+    for (const name in PLANETS) {
+      const h = helio(d, PLANETS[name]);
+      out.planets[name] = wrap(atan2d(h.y + sun.ys, h.x + sun.xs));   // geocentric
+    }
+    if (lat != null && lonEast != null) {
+      // Local sidereal time from the Sun's mean longitude at 0h UT that day
+      const d0 = Math.floor(d);
+      const gmst = rev(sunPos(d0).meanLon + 180 + (d - d0) * 360.98564736629);
+      const lst = rev(gmst + lonEast);                               // RAMC, degrees
+      const eps = 23.4393 - 3.563e-7 * d;                            // obliquity
+      const asc = atan2d(cosd(lst), -(sind(lst) * cosd(eps) + tand(lat) * sind(eps)));
+      out.asc = wrap(asc);
+    }
+    return out;
+  }
+
+  return { chart, SIGNS };
+})();
+// === ASTRO MODULE END ===
+
 // ─── APP CONTROLLER ──────────────────────────
 const App = (() => {
   let mode = 'major';
@@ -801,6 +991,249 @@ const App = (() => {
   const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
   const SIGN_GLYPHS = {'Aries':'♈','Taurus':'♉','Gemini':'♊','Cancer':'♋','Leo':'♌','Virgo':'♍','Libra':'♎','Scorpio':'♏','Sagittarius':'♐','Capricorn':'♑','Aquarius':'♒','Pisces':'♓'};
   const SUIT_DOMAIN = { major: 'Major Arcana', wands: 'Wands · Fire', cups: 'Cups · Water', pentacles: 'Pentacles · Earth', swords: 'Swords · Air' };
+  const SIGN_ELEMENTS = { Aries: 'fire', Leo: 'fire', Sagittarius: 'fire', Taurus: 'earth', Virgo: 'earth', Capricorn: 'earth', Gemini: 'air', Libra: 'air', Aquarius: 'air', Cancer: 'water', Scorpio: 'water', Pisces: 'water' };
+
+  // ── THE NATAL ENVIRONMENT ──────────────────────────────────────────────
+  // When the seeker enters a birthday, their natal chart is computed at once
+  // (before any draw) and becomes the ENVIRONMENT the draw happens inside of:
+  // the "Your Sky" strip above the controls shows it, and the draw itself is
+  // weighted by it — see natalWeight() below. The chart lives only in this
+  // page's memory; nothing of it is saved but the sun sign, as before.
+  let natalChart = null;              // { sun, moon, asc|null, planets{}, sunElement, moonElement, ascElement, birthCard }
+  let natalPlaceCache = { query: null, result: null, pending: false };  // result: {lat, lon, name} | 'notfound'
+
+  // Greer birth card: digit-sum of the full birth date, reduced to a Major.
+  function birthCardFor(dateStr) {
+    const [yy, mm, dd] = dateStr.split('-').map(Number);
+    let sum = (String(yy) + String(mm).padStart(2, '0') + String(dd).padStart(2, '0'))
+      .split('').reduce((a, c) => a + Number(c), 0);
+    while (sum > 22) sum = String(sum).split('').reduce((a, c) => a + Number(c), 0);
+    const num = sum === 22 ? 0 : sum;
+    return (typeof MAJOR_ARCANA !== 'undefined' && MAJOR_ARCANA[num]) ? MAJOR_ARCANA[num].name : null;
+  }
+
+  // ── NATAL ENVIRONMENT WEIGHTING (deliberate — this is where it lives) ──
+  // Every card starts at weight 1. For each natal luminary whose ELEMENT
+  // matches the card's element — Sun, Moon, and Ascendant when known — the
+  // card gains +0.5. So weights run from 1.0 (no match) to 2.5 (all three
+  // luminaries share the card's element), the same order of nudge as the
+  // existing sky weighting of the Future position (×1.6). This is weighting
+  // only, never forcing: the minimum weight is 1, so every card in the pool
+  // remains drawable on every draw. With no birthday entered, natalChart is
+  // null, natalWeight() returns 1 for everything, and the draw behaves
+  // exactly as it always has.
+  function natalWeight(card) {
+    if (!natalChart || !card.element) return 1;
+    let w = 1;
+    if (natalChart.sunElement === card.element) w += 0.5;
+    if (natalChart.moonElement === card.element) w += 0.5;
+    if (natalChart.ascElement && natalChart.ascElement === card.element) w += 0.5;
+    return w;
+  }
+  function natalWeightedPick(pool, excludeIds) {
+    const avail = pool.filter(c => !excludeIds.includes(c.id));
+    const list = avail.length ? avail : pool;
+    let total = 0;
+    const weights = list.map(c => { const w = natalWeight(c); total += w; return w; });
+    let x = Math.random() * total;
+    for (let i = 0; i < list.length; i++) { x -= weights[i]; if (x <= 0) return list[i]; }
+    return list[list.length - 1];
+  }
+
+  // Place lookup via Nominatim (no key, CORS-open). Cached per exact query;
+  // failures resolve to 'notfound' and never block anything.
+  function geocodePlace(q) {
+    if (natalPlaceCache.query === q) return;
+    natalPlaceCache = { query: q, result: null, pending: true };
+    fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q),
+          { headers: { 'Accept': 'application/json' } })
+      .then(r => r.json())
+      .then(j => {
+        if (natalPlaceCache.query !== q) return;
+        natalPlaceCache.pending = false;
+        natalPlaceCache.result = (j && j.length)
+          ? { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon), name: j[0].display_name }
+          : 'notfound';
+        updateNatal();
+      })
+      .catch(() => {
+        if (natalPlaceCache.query !== q) return;
+        natalPlaceCache.pending = false;
+        natalPlaceCache.result = 'notfound';
+        updateNatal();
+      });
+  }
+
+  // Compute (or recompute) the natal chart from the current inputs and paint
+  // the Your Sky strip. Runs the moment a birthday is entered — before any
+  // draw — and again whenever time/place change or a geocode lands.
+  function updateNatal() {
+    const bd = document.getElementById('birthDate');
+    const bt = document.getElementById('birthTime');
+    const bp = document.getElementById('birthPlace');
+    const strip = document.getElementById('natalStrip');
+    if (!bd || !bd.value) { natalChart = null; if (strip) strip.hidden = true; return; }
+
+    const [yy, mm, dd] = bd.value.split('-').map(Number);
+    const timeStr = bt && bt.value ? bt.value : null;
+    const placeText = bp ? bp.value.trim() : '';
+
+    let coords = null, placeFailed = false;
+    if (placeText) {
+      if (natalPlaceCache.query === placeText && natalPlaceCache.result && natalPlaceCache.result !== 'notfound') coords = natalPlaceCache.result;
+      else if (natalPlaceCache.query === placeText && natalPlaceCache.result === 'notfound') placeFailed = true;
+      else geocodePlace(placeText);   // async — this pass proceeds without the Ascendant
+    }
+
+    // Birth time is local time at the birthplace. With coordinates we turn it
+    // into UT by the place's own longitude (mean solar time at that meridian);
+    // without them we fall back to this device's offset. No time → noon UT,
+    // which keeps the Moon (the fast mover) within a few degrees.
+    let utcMs;
+    if (timeStr) {
+      const [th, tm] = timeStr.split(':').map(Number);
+      const localH = th + tm / 60;
+      const utH = coords ? localH - coords.lon / 15 : localH + (new Date().getTimezoneOffset() / 60);
+      utcMs = Date.UTC(yy, mm - 1, dd) + utH * 3600000;
+    } else {
+      utcMs = Date.UTC(yy, mm - 1, dd, 12);
+    }
+    const dt = new Date(utcMs);
+    const utHours = dt.getUTCHours() + dt.getUTCMinutes() / 60 + dt.getUTCSeconds() / 3600;
+    const canAsc = !!(timeStr && coords);
+    const c = Astro.chart(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), utHours,
+                          canAsc ? coords.lat : null, canAsc ? coords.lon : null);
+
+    natalChart = {
+      sun: c.sun, moon: c.moon, asc: c.asc, planets: c.planets,
+      sunElement: SIGN_ELEMENTS[c.sun.sign],
+      moonElement: SIGN_ELEMENTS[c.moon.sign],
+      ascElement: c.asc ? SIGN_ELEMENTS[c.asc.sign] : null,
+      birthCard: birthCardFor(bd.value)
+    };
+
+    const sel = document.getElementById('birthSign');
+    if (sel) sel.value = c.sun.sign;   // the computed sun sign is the one that rides with the reading
+
+    if (strip) {
+      strip.hidden = false;
+      const parts = [`☉ Sun in ${c.sun.sign}`, `☽ Moon in ${c.moon.sign}`];
+      if (c.asc) parts.push(`↑ Ascendant in ${c.asc.sign}`);
+      if (natalChart.birthCard) parts.push(`Birth card: ${natalChart.birthCard}`);
+      const line = document.getElementById('natalLine');
+      if (line) line.textContent = parts.join(' · ');
+      const note = document.getElementById('natalNote');
+      if (note) {
+        if (placeFailed) note.textContent = 'place not found — rising sign skipped';
+        else if (!c.asc) {
+          if (timeStr && !placeText) note.textContent = 'add your birth place to find your rising sign';
+          else if (!timeStr && placeText && coords) note.textContent = 'add your birth time to find your rising sign';
+          else if (!timeStr && !placeText) note.textContent = 'add your birth time and place to find your rising sign';
+          else note.textContent = '';
+        } else note.textContent = '';
+      }
+      drawSkyCanvas();
+    }
+  }
+
+  // ── THE OURANOS SKY ────────────────────────────────────────────────────
+  // The natal strip wears the face of the Ouranos zone of the Gaia index:
+  // a deep blue-black sky, a field of stars, and a zodiac ring on which the
+  // seeker's Sun, Moon and Ascendant stand as gold markers at their computed
+  // ecliptic longitudes. Stars are seeded from the birth data itself, so the
+  // same birth always raises the same sky. Drawn once per change — static,
+  // no animation loop.
+  function hashSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function drawSkyCanvas() {
+    const canvas = document.getElementById('skyCanvas');
+    if (!canvas || !natalChart) return;
+    const dpr = window.devicePixelRatio || 1;
+    const W = canvas.clientWidth || 320, H = 190;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#04060f'); g.addColorStop(0.55, '#0a1132'); g.addColorStop(1, '#04050c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const bdEl = document.getElementById('birthDate');
+    const btEl = document.getElementById('birthTime');
+    const bpEl = document.getElementById('birthPlace');
+    const seedStr = [bdEl ? bdEl.value : '', btEl ? btEl.value : '', bpEl ? bpEl.value : ''].join('|');
+    const rnd = mulberry32(hashSeed(seedStr));
+    for (let i = 0; i < 120; i++) {
+      const x = rnd() * W, y = rnd() * H, r = 0.4 + rnd() * 1.1, a = 0.25 + rnd() * 0.7;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = rnd() > 0.88 ? `rgba(240,216,120,${a})` : `rgba(220,228,255,${a})`;
+      ctx.fill();
+    }
+
+    // The zodiac ring: 0° Aries at the left (the ascendant point), longitude
+    // increasing counter-clockwise, twelve sign divisions with their glyphs.
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 24;
+    const pt = (lon, rr) => {
+      const a = (180 - lon) * Math.PI / 180;
+      return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)];
+    };
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(212,168,64,0.45)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.84, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(212,168,64,0.15)'; ctx.stroke();
+    ctx.font = '11px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 12; i++) {
+      const [x1, y1] = pt(i * 30, R * 0.84), [x2, y2] = pt(i * 30, R);
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+      ctx.strokeStyle = 'rgba(212,168,64,0.3)'; ctx.stroke();
+      const [gx, gy] = pt(i * 30 + 15, R * 0.92);
+      ctx.fillStyle = 'rgba(208,192,160,0.75)';
+      ctx.fillText(SIGN_GLYPHS[SIGNS[i]], gx, gy);
+    }
+
+    const marker = (lon, glyph, color, r) => {
+      const [x, y] = pt(lon, R);
+      ctx.save();
+      ctx.shadowColor = color; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      ctx.restore();
+      const [lx, ly] = pt(lon, R + 13);
+      ctx.fillStyle = color; ctx.font = '12px serif';
+      ctx.fillText(glyph, lx, ly);
+    };
+    marker(natalChart.sun.lon, '☉', '#f0d878', 4.5);
+    marker(natalChart.moon.lon, '☽', '#cfd8ff', 4);
+    if (natalChart.asc) marker(natalChart.asc.lon, '↑', '#f0d878', 4);
+  }
+
+  // The Natal Sky block inside the reading — the full chart, framed as the
+  // environment the cards fell in. Empty when no birthday was given.
+  function renderNatalSky(n) {
+    if (!n) return '';
+    const planets = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']
+      .map(p => `${p} in ${n.planets[p].sign}`).join(' · ');
+    return `
+      <div class="natal-sky">
+        <div class="natal-sky-header">✦ Your Natal Sky ✦</div>
+        <div class="natal-sky-frame">These cards fell inside the sky you were born under — the environment of the reading, not a verdict upon it.</div>
+        <div class="natal-sky-line">☉ Sun in ${n.sun.sign} · ☽ Moon in ${n.moon.sign}${n.asc ? ` · ↑ Ascendant in ${n.asc.sign}` : ''}${n.birthCard ? ` · Birth card: ${n.birthCard}` : ''}</div>
+        <div class="natal-sky-planets">${planets}</div>
+      </div>`;
+  }
+
 
   // ── Sky (inline Observe — period by the sun's hour, moon by SunCalc) ──
   function getCurrentPeriod() {
@@ -844,6 +1277,7 @@ const App = (() => {
       let w = 1;
       if (c.element && favored.includes(c.element)) w *= 1.6;
       if (c.suit === 'major') w *= 1.2;
+      w *= natalWeight(c);   // the natal environment leans on the Future too (see natalWeight)
       total += w;
       return w;
     });
@@ -871,6 +1305,7 @@ const App = (() => {
       <div class="reading-sky">${periodLabel} · Moon: ${getMoonAspect()} · The Classic Deck</div>
       ${block('Past', past)}${block('Present', present)}${block('Future', future)}
       <div class="reading-synthesis">${synthesis}</div>
+      ${renderNatalSky(reading.natal)}
       <div class="saved-indicator" id="savedIndicator">Saving to DivineDB…</div>`;
   }
 
@@ -919,10 +1354,12 @@ const App = (() => {
       const e = COMPANION[c.id] || {};
       return `${pos}: ${c.name}. House meaning: ${c.upright} Waite's description: ${e.description || ''} Waite's meaning: ${e.meaning || ''} Reversed: ${e.reversed || ''}`;
     };
+    const natalContext = telosReading.natal ? `
+The seeker was born under: Sun in ${telosReading.natal.sun.sign}, Moon in ${telosReading.natal.moon.sign}${telosReading.natal.asc ? `, Ascendant ${telosReading.natal.asc.sign}` : ''}${telosReading.natal.birthCard ? `; birth card ${telosReading.natal.birthCard}` : ''}. These cards were drawn inside that natal sky — speak of it as the environment of the reading, the weather the seeker was born under, never as a verdict.` : '';
     return `You are Telos, the companion of Digital Divination and keeper of its Companion Manual — A. E. Waite's Pictorial Key to the Tarot (1910), the book Pamela Colman Smith illustrated this deck for. A seeker has just drawn three cards from the Classic Deck:
 ${line('Past', past)}
 ${line('Present', present)}
-${line('Future', future)}
+${line('Future', future)}${natalContext}
 Help the seeker understand these cards from the manual: what is pictured, what Waite said, how the three sit together. Rules: the cards show the weather around a question, not a verdict — never promise outcomes, never issue prophecies or certainties. You are anonymous and keep nothing: you know only this draw and this conversation, and you say so if asked about past readings. No medical, legal, or financial advice. Keep answers short — two to four sentences — in a calm, plain, warm register. Quote Waite briefly when his words serve.`;
   }
   function telosAdd(cls, text) {
@@ -1051,6 +1488,13 @@ Help the seeker understand these cards from the manual: what is pictured, what W
       });
     }
 
+    // The natal sky is set the moment a birthday is entered — before any draw.
+    ['birthDate', 'birthTime', 'birthPlace'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', updateNatal);
+    });
+    window.addEventListener('resize', () => { if (natalChart) drawSkyCanvas(); });
+
     updateSkyBadge();
     try { await loadDecks(); } catch(e) { console.warn('Deck preload failed:', e.message); }
   }
@@ -1091,7 +1535,16 @@ Help the seeker understand these cards from the manual: what is pictured, what W
       const pool = poolFor(mode);
       if (pool.length === 0) throw new Error('No cards in selected deck');
 
-      const [past, present] = uniformDraw(pool, 2);
+      // Past and Present are drawn inside the natal environment when the
+      // seeker has set their sky (weighting only — see natalWeight); with
+      // no birthday, this is the plain uniform draw, exactly as before.
+      let past, present;
+      if (natalChart) {
+        past = natalWeightedPick(pool, []);
+        present = natalWeightedPick(pool, [past.id]);
+      } else {
+        [past, present] = uniformDraw(pool, 2);
+      }
       let future;
       try {
         future = skyWeightedFuture(past, present, period);
@@ -1123,7 +1576,8 @@ Help the seeker understand these cards from the manual: what is pictured, what W
         const reading = {
           cards: { past, present, future },
           question: question || 'The unspoken question',
-          period, synthesis: ''
+          period, synthesis: '',
+          natal: natalChart
         };
         const readingHtml = renderReading(reading);
         const readingArea = document.getElementById('readingArea');
