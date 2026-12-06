@@ -932,7 +932,9 @@ const Astro = (() => {
     Venus:   { N: [76.6799, 2.46590e-5],  i: [3.3946, 2.75e-8],   w: [54.8910, 1.38374e-5],  a: [0.723330], e: [0.006773, -1.302e-9], M: [48.0052, 1.6021302244] },
     Mars:    { N: [49.5574, 2.11081e-5],   i: [1.8497, -1.78e-8],  w: [286.5016, 2.92961e-5], a: [1.523688], e: [0.093405, 2.516e-9],  M: [18.6021, 0.5240207766] },
     Jupiter: { N: [100.4542, 2.76854e-5], i: [1.3032, -1.557e-7], w: [273.8777, 1.64505e-5], a: [5.20256],  e: [0.048498, 4.469e-9],  M: [19.8950, 0.0830853001] },
-    Saturn:  { N: [113.6634, 2.38980e-5], i: [2.4886, -1.081e-7], w: [339.3939, 2.97661e-5], a: [9.55475],  e: [0.055546, -9.499e-9], M: [316.9670, 0.0334442282] }
+    Saturn:  { N: [113.6634, 2.38980e-5], i: [2.4886, -1.081e-7], w: [339.3939, 2.97661e-5], a: [9.55475],  e: [0.055546, -9.499e-9], M: [316.9670, 0.0334442282] },
+    Uranus:  { N: [74.0005, 1.3978e-5],   i: [0.7733, 1.9e-8],    w: [96.6612, 3.0565e-5],  a: [19.18171], e: [0.047318, 7.45e-9],  M: [142.5905, 0.011725806] },
+    Neptune: { N: [131.7806, 3.0173e-5],  i: [1.7700, -2.55e-7],  w: [272.8461, -6.027e-6], a: [30.05826], e: [0.008606, 2.15e-9],  M: [260.2471, 0.005995147] }
   };
 
   // Heliocentric ecliptic rectangular coordinates of a planet
@@ -951,20 +953,54 @@ const Astro = (() => {
     };
   }
 
+  // Pluto has no Keplerian element set; Schlyter gives a dedicated routine
+  // instead — a Fourier fit (to JPL numerical integrations, valid c. 1800–
+  // 2100) for heliocentric longitude, latitude and distance from two angles
+  // S and P — which we turn into a geocentric longitude the same way as the
+  // others. Pluto crawls, so the fit's arc-minute slop never moves its sign.
+  function plutoPos(d, sun) {
+    const S = 50.03 + 0.033459652 * d;
+    const P = 238.95 + 0.003968789 * d;
+    const lon = 238.9508 + 0.00400703 * d
+      - 19.799 * sind(P) + 19.848 * cosd(P)
+      + 0.897 * sind(2 * P) - 4.956 * cosd(2 * P)
+      + 0.610 * sind(3 * P) + 1.211 * cosd(3 * P)
+      - 0.341 * sind(4 * P) - 0.190 * cosd(4 * P)
+      + 0.128 * sind(5 * P) - 0.034 * cosd(5 * P)
+      - 0.038 * sind(6 * P) + 0.031 * cosd(6 * P)
+      + 0.020 * sind(S - P) - 0.010 * cosd(S - P);
+    const lat = -3.9082
+      - 5.453 * sind(P) - 14.975 * cosd(P)
+      + 3.527 * sind(2 * P) + 1.673 * cosd(2 * P)
+      - 1.051 * sind(3 * P) + 0.328 * cosd(3 * P)
+      + 0.179 * sind(4 * P) - 0.292 * cosd(4 * P)
+      + 0.019 * sind(5 * P) + 0.100 * cosd(5 * P)
+      - 0.031 * sind(6 * P) - 0.026 * cosd(6 * P)
+      + 0.011 * cosd(S - P);
+    const r = 40.72
+      + 6.68 * sind(P) + 6.90 * cosd(P)
+      - 1.18 * sind(2 * P) - 0.03 * cosd(2 * P)
+      + 0.15 * sind(3 * P) - 0.14 * cosd(3 * P);
+    const xh = r * cosd(lat) * cosd(lon), yh = r * cosd(lat) * sind(lon);
+    return atan2d(yh + sun.ys, xh + sun.xs);
+  }
+
   const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
   const wrap = lon => { const L = rev(lon); return { lon: L, sign: SIGNS[Math.floor(L / 30) % 12], degree: L % 30 }; };
 
   // Full natal chart for a UT instant. lat/lonEast (degrees, east positive)
-  // are optional; the Ascendant is computed only when both are known.
+  // are optional; the Ascendant and Midheaven are computed only when both
+  // are known.
   function chart(year, month, day, utHours, lat, lonEast) {
     const d = Date.UTC(year, month - 1, day) / 86400000 + utHours / 24 - 10956;
     const sun = sunPos(d);
     const moon = moonPos(d, sun);
-    const out = { sun: wrap(sun.lon), moon: wrap(moon.lon), planets: {}, asc: null };
+    const out = { sun: wrap(sun.lon), moon: wrap(moon.lon), planets: {}, asc: null, mc: null };
     for (const name in PLANETS) {
       const h = helio(d, PLANETS[name]);
       out.planets[name] = wrap(atan2d(h.y + sun.ys, h.x + sun.xs));   // geocentric
     }
+    out.planets.Pluto = wrap(plutoPos(d, sun));
     if (lat != null && lonEast != null) {
       // Local sidereal time from the Sun's mean longitude at 0h UT that day
       const d0 = Math.floor(d);
@@ -973,11 +1009,53 @@ const Astro = (() => {
       const eps = 23.4393 - 3.563e-7 * d;                            // obliquity
       const asc = atan2d(cosd(lst), -(sind(lst) * cosd(eps) + tand(lat) * sind(eps)));
       out.asc = wrap(asc);
+      // Midheaven: the ecliptic degree culminating at this sidereal time.
+      // atan2(sin LST, cos LST · cos ε) is the quadrant-safe form of
+      // tan MC = tan LST / cos ε.
+      out.mc = wrap(atan2d(sind(lst), cosd(lst) * cosd(eps)));
     }
     return out;
   }
 
-  return { chart, SIGNS };
+  // ── WALL CLOCK → UT, BY REAL TIMEZONE ────────────────────────────────
+  // A birth time is wall-clock time in the birthplace's timezone, and a
+  // timezone's meridian rarely matches the place's own longitude — mean
+  // solar time (longitude / 15) can be an hour out, enough to flip the
+  // Ascendant's sign. So the conversion goes through Intl with the real
+  // IANA zone: read the zone's wall clock at a guessed instant, derive
+  // its offset there, correct, and read once more to settle DST edges.
+  function zoneOffsetMs(zone, utcMs) {
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: zone, hourCycle: 'h23',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    const parts = {};
+    for (const p of dtf.formatToParts(new Date(utcMs))) parts[p.type] = p.value;
+    const wall = Date.UTC(+parts.year, +parts.month - 1, +parts.day,
+                          (+parts.hour) % 24, +parts.minute, +parts.second);
+    return wall - Math.floor(utcMs / 1000) * 1000;
+  }
+  function zonedTimeToUtc(zone, y, mo, d, h, mi) {
+    const wall = Date.UTC(y, mo - 1, d, h, mi);
+    const utc = wall - zoneOffsetMs(zone, wall);
+    return wall - zoneOffsetMs(zone, utc);   // second pass settles DST edges
+  }
+  // The same two-pass conversion in the device's own timezone (Intl with
+  // no timeZone) — the fallback when the birthplace's zone is unknown.
+  function deviceOffsetMs(utcMs) {
+    const dt = new Date(utcMs);
+    const wall = Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(),
+                          dt.getHours(), dt.getMinutes(), dt.getSeconds());
+    return wall - Math.floor(utcMs / 1000) * 1000;
+  }
+  function deviceZonedTimeToUtc(y, mo, d, h, mi) {
+    const wall = Date.UTC(y, mo - 1, d, h, mi);
+    const utc = wall - deviceOffsetMs(wall);
+    return wall - deviceOffsetMs(utc);
+  }
+
+  return { chart, SIGNS, zonedTimeToUtc, deviceZonedTimeToUtc };
 })();
 // === ASTRO MODULE END ===
 
@@ -999,8 +1077,8 @@ const App = (() => {
   // the "Your Sky" strip above the controls shows it, and the draw itself is
   // weighted by it — see natalWeight() below. The chart lives only in this
   // page's memory; nothing of it is saved but the sun sign, as before.
-  let natalChart = null;              // { sun, moon, asc|null, planets{}, sunElement, moonElement, ascElement, birthCard }
-  let natalPlaceCache = { query: null, result: null, pending: false };  // result: {lat, lon, name} | 'notfound'
+  let natalChart = null;              // { sun, moon, asc|null, mc|null, planets{}, sunElement, moonElement, ascElement, mcElement, birthCard }
+  let natalPlaceCache = { query: null, result: null, pending: false };  // result: {lat, lon, name, zone, zonePending} | 'notfound'
 
   // Greer birth card: digit-sum of the full birth date, reduced to a Major.
   function birthCardFor(dateStr) {
@@ -1013,21 +1091,24 @@ const App = (() => {
   }
 
   // ── NATAL ENVIRONMENT WEIGHTING (deliberate — this is where it lives) ──
-  // Every card starts at weight 1. For each natal luminary whose ELEMENT
-  // matches the card's element — Sun, Moon, and Ascendant when known — the
-  // card gains +0.5. So weights run from 1.0 (no match) to 2.5 (all three
-  // luminaries share the card's element), the same order of nudge as the
+  // Every card starts at weight 1. For each point of the natal cross whose
+  // ELEMENT matches the card's element — Sun, Moon, Ascendant when known,
+  // and the Midheaven, which counts only when the Ascendant is known too —
+  // the card gains +0.5. So weights run from 1.0 (no match) to 3.0 (all
+  // four points share the card's element), the same order of nudge as the
   // existing sky weighting of the Future position (×1.6). This is weighting
   // only, never forcing: the minimum weight is 1, so every card in the pool
   // remains drawable on every draw. With no birthday entered, natalChart is
   // null, natalWeight() returns 1 for everything, and the draw behaves
-  // exactly as it always has.
+  // exactly as it always has. (The outer planets never weight the draw —
+  // they are generational; the environment is the cross and the lights.)
   function natalWeight(card) {
     if (!natalChart || !card.element) return 1;
     let w = 1;
     if (natalChart.sunElement === card.element) w += 0.5;
     if (natalChart.moonElement === card.element) w += 0.5;
     if (natalChart.ascElement && natalChart.ascElement === card.element) w += 0.5;
+    if (natalChart.ascElement && natalChart.mcElement && natalChart.mcElement === card.element) w += 0.5;
     return w;
   }
   function natalWeightedPick(pool, excludeIds) {
@@ -1064,6 +1145,24 @@ const App = (() => {
       });
   }
 
+  // The birthplace's IANA timezone, from TimeAPI (free, no key, CORS-open),
+  // cached on the geocode result object itself. updateNatal() calls this
+  // when a chart first needs the zone; the chart recomputes when the zone
+  // lands. A failure marks the zone 'failed' — the page then stays on the
+  // device-offset fallback and marks the rising sign approximate.
+  function fetchZone(coords) {
+    if (!coords || coords.zone || coords.zonePending) return;
+    coords.zonePending = true;
+    fetch('https://timeapi.io/api/TimeZone/coordinate?latitude=' + coords.lat + '&longitude=' + coords.lon)
+      .then(r => r.json())
+      .then(j => {
+        coords.zonePending = false;
+        coords.zone = (j && j.timeZone) ? j.timeZone : 'failed';
+        updateNatal();
+      })
+      .catch(() => { coords.zonePending = false; coords.zone = 'failed'; updateNatal(); });
+  }
+
   // Compute (or recompute) the natal chart from the current inputs and paint
   // the Your Sky strip. Runs the moment a birthday is entered — before any
   // draw — and again whenever time/place change or a geocode lands.
@@ -1085,16 +1184,34 @@ const App = (() => {
       else geocodePlace(placeText);   // async — this pass proceeds without the Ascendant
     }
 
-    // Birth time is local time at the birthplace. With coordinates we turn it
-    // into UT by the place's own longitude (mean solar time at that meridian);
-    // without them we fall back to this device's offset. No time → noon UT,
-    // which keeps the Moon (the fast mover) within a few degrees.
-    let utcMs;
+    // Birth time is wall-clock time at the birthplace. With coordinates we
+    // look up the place's real IANA timezone (TimeAPI, cached on the
+    // geocode) and convert through Intl — the only honest way, since a
+    // timezone's meridian rarely matches the place's own longitude (mean
+    // solar time can be an hour out, enough to flip the rising sign).
+    // While the zone is loading, or if the lookup failed, we fall back to
+    // this device's own offset for the birth date and mark the rising sign
+    // approximate; the chart recomputes when the zone lands. No time →
+    // noon UT, which keeps the Moon (the fast mover) within a few degrees.
+    let utcMs, tzApprox = false;
     if (timeStr) {
       const [th, tm] = timeStr.split(':').map(Number);
-      const localH = th + tm / 60;
-      const utH = coords ? localH - coords.lon / 15 : localH + (new Date().getTimezoneOffset() / 60);
-      utcMs = Date.UTC(yy, mm - 1, dd) + utH * 3600000;
+      if (coords && coords.zone && coords.zone !== 'failed') {
+        try { utcMs = Astro.zonedTimeToUtc(coords.zone, yy, mm, dd, th, tm); }
+        catch (e) { utcMs = null; }
+      }
+      if (utcMs == null) {
+        if (coords && !coords.zone) fetchZone(coords);   // async — this pass proceeds on the fallback
+        tzApprox = true;
+        try { utcMs = Astro.deviceZonedTimeToUtc(yy, mm, dd, th, tm); }
+        catch (e) {
+          // Last resort, if Intl itself is unavailable: mean solar time
+          // at the place's meridian (the old approximation).
+          const localH = th + tm / 60;
+          const utH = coords ? localH - coords.lon / 15 : localH + (new Date().getTimezoneOffset() / 60);
+          utcMs = Date.UTC(yy, mm - 1, dd) + utH * 3600000;
+        }
+      }
     } else {
       utcMs = Date.UTC(yy, mm - 1, dd, 12);
     }
@@ -1105,10 +1222,11 @@ const App = (() => {
                           canAsc ? coords.lat : null, canAsc ? coords.lon : null);
 
     natalChart = {
-      sun: c.sun, moon: c.moon, asc: c.asc, planets: c.planets,
+      sun: c.sun, moon: c.moon, asc: c.asc, mc: c.mc, planets: c.planets,
       sunElement: SIGN_ELEMENTS[c.sun.sign],
       moonElement: SIGN_ELEMENTS[c.moon.sign],
       ascElement: c.asc ? SIGN_ELEMENTS[c.asc.sign] : null,
+      mcElement: c.mc ? SIGN_ELEMENTS[c.mc.sign] : null,
       birthCard: birthCardFor(bd.value)
     };
 
@@ -1119,12 +1237,14 @@ const App = (() => {
       strip.hidden = false;
       const parts = [`☉ Sun in ${c.sun.sign}`, `☽ Moon in ${c.moon.sign}`];
       if (c.asc) parts.push(`↑ Ascendant in ${c.asc.sign}`);
+      if (c.mc) parts.push(`Midheaven in ${c.mc.sign}`);
       if (natalChart.birthCard) parts.push(`Birth card: ${natalChart.birthCard}`);
       const line = document.getElementById('natalLine');
       if (line) line.textContent = parts.join(' · ');
       const note = document.getElementById('natalNote');
       if (note) {
         if (placeFailed) note.textContent = 'place not found — rising sign skipped';
+        else if (c.asc && tzApprox) note.textContent = 'rising sign approximate — the birthplace’s timezone could not be looked up';
         else if (!c.asc) {
           if (timeStr && !placeText) note.textContent = 'add your birth place to find your rising sign';
           else if (!timeStr && placeText && coords) note.textContent = 'add your birth time to find your rising sign';
@@ -1217,19 +1337,31 @@ const App = (() => {
     marker(natalChart.sun.lon, '☉', '#f0d878', 4.5);
     marker(natalChart.moon.lon, '☽', '#cfd8ff', 4);
     if (natalChart.asc) marker(natalChart.asc.lon, '↑', '#f0d878', 4);
+    if (natalChart.mc) {
+      // The Midheaven stands as a small gold diamond, labeled MC.
+      const [mx, my] = pt(natalChart.mc.lon, R);
+      ctx.save();
+      ctx.translate(mx, my); ctx.rotate(Math.PI / 4);
+      ctx.shadowColor = '#f0d878'; ctx.shadowBlur = 10;
+      ctx.fillStyle = '#f0d878'; ctx.fillRect(-3.2, -3.2, 6.4, 6.4);
+      ctx.restore();
+      const [lx, ly] = pt(natalChart.mc.lon, R + 13);
+      ctx.fillStyle = '#f0d878'; ctx.font = '10px serif';
+      ctx.fillText('MC', lx, ly);
+    }
   }
 
   // The Natal Sky block inside the reading — the full chart, framed as the
   // environment the cards fell in. Empty when no birthday was given.
   function renderNatalSky(n) {
     if (!n) return '';
-    const planets = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']
+    const planets = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']
       .map(p => `${p} in ${n.planets[p].sign}`).join(' · ');
     return `
       <div class="natal-sky">
         <div class="natal-sky-header">✦ Your Natal Sky ✦</div>
         <div class="natal-sky-frame">These cards fell inside the sky you were born under — the environment of the reading, not a verdict upon it.</div>
-        <div class="natal-sky-line">☉ Sun in ${n.sun.sign} · ☽ Moon in ${n.moon.sign}${n.asc ? ` · ↑ Ascendant in ${n.asc.sign}` : ''}${n.birthCard ? ` · Birth card: ${n.birthCard}` : ''}</div>
+        <div class="natal-sky-line">☉ Sun in ${n.sun.sign} · ☽ Moon in ${n.moon.sign}${n.asc ? ` · ↑ Ascendant in ${n.asc.sign}` : ''}${n.mc ? ` · Midheaven in ${n.mc.sign}` : ''}${n.birthCard ? ` · Birth card: ${n.birthCard}` : ''}</div>
         <div class="natal-sky-planets">${planets}</div>
       </div>`;
   }
