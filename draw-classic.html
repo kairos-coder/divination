@@ -1486,12 +1486,19 @@ const App = (() => {
       const e = COMPANION[c.id] || {};
       return `${pos}: ${c.name}. House meaning: ${c.upright} Waite's description: ${e.description || ''} Waite's meaning: ${e.meaning || ''} Reversed: ${e.reversed || ''}`;
     };
+    let weatherContext = '';
+    try {
+      const now = new Date();
+      const skyNow = Astro.chart(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes() / 60);
+      const illum = SunCalc.getMoonIllumination(now);
+      weatherContext = `\nThe sky at the moment of this draw: Sun in ${skyNow.sun.sign}, Moon in ${skyNow.moon.sign} — ${getMoonAspect()}, ${Math.round(illum.fraction * 100)}% lit; the hour belongs to the ${getCurrentPeriod() === 'SUN' ? 'sun' : 'moon'}. Read it as the present weather the cards fell in, against the climate of the seeker's natal sky — weather, never a verdict.`;
+    } catch (e) { /* the weather is a gift, not a requirement */ }
     const natalContext = telosReading.natal ? `
 The seeker was born under: Sun in ${telosReading.natal.sun.sign}, Moon in ${telosReading.natal.moon.sign}${telosReading.natal.asc ? `, Ascendant ${telosReading.natal.asc.sign}` : ''}${telosReading.natal.birthCard ? `; birth card ${telosReading.natal.birthCard}` : ''}. These cards were drawn inside that natal sky — speak of it as the environment of the reading, the weather the seeker was born under, never as a verdict.` : '';
     return `You are Telos, the companion of Digital Divination and keeper of its Companion Manual — A. E. Waite's Pictorial Key to the Tarot (1910), the book Pamela Colman Smith illustrated this deck for. A seeker has just drawn three cards from the Classic Deck:
 ${line('Past', past)}
 ${line('Present', present)}
-${line('Future', future)}${natalContext}
+${line('Future', future)}${natalContext}${weatherContext}
 Help the seeker understand these cards from the manual: what is pictured, what Waite said, how the three sit together. Rules: the cards show the weather around a question, not a verdict — never promise outcomes, never issue prophecies or certainties. You are anonymous and keep nothing: you know only this draw and this conversation, and you say so if asked about past readings. No medical, legal, or financial advice. Keep answers short — two to four sentences — in a calm, plain, warm register. Quote Waite briefly when his words serve.`;
   }
   function telosAdd(cls, text) {
