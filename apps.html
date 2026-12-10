@@ -62,11 +62,11 @@ footer a{color:#6b7a8c}
 <section>
 <h2>Ready to Install &middot; Android</h2>
 
-<a class="app" href="https://drive.google.com/file/d/1VgDVnNNgbcZ36MfFfShAEsGrQrZ8feKr/view?usp=drivesdk" data-goatcounter-click="download-divination-v2.4.2">
+<a class="app" href="https://github.com/kairos-coder/divination/releases/download/v2.4.2/divination-v2.4.2.apk" data-goatcounter-click="download-divination-v2.4.2">
   <span class="tag">Download &middot; .apk</span>
   <h3>Divination</h3>
   <p>The temple in your pocket: the Classic Draw with the 1909 Rider-Waite-Smith deck and Waite&rsquo;s own manual, and Telos the reader, who asks your birth sky, then deals Past, Present, and Future one by one &mdash; reading Waite beside each card, asking you a question, and waiting for your answer before the next falls. A daily horoscope in the old newspaper form for all twelve signs, the heavens rendered over where you stand, and GOAT &mdash; the Greatest Card Game Of All Time. Like Gwent, but worse. One profile, kept on your phone only; no account, and nothing leaves the device.</p>
-  <span class="meta">Version 2.4.2 &middot; ~43 MB &middot; Android</span>
+  <span class="meta">Version 2.4.2 &middot; ~43 MB &middot; Android<span class="dlcount" data-count="download-divination-v2.4.2"></span></span>
 </a>
 <p class="note">Installing: download the .apk, open it, and allow your browser to install apps when Android asks. That is the whole rite &mdash; the app comes direct from the house, not a store. An F-Droid submission is in preparation; until it lands there, this door is the way in.</p>
 <div class="shots" aria-label="Divination screenshots">
@@ -82,11 +82,11 @@ footer a{color:#6b7a8c}
 <p>No database. No backup. No account. No server copy. Your profile &mdash; birth sky, signs, the place you stand &mdash; lives on your device and nowhere else. The house cannot see it, sell it, or lose it, because the house never holds it. Delete the profile and it is gone, wholly, as if you had never come. That is not a setting. That is how the temple is built.</p>
 </div>
 
-<a class="app" href="https://drive.google.com/file/d/1_czMDbG08CBWbg_tF5ic_CqTwkbI6Wz1/view?usp=drivesdk" data-goatcounter-click="download-chess-coach-v1.0">
+<a class="app" href="https://github.com/kairos-coder/divination/releases/download/chess-coach-v1.0/chess-coach-v1.0.apk" data-goatcounter-click="download-chess-coach-v1.0">
   <span class="tag">Download &middot; .apk</span>
   <h3>Chess Coach</h3>
   <p>Paste a finished game and walk its win-probability curve &mdash; the cliffs named by move, variations explored by thumb, and a coach that speaks in hard lessons. The board travels with you; the coach answers from the house station, so the analysis speaks when the road home is open.</p>
-  <span class="meta">Version 1.0 &middot; 92 KB &middot; Android</span>
+  <span class="meta">Version 1.0 &middot; 92 KB &middot; Android<span class="dlcount" data-count="download-chess-coach-v1.0"></span></span>
 </a>
 </section>
 
@@ -129,6 +129,14 @@ The deck was always free. The offering is voluntary.<br>
 <a href="https://kairos-coder.github.io/divination/">Return to the Temple</a>
 </footer>
 </main>
+<script>
+document.querySelectorAll(".dlcount").forEach(function(el){
+  fetch("https://kairos-coder.goatcounter.com/counter/" + el.dataset.count + ".json")
+    .then(function(r){ return r.json(); })
+    .then(function(d){ el.textContent = " \u00b7 " + d.count + " downloads"; })
+    .catch(function(){});
+});
+</script>
 <script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
