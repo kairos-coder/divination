@@ -6,67 +6,204 @@
 <title>Digital Divination — The Apps</title>
 <meta name="description" content="The house apps of Digital Divination and Ealdforn — Android downloads direct from the makers. The cards show the weather around a question, not a verdict.">
 <link rel="canonical" href="https://kairos-coder.github.io/divination/apps.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#0a0b0d;color:#d9c9a3;font-family:Georgia,'Times New Roman',serif;line-height:1.55;overflow-x:hidden}
-#glow{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 65% 45% at 50% 0%,rgba(232,190,110,.16),rgba(232,190,110,.04) 45%,transparent 72%);
-  animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
-main{position:relative;z-index:1;max-width:36rem;margin:0 auto;padding:1.4rem 1.1rem 3.5rem}
-header{text-align:center;margin-bottom:1.8rem}
-h1{font-size:1.5rem;letter-spacing:.16em;text-transform:uppercase;color:#e8d9b0;font-weight:400;margin:0}
-header p{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6b7a8c;margin:.5rem 0 0}
-header .line{font-size:.92rem;letter-spacing:0;text-transform:none;font-style:italic;color:#a8997a;margin-top:1rem}
-.sigil{font-size:1.6rem;color:#c9a35a;margin-bottom:.4rem}
-section{margin:2.2rem 0 0}
-h2{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#6b7a8c;font-weight:400;margin:0 0 .9rem;border-top:1px solid #1e2530;padding-top:1.2rem}
-.app{display:block;padding:1.05rem 1.05rem 1.1rem;margin:.7rem 0;border:1px solid #2a3542;border-radius:4px;
-  background:linear-gradient(#11161d,#0c1015);color:#d9c9a3}
-a.app{text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .15s}
-a.app:active{transform:scale(.995);border-color:#c9a35a}
-a.app:hover,a.app:focus{border-color:#c9a35a;box-shadow:0 0 20px rgba(232,190,110,.13);outline:none}
-.tag{display:inline-block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#0a0b0d;
-  background:#c9a35a;border-radius:2px;padding:.15rem .45rem;margin-bottom:.5rem}
-.tag.dim{background:#2a3542;color:#a8997a}
-.app h3{margin:0 0 .3rem;font-size:1.05rem;color:#e8d9b0;font-weight:400;letter-spacing:.04em}
-.app p{margin:.2rem 0 0;font-size:.86rem;color:#a8997a}
-.meta{display:block;margin-top:.6rem;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a35a}
-.shots{display:flex;gap:.7rem;overflow-x:auto;padding:.9rem .1rem .6rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.shots figure{flex:0 0 11.5rem;margin:0;scroll-snap-align:start}
-.shots img{display:block;width:100%;height:auto;border:1px solid #2a3542;border-radius:6px;background:#0c1015}
-.shots figcaption{margin-top:.45rem;font-size:.76rem;font-style:italic;color:#a8997a;text-align:center;line-height:1.4}
-.assurance{margin:.4rem 0 1rem;padding:1.05rem 1.1rem;border:1px solid #c9a35a;border-radius:4px;background:linear-gradient(#161a12,#0e110c)}
-.assurance h3{margin:0 0 .45rem;font-size:1rem;color:#e8d9b0;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
-.assurance p{margin:.25rem 0 0;font-size:.9rem;color:#d9c9a3}
-.note{font-size:.82rem;color:#6b7a8c;margin:.6rem 0 0}
-.free{display:block;text-align:center;padding:1.1rem;margin-top:1rem;border:1px dashed #3a4452;border-radius:4px;
-  text-decoration:none;color:#c9a35a;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;
-  transition:border-color .3s,background .3s}
-.free:hover,.free:focus,.free:active{border-color:#c9a35a;background:#0e1319;outline:none}
-footer{margin-top:3rem;text-align:center;font-size:.7rem;color:#4c5866;letter-spacing:.1em;line-height:1.7}
-footer a{color:#6b7a8c}
-@media (prefers-reduced-motion:reduce){#glow{animation:none}}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --gold:#d4a840;--gold-light:#f0d878;--gold-dark:#8a6518;--gold-dim:#4a3510;
+  --void:#060610;--deep:#0c0c1e;--surface:#181838;--surface2:#202048;
+  --border:#2a2a4a;--border-gold:rgba(212,168,64,0.2);
+  --text:#f0ead8;--text-mid:#d0c0a0;--text-dim:#988870;
+  --chthonic:#9966cc;--chthonic-dim:rgba(153,102,204,0.2);
+}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;line-height:1.55;
+  overflow-x:hidden;position:relative;background:var(--void);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 10% 5%,#120828 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 95%,#081420 0%,transparent 55%),
+    radial-gradient(ellipse 30% 60% at 80% 20%,#0a0820 0%,transparent 50%);
+}
+/* ── CARD MOSAIC (flagship grammar) ── */
+#cardMosaic{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  display:grid;grid-template-columns:repeat(6,1fr);
+  opacity:0.18;
+}
+#cardMosaic img{
+  width:100%;height:100%;aspect-ratio:2/3;object-fit:cover;display:block;
+  filter:sepia(0.15) brightness(0.9);
+  transition:opacity 0.6s;
+}
+#veil{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% 0%,rgba(212,168,64,.10),transparent 60%),
+    linear-gradient(rgba(6,6,16,.55),rgba(6,6,16,.78) 40%,rgba(6,6,16,.88));
+}
+main{position:relative;z-index:2;max-width:44rem;margin:0 auto;padding:2.6rem 1.15rem 3.5rem}
+
+/* ── HEADER ── */
+header{text-align:center;margin-bottom:2.4rem}
+.sigil{
+  font-size:3.4rem;line-height:1;margin-bottom:1rem;
+  animation:float 6s ease-in-out infinite;
+  filter:drop-shadow(0 0 34px rgba(212,168,64,0.35));
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.eyebrow{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);opacity:.65;margin:0 0 .9rem;text-indent:.55em}
+h1{
+  font-family:'Cinzel Decorative',serif;font-weight:900;
+  font-size:clamp(1.9rem,7.5vw,3.1rem);line-height:1.08;letter-spacing:.06em;
+  color:var(--gold-light);margin:0;
+  text-shadow:0 0 70px rgba(212,168,64,0.25),0 4px 16px rgba(0,0,0,0.9);
+}
+.subtitle{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:1rem 0 0;text-indent:.42em}
+header .line{font-style:italic;font-size:1.15rem;color:var(--text-mid);margin:1.1rem auto 0;max-width:30rem}
+.rule{width:26rem;max-width:82vw;height:1px;margin:1.7rem auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ── SECTIONS ── */
+section{margin:2.6rem 0 0}
+h2{
+  font-family:'Cinzel',serif;font-size:.68rem;font-weight:600;letter-spacing:.38em;
+  text-transform:uppercase;color:var(--gold);opacity:.75;text-align:center;
+  margin:0 0 1.3rem;display:flex;align-items:center;gap:1rem;
+}
+h2::before,h2::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-gold))}
+h2::after{background:linear-gradient(90deg,var(--border-gold),transparent)}
+
+/* ── DOOR CARDS ── */
+.app{
+  position:relative;display:flex;gap:1.15rem;align-items:stretch;
+  padding:1.3rem 1.3rem 1.25rem;margin:.85rem 0;
+  background:rgba(24,24,56,0.66);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--border);border-radius:12px;
+  color:var(--text);text-decoration:none;overflow:hidden;
+  transition:all .3s;
+}
+.app::before{content:'';position:absolute;inset:0;border-radius:12px;opacity:0;transition:opacity .3s;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,168,64,0.09),transparent 70%);pointer-events:none}
+a.app:hover,a.app:focus{border-color:rgba(212,168,64,0.55);transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.5),0 0 30px rgba(212,168,64,0.10);outline:none}
+a.app:hover::before,a.app:focus::before{opacity:1}
+a.app:active{transform:translateY(-1px) scale(.997)}
+.app .face{
+  flex:0 0 5.4rem;align-self:flex-start;position:relative;
+}
+.app .face img{
+  display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;
+  border:1px solid var(--border-gold);
+  box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 16px rgba(212,168,64,.12);
+  filter:sepia(0.12) brightness(0.96);
+}
+.app .body{flex:1;min-width:0}
+.tag{
+  display:inline-block;font-family:'Cinzel',serif;font-size:.58rem;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:#0a0a0a;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold) 45%,var(--gold-light));
+  border-radius:999px;padding:.32rem .7rem .26rem;margin-bottom:.65rem;
+  box-shadow:0 0 18px rgba(212,168,64,.30),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.tag.dim{background:rgba(32,32,72,.85);color:var(--text-dim);box-shadow:none;
+  border:1px solid var(--border)}
+.app h3{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:1.28rem;
+  color:var(--gold-light);margin:0 0 .45rem;letter-spacing:.03em;line-height:1.2}
+.app p{margin:0;font-size:1.02rem;color:var(--text-mid)}
+.meta{display:block;margin-top:.85rem;font-family:'Cinzel',serif;font-size:.66rem;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.dlcount{color:var(--gold-light)}
+
+/* ── GALLERY ── */
+.shots{display:flex;gap:.85rem;overflow-x:auto;padding:1.1rem .15rem .8rem;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  scrollbar-color:var(--gold-dim) transparent}
+.shots figure{flex:0 0 12rem;margin:0;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border-radius:10px;
+  border:1px solid var(--border-gold);background:var(--deep);
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 18px rgba(212,168,64,.08)}
+.shots figcaption{margin-top:.55rem;font-size:.92rem;font-style:italic;
+  color:var(--text-dim);text-align:center;line-height:1.4}
+
+/* ── ASSURANCE ── */
+.assurance{
+  position:relative;margin:1.1rem 0 1.2rem;padding:1.5rem 1.5rem 1.4rem;text-align:center;
+  background:rgba(20,16,6,0.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(212,168,64,0.45);border-radius:12px;overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,0.5),0 0 34px rgba(212,168,64,0.10);
+}
+.assurance::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(212,168,64,0.10),transparent 70%)}
+.assurance h3{position:relative;font-family:'Cinzel Decorative',serif;font-weight:700;
+  font-size:1.12rem;letter-spacing:.05em;color:var(--gold-light);margin:0 0 .6rem}
+.assurance p{position:relative;margin:0;font-size:1.05rem;color:var(--text)}
+
+.note{font-size:1rem;font-style:italic;color:var(--text-dim);margin:.7rem .2rem 0}
+section .note{text-align:center}
+
+/* ── FREE DOOR ── */
+.free{
+  display:block;text-align:center;margin-top:1rem;padding:1.05rem 1rem;border-radius:10px;
+  font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;color:#0a0a0a;text-decoration:none;
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold) 45%,var(--gold-light));
+  background-size:200% 200%;
+  box-shadow:0 0 26px rgba(212,168,64,0.35),inset 0 1px 0 rgba(255,255,255,0.45);
+  animation:btnShimmer 5s ease-in-out infinite;transition:all .3s;
+}
+.free:hover,.free:focus{transform:translateY(-3px) scale(1.015);
+  box-shadow:0 0 46px rgba(212,168,64,0.6),inset 0 1px 0 rgba(255,255,255,0.5);outline:none}
+@keyframes btnShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+footer{margin-top:3.4rem;text-align:center;font-size:.95rem;font-style:italic;
+  color:var(--text-dim);line-height:1.8}
+footer .fsigil{font-style:normal;font-size:1.5rem;color:var(--gold);opacity:.7;margin-bottom:.4rem}
+footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:all .2s}
+footer a:hover{color:var(--gold-light);border-bottom-color:var(--border-gold)}
+
+@media (max-width:560px){
+  #cardMosaic{grid-template-columns:repeat(3,1fr);opacity:0.14}
+  main{padding:2rem 1rem 3rem}
+  .app{gap:.9rem;padding:1.1rem 1.05rem 1.05rem}
+  .app .face{flex-basis:4.3rem}
+  .app h3{font-size:1.12rem}
+  .shots figure{flex-basis:10.5rem}
+  .assurance{padding:1.25rem 1.1rem 1.15rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .sigil,.free{animation:none}
+  .app,.app::before{transition:none}
+}
 </style>
 </head>
 <body>
-<div id="glow"></div>
+<div id="cardMosaic"></div>
+<div id="veil"></div>
 <main>
 <header>
   <div class="sigil">&#128302;</div>
-  <h1>Digital Divination</h1>
-  <p>The Apps &middot; Doors for the Pocket</p>
+  <p class="eyebrow">Digital Divination</p>
+  <h1>The Apps</h1>
+  <p class="subtitle">Doors for the Pocket</p>
   <p class="line">The cards show the weather around a question, not a verdict.</p>
+  <div class="rule"></div>
 </header>
 
 <section>
 <h2>Ready to Install &middot; Android</h2>
 
 <a class="app" href="https://github.com/kairos-coder/divination/releases/download/v2.4.2/divination-v2.4.2.apk" data-goatcounter-click="download-divination-v2.4.2">
+  <span class="face"><img src="data/images/hermit-card.jpg" alt="" loading="lazy"></span>
+  <span class="body">
   <span class="tag">Download &middot; .apk</span>
   <h3>Divination</h3>
   <p>The temple in your pocket: the Classic Draw with the 1909 Rider-Waite-Smith deck and Waite&rsquo;s own manual, and Telos the reader, who asks your birth sky, then deals Past, Present, and Future one by one &mdash; reading Waite beside each card, asking you a question, and waiting for your answer before the next falls. A daily horoscope in the old newspaper form for all twelve signs, the heavens rendered over where you stand, and GOAT &mdash; the Greatest Card Game Of All Time. Like Gwent, but worse. One profile, kept on your phone only; no account, and nothing leaves the device.</p>
   <span class="meta">Version 2.4.2 &middot; ~43 MB &middot; Android<span class="dlcount" data-count="download-divination-v2.4.2"></span></span>
+  </span>
 </a>
 <p class="note">Installing: download the .apk, open it, and allow your browser to install apps when Android asks. That is the whole rite &mdash; the app comes direct from the house, not a store. An F-Droid submission is in preparation; until it lands there, this door is the way in.</p>
 <div class="shots" aria-label="Divination screenshots">
@@ -83,10 +220,13 @@ footer a{color:#6b7a8c}
 </div>
 
 <a class="app" href="https://github.com/kairos-coder/divination/releases/download/chess-coach-v1.0/chess-coach-v1.0.apk" data-goatcounter-click="download-chess-coach-v1.0">
+  <span class="face"><img src="data/images/athena-card.jpg" alt="" loading="lazy"></span>
+  <span class="body">
   <span class="tag">Download &middot; .apk</span>
   <h3>Chess Coach</h3>
   <p>Paste a finished game and walk its win-probability curve &mdash; the cliffs named by move, variations explored by thumb, and a coach that speaks in hard lessons. The board travels with you; the coach answers from the house station, so the analysis speaks when the road home is open.</p>
   <span class="meta">Version 1.0 &middot; 92 KB &middot; Android<span class="dlcount" data-count="download-chess-coach-v1.0"></span></span>
+  </span>
 </a>
 </section>
 
@@ -94,17 +234,23 @@ footer a{color:#6b7a8c}
 <h2>Being Built</h2>
 
 <a class="app" href="https://kairos-coder.github.io/gaia/">
+  <span class="face"><img src="data/images/major/world.png" alt="" loading="lazy"></span>
+  <span class="body">
   <span class="tag dim">In Development</span>
   <h3>Gaia &mdash; Katabasis</h3>
   <p>A small god descends gate by gate, stripped at each threshold, Inanna-style &mdash; and only then climbs to judgment at Zeus&rsquo;s court. The world is being grown in the open; walk it on the web while the app takes shape.</p>
   <span class="meta">No .apk yet &middot; Visit Gaia</span>
+  </span>
 </a>
 
 <a class="app" href="https://kairos-coder.github.io/ealdforn/">
+  <span class="face"><img src="data/images/demeter-card.jpg" alt="" loading="lazy"></span>
+  <span class="body">
   <span class="tag dim">In Development</span>
   <h3>Ealdforn</h3>
   <p>The tales, the sagas, the stage &mdash; the house&rsquo;s stories in one place. The app is in development; the stories themselves are already open to every traveler.</p>
   <span class="meta">No .apk yet &middot; Visit Ealdforn</span>
+  </span>
 </a>
 </section>
 
@@ -116,19 +262,68 @@ footer a{color:#6b7a8c}
 <section>
 <h2>The Ferryman</h2>
 <a class="app" href="https://kairos-coder.github.io/divination/storefront.html">
+  <span class="face"><img src="data/images/hades-card.jpg" alt="" loading="lazy"></span>
+  <span class="body">
   <span class="tag">The Charon Door</span>
   <h3>Pay the Ferryman</h3>
   <p>The readings are free and the doors stay open. If a door here ever let you through, the store is where the toll is paid &mdash; cards, commissions, and the bowl for the keeper.</p>
   <span class="meta">Visit the Store</span>
+  </span>
 </a>
 <a class="free" href="https://kairos-coder.github.io/divination/draw-classic.html">&#128302; Draw the Classic Deck &middot; Free</a>
 </section>
 
 <footer>
+<div class="fsigil">&#128527;</div>
 The deck was always free. The offering is voluntary.<br>
 <a href="https://kairos-coder.github.io/divination/">Return to the Temple</a>
 </footer>
 </main>
+<script>
+/* ── CARD MOSAIC — flagship pattern, same pool ── */
+const MOSAIC_POOL = [
+  "data/images/dionysus-card.jpg","data/images/major/magician.png","data/images/hera-card.jpg",
+  "data/images/demeter-card.jpg","data/images/zeus-card.jpg","data/images/ares-card.jpg",
+  "data/images/aphrodite-card.jpg","data/images/artemis-card.jpg","data/images/athena-card.jpg",
+  "data/images/hermit-card.jpg","data/images/major/wheel_of_fortune.png","data/images/hephaestus-card.jpg",
+  "data/images/prometheus-card.jpg","data/images/thanatos-card.jpg","data/images/major/temperance.png",
+  "data/images/hades-card.jpg","data/images/poseidon-card.jpg","data/images/persephone-card.jpg",
+  "data/images/major/moon.png","data/images/major/sun.png","data/images/major/judgment.png",
+  "data/images/major/world.png"
+];
+const MOSAIC_MINOR = [
+  "data/images/minor/fire/fire_ace.png","data/images/minor/fire/fire_02.png",
+  "data/images/minor/fire/fire_03.png","data/images/minor/fire/fire_04.png",
+  "data/images/minor/fire/fire_05.png","data/images/minor/fire/fire_06.png",
+  "data/images/minor/earth/earth_ace.png","data/images/minor/earth/earth_02.png",
+  "data/images/minor/earth/earth_03.png","data/images/minor/earth/earth_04.png",
+  "data/images/minor/water/water_ace.png","data/images/minor/water/water_02.png",
+  "data/images/minor/air/air_ace.png"
+];
+const MOSAIC_ALL = [...MOSAIC_POOL,...MOSAIC_POOL,...MOSAIC_POOL,...MOSAIC_MINOR];
+function buildMosaic(){
+  const mosaic = document.getElementById('cardMosaic');
+  const cells = [];
+  for(let i=0;i<36;i++){
+    const image = MOSAIC_ALL[Math.floor(Math.random()*MOSAIC_ALL.length)];
+    cells.push('<img src="'+image+'" alt="" loading="lazy" onerror="this.style.opacity=\'0\'">');
+  }
+  mosaic.innerHTML = cells.join('');
+}
+buildMosaic();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){
+    const imgs = document.querySelectorAll('#cardMosaic img');
+    if(!imgs.length) return;
+    const idx = Math.floor(Math.random()*imgs.length);
+    imgs[idx].style.opacity = '0';
+    setTimeout(function(){
+      imgs[idx].src = MOSAIC_ALL[Math.floor(Math.random()*MOSAIC_ALL.length)];
+      imgs[idx].style.opacity = '';
+    }, 600);
+  }, 8000);
+}
+</script>
 <script>
 document.querySelectorAll(".dlcount").forEach(function(el){
   fetch("https://kairos-coder.goatcounter.com/counter/" + el.dataset.count + ".json")
