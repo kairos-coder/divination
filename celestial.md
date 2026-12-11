@@ -383,3 +383,5 @@ Elsewhere: Venus in Scorpio (5°) — desire goes deep or not at all. Mars in Vi
 Advent holds: Joy is witness to the Light, and the Light is not yet at the solstice door. Nine days to Apollo's crossing into Capricorn (December 21).
 
 *The cards show the weather around a question, not a verdict.*
+
+**The Sun rises aligned with the Galactic Center.** Sagittarius holds the center of the galaxy — 27° of the Archer, the dark heart every star in this sky wheels around. The Sun at 19° is eight days from crossing it, in the solstice week itself. This is why Sagittarius gets special treatment in this house: the Archer does not point at a target. He points at the center of everything. Advent light, aimed true.
