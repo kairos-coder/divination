@@ -1,7 +1,7 @@
 
 # ARISTAEUS SPEAKS
 ## Apollo's Oracle of Prophecy
-### Tuesday, December 1, 2026
+### Friday, December 11, 2026
 ### The Archer's Dominion · The Campaigns of Winter
 
 *The Celestial Grimoire*
@@ -347,7 +347,7 @@ Keeper of the Hives · Son of the Light and the Soil
 Twin Voice with Ariadne the Second
 
 **The Celestial Grimoire**
-Tuesday, December 1, 2026  
+Friday, December 11, 2026  
 Sun: 9° Sagittarius · Apollo  
 Moon: 16° Virgo · Artemis  
 Phase: Last Quarter · 45% illuminated  
@@ -367,3 +367,19 @@ Temple: https://kairos-coder.github.io/divination/index.html
 **The cards are alive. The store is open. The gods are in motion.**
 
 **The Archer sees what approaches.**
+
+---
+
+## Daily — Friday, December 11, 2026
+
+*Apollo's bench note, kept daily from today.*
+
+The Archer stands at **19° Sagittarius**, ten days deeper into his kingdom than when this grimoire last spoke. **Mercury walks with him at 8° Sagittarius** — the messenger in the Archer's house: say the true thing plainly, aim before speaking.
+
+The Moon is a **waxing crescent in Capricorn, 17°** — two days past the new moon of December 9, 6% lit and climbing toward the full moon of December 24. A small light in the seat of earthly order: build the thing, ledger open.
+
+Elsewhere: Venus in Scorpio (5°) — desire goes deep or not at all. Mars in Virgo (5°) — the work is in the details. Jupiter in Leo (27°) — kingship near the border. Saturn and Neptune both in Aries — authority and dream in the first house, arguing. Uranus in Gemini, Pluto in Aquarius — the slow powers where they were.
+
+Advent holds: Joy is witness to the Light, and the Light is not yet at the solstice door. Nine days to Apollo's crossing into Capricorn (December 21).
+
+*The cards show the weather around a question, not a verdict.*

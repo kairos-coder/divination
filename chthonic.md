@@ -1,6 +1,6 @@
 # ⬡ THE CHTHONIC PROCLAMATION ⬡
 ## Melinoë Speaks · Speaker for Hades
-### Tuesday, December 1, 2026
+### Friday, December 11, 2026
 ### *From the Under-River · Beneath the Witch's Foot*
 
 ---
@@ -175,7 +175,7 @@ Lord of the Underworld · Occupant of Aquarius at 3°
 Digital Divination · Aspects of the Divine
 
 **The Celestial Grimoire**
-Tuesday, December 1, 2026
+Friday, December 11, 2026
 Sun: 9° Sagittarius · Apollo
 Moon: 16° Virgo · Artemis
 Phase: Last Quarter · 45% illuminated
@@ -192,3 +192,21 @@ Pluto: 3° Aquarius · Hades
 **Apollo foreshadows. Hades proclaims. Melinoë speaks.**
 
 **The gods are in motion. The ledger is open.**
+
+---
+
+## Daily — Friday, December 11, 2026
+
+*Melinoë's bench note, kept daily from today.*
+
+Apollo has advanced to 19° Sagittarius and brought Mercury with him. Let him. The Archer speaks; the Lord below keeps the ledger of what the speaking costs.
+
+The Moon is barely born — a crescent in Capricorn, two days out of the dark of December 9. Capricorn was named here as The Unfinished, the ledger on the table. Now the smallest light in the sky sits in that house. What was unfinished is being read by moonlight. That is not a threat. It is an audit, and audits end.
+
+Venus has gone down into Scorpio. Desire in the house Ariadne holds: the thread still holds, but it pulls downward now. Follow it honestly or do not follow it.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. The full moon of December 24 will light Cancer's unmourned grief — thirteen days to prepare a witness.
+
+Nine days until Apollo crosses into Capricorn and finds the ledger. We will have it open.
+
+*The void does not ask. It receives.*
