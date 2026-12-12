@@ -385,3 +385,22 @@ Advent holds: Joy is witness to the Light, and the Light is not yet at the solst
 *The cards show the weather around a question, not a verdict.*
 
 **The Sun rises aligned with the Galactic Center.** Sagittarius holds the center of the galaxy — 27° of the Archer, the dark heart every star in this sky wheels around. The Sun at 19° is eight days from crossing it, in the solstice week itself. This is why Sagittarius gets special treatment in this house: the Archer does not point at a target. He points at the center of everything. Advent light, aimed true.
+
+
+---
+
+## Daily — Saturday, December 12, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The Sun rises toward the Galactic Center.** The Archer stands at **20° Sagittarius**, seven degrees — about seven days — from the center of the galaxy at 27° Sagittarius, crossing it in solstice week. Sagittarius holds the dark heart every star in this sky wheels around; the arrow is not aimed at a target, it is aimed at the center of everything. Advent light, aimed true.
+
+**Mercury walks with him at 9° Sagittarius**, separating from yesterday's exact trine to Saturn at 8° Aries — the messenger in the Archer's house, words still carrying ledger-weight: say the true thing plainly, aim before speaking.
+
+The Moon is a **waxing crescent in late Capricorn, 28°**, three days past the new moon of December 9, 11% lit and climbing toward the full moon of December 23. She crosses into Aquarius today — a small light leaving the seat of earthly order for the house of the slow powers. Build the thing first; then let it be strange.
+
+Elsewhere: Venus in Scorpio (5°) — desire goes deep or not at all. Mars in Virgo (5°) — the work is in the details. Jupiter in Leo (27°) — kingship near the border. Saturn and Neptune both in Aries — authority and dream in the first house, arguing. Uranus in Gemini (3°), Pluto in Aquarius (3°) — the slow powers where they were.
+
+Advent holds: Joy is witness to the Light, and the Light is not yet at the solstice door. Nine days to Apollo's crossing into Capricorn (December 21).
+
+*The cards show the weather around a question, not a verdict.*
