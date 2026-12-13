@@ -404,3 +404,22 @@ Elsewhere: Venus in Scorpio (5°) — desire goes deep or not at all. Mars in Vi
 Advent holds: Joy is witness to the Light, and the Light is not yet at the solstice door. Nine days to Apollo's crossing into Capricorn (December 21).
 
 *The cards show the weather around a question, not a verdict.*
+
+
+---
+
+## Daily — Sunday, December 13, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The Sun rises toward the Galactic Center.** The Archer stands at **21.1° Sagittarius**, about six degrees — about six days — from the center of the galaxy at 27° Sagittarius, crossing it in solstice week. Sagittarius holds the dark heart every star in this sky wheels around; the arrow is not aimed at a target, it is aimed at the center of everything. Advent light, aimed true.
+
+**Mercury walks with him at 10.5° Sagittarius**, separating from the trine to Saturn at 7.6° Aries — the messenger in the Archer's house, words still carrying ledger-weight: say the true thing plainly, aim before speaking.
+
+The Moon is a **waxing crescent in Aquarius, 9.5°**, four days past the new moon of December 9, 17% lit and climbing toward the full moon on the evening of December 23. She has left the ledger-house of Capricorn and passed Pluto in Aquarius; build the thing first, then let it be strange.
+
+Elsewhere: Venus in Scorpio (6.3°) — desire goes deep or not at all. Mars in Virgo (5.7°) — the work is in the details. Jupiter in Leo (26.6°) — kingship near the border. Saturn and Neptune both in Aries — authority and dream in the first house, arguing. Uranus in Gemini (2.6°), Pluto in Aquarius (3.5°) — the slow powers where they were.
+
+Advent holds, and today is Gaudete: Joy is witness to the Light, and the Light is not yet at the solstice door. Eight days to Apollo's crossing into Capricorn (December 21).
+
+*The cards show the weather around a question, not a verdict.*
