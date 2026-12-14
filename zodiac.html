@@ -13,7 +13,7 @@
  --ink:#2A1F0E;--ink-mid:#4A3820;--ink-dim:#7A6248;
  --gold:#C8980A;--gold-bright:#E8B820;--gold-dark:#7A5C08;
  --border-gold:rgba(200,152,10,.3);--border-parchment:rgba(164,134,80,.35);
- --fire:#B84020;--earth:#5A7A30;--air:#7A68B8;--water:#3878A8;
+ --fire:#B84020;--earth:#5A7A30;--air:#9A7B2D;--water:#3878A8;
 }
 html{scroll-behavior:smooth}
 body{background:radial-gradient(ellipse 100% 100% at 50% 0%,var(--vellum) 0%,var(--parchment) 40%,var(--parchment-deep) 100%);
@@ -83,6 +83,54 @@ main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
 .detail li:last-child{border-bottom:none}
 .detail .when{font-family:Cinzel,serif;font-size:.82rem;font-weight:700;color:var(--gold-dark);white-space:nowrap}
 .detail .empty{font-style:italic;color:var(--ink-dim)}
+
+/* ── Ouranos header: starmap, Earth node, zodiac ring ── */
+body{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%27180%27%3E%3Ctext%20x%3D%2730%27%20y%3D%2742%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%88%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%272%27%20y%3D%272%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%2790%27%20y%3D%2742%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%89%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%2762%27%20y%3D%272%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%2742%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8A%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27122%27%20y%3D%272%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27210%27%20y%3D%2742%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8B%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27182%27%20y%3D%272%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27102%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8C%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%272%27%20y%3D%2762%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%2790%27%20y%3D%27102%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8D%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%2762%27%20y%3D%2762%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27102%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8E%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27122%27%20y%3D%2762%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27210%27%20y%3D%27102%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%8F%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27182%27%20y%3D%2762%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%2730%27%20y%3D%27162%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%90%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%272%27%20y%3D%27122%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%2790%27%20y%3D%27162%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%91%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%2762%27%20y%3D%27122%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27150%27%20y%3D%27162%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%92%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27122%27%20y%3D%27122%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3Ctext%20x%3D%27210%27%20y%3D%27162%27%20font-size%3D%2734%27%20fill%3D%27%2523C8980A%27%20fill-opacity%3D%270.16%27%20text-anchor%3D%27middle%27%20font-family%3D%27serif%27%3E%E2%99%93%26%23xFE0E%3B%3C%2Ftext%3E%3Crect%20x%3D%27182%27%20y%3D%27122%27%20width%3D%2756%27%20height%3D%2756%27%20fill%3D%27none%27%20stroke%3D%27%2523C8980A%27%20stroke-opacity%3D%270.10%27%2F%3E%3C%2Fsvg%3E"),linear-gradient(rgba(245,236,215,.93),rgba(234,217,190,.95)),url(assets/starmap-ouranos.jpg);background-size:240px 180px,cover,cover;background-position:center,center,center top;background-attachment:fixed,fixed,fixed}
+.banner{position:relative;overflow:hidden;border:1px solid rgba(232,184,32,.55);border-radius:26px;
+ margin-top:1rem;padding:2.2rem 1rem 1.5rem;color:#F5ECD7;
+ background:linear-gradient(180deg,rgba(4,8,24,.42),rgba(4,8,24,.78) 72%,rgba(4,8,24,.92)),url(assets/starmap-ouranos.jpg) center/cover;
+ box-shadow:0 18px 50px rgba(4,8,24,.35),inset 0 0 80px rgba(4,8,24,.55)}
+.banner::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 50% 58%,transparent 0 34%,rgba(2,4,14,.42) 78%)}
+.banner>*{position:relative;z-index:1}
+.banner .eyebrow{color:#E8C96A}
+.banner h1{color:#FBF5E8;text-shadow:0 2px 24px rgba(0,0,0,.65)}
+.banner h1 .astro{color:#FFD94D;text-shadow:0 0 30px rgba(255,201,40,.75)}
+.banner .sub{color:#EDE3CB}
+.banner .tagline{color:#FFD94D}
+
+.banner>.constellations{z-index:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.95}
+.constellations polyline{fill:none;stroke:rgba(255,217,77,.72);stroke-width:1.2;stroke-dasharray:3 4}
+.constellations circle{fill:#FFE9A8}
+.constellations .dim{fill:#D8E9F5;opacity:.75}
+#zodiacWheel .sign-glyph{fill:#F0D488;stroke:rgba(42,31,14,.55);stroke-width:.4}
+.wheel-wrap{max-width:540px;margin:.6rem auto 0}
+#zodiacWheel{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px rgba(0,0,0,.45))}
+#zodiacWheel .wedge{cursor:pointer;stroke:rgba(232,201,106,.5);stroke-width:1;transition:fill .25s}
+#zodiacWheel .wedge:hover,#zodiacWheel .wedge:focus{fill:rgba(255,217,77,.34);outline:none}
+#zodiacWheel .wedge.sel{fill:rgba(255,201,40,.42);stroke:#FFD94D;stroke-width:2}
+#zodiacWheel .sign-glyph{font-size:23px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#zodiacWheel .sign-abbr{font-family:Cinzel,serif;font-size:9.5px;font-weight:700;letter-spacing:.08em;fill:#F5ECD7;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#zodiacWheel .tick{stroke:rgba(245,236,215,.35);stroke-width:1}
+#zodiacWheel .body-line{stroke:rgba(255,217,77,.45);stroke-width:1;stroke-dasharray:2 3}
+#zodiacWheel .body-dot{fill:rgba(5,9,20,.88);stroke:#E8C96A;stroke-width:1.2}
+#zodiacWheel .body-glyph{font-size:15px;fill:#FFE9A8;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#zodiacWheel .earth-label{font-family:Cinzel,serif;font-size:10px;font-weight:700;letter-spacing:.24em;fill:#BFE3FF;text-anchor:middle}
+#zodiacWheel .earth-sub{font-size:10.5px;font-style:italic;fill:#D8E9F5;text-anchor:middle}
+#zodiacWheel .gps-ring{fill:none;stroke:#6FC3FF;stroke-width:1.4;opacity:.75;transform-origin:210px 210px;animation:gpsPulse 2.6s ease-out infinite}
+#zodiacWheel .gps-ring.r2{animation-delay:1.3s}
+@keyframes gpsPulse{0%{transform:scale(.45);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){#zodiacWheel .gps-ring{animation:none}}
+#zodiacWheel .angle-mark{font-family:Cinzel,serif;font-size:10px;font-weight:700;fill:#6FC3FF;text-anchor:middle;dominant-baseline:central}
+.wheel-cap{font-size:1.05rem;font-style:italic;color:#EDE3CB;max-width:520px;margin:.2rem auto 0}
+.wheel-cap b{color:#FFD94D;font-style:normal}
+.gps-row{margin-top:.8rem;display:flex;flex-direction:column;align-items:center;gap:.45rem}
+#gpsBtn{min-height:46px;font-family:Cinzel,serif;font-weight:700;font-size:.88rem;cursor:pointer;
+ border:1px solid rgba(111,195,255,.75);border-radius:999px;padding:.55rem 1.15rem;
+ background:rgba(10,24,48,.72);color:#BFE3FF}
+#gpsBtn:active{background:rgba(24,54,96,.85)}
+#gpsOut{font-size:1rem;font-style:italic;color:#D8E9F5;max-width:520px}
+.star-credit{margin-top:.9rem;font-size:.86rem;font-style:italic;color:rgba(237,227,203,.72)}
 .foot{text-align:center;font-style:italic;color:var(--ink-dim);margin-top:2.4rem;line-height:1.6}
 .foot a{color:var(--gold-dark)}
 </style>
@@ -104,10 +152,31 @@ main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
 </nav>
 <main>
   <header class="banner">
+    <svg class="constellations" viewBox="0 0 420 780" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <!-- Cassiopeia W, top left --><polyline points="18,128 48,96 78,132 108,92 140,124"/>
+      <circle cx="18" cy="128" r="2.6"/><circle cx="48" cy="96" r="3"/><circle cx="78" cy="132" r="2.6"/><circle cx="108" cy="92" r="3.2"/><circle cx="140" cy="124" r="2.6"/>
+      <!-- Ursa Major dipper, top right --><polyline points="292,84 326,104 356,96 388,122 388,160 344,168 326,104"/>
+      <circle cx="292" cy="84" r="2.8"/><circle cx="326" cy="104" r="2.6"/><circle cx="356" cy="96" r="2.6"/><circle cx="388" cy="122" r="3"/><circle cx="388" cy="160" r="2.6"/><circle cx="344" cy="168" r="2.6"/>
+      <!-- Orion, lower left --><polyline points="30,612 62,652 96,612 62,652 62,700 34,738 62,700 92,738"/>
+      <circle cx="30" cy="612" r="3.2"/><circle cx="96" cy="612" r="3"/><circle cx="52" cy="650" r="2.2"/><circle cx="62" cy="652" r="2.4"/><circle cx="72" cy="654" r="2.2"/><circle cx="34" cy="738" r="2.8"/><circle cx="92" cy="738" r="2.6"/>
+      <!-- Lyra-ish triangle, lower right --><polyline points="356,620 388,656 338,664 356,620"/>
+      <circle cx="356" cy="620" r="3"/><circle cx="388" cy="656" r="2.4"/><circle cx="338" cy="664" r="2.4"/>
+      <circle class="dim" cx="205" cy="52" r="2"/><circle class="dim" cx="250" cy="140" r="1.8"/><circle class="dim" cx="160" cy="210" r="1.8"/>
+      <circle class="dim" cx="398" cy="330" r="2"/><circle class="dim" cx="22" cy="340" r="2"/><circle class="dim" cx="210" cy="742" r="2"/>
+    </svg>
     <div class="eyebrow">The Zodiac · Daily Weather</div>
     <h1>We put the <span class="astro">astro</span><br>in astrology.</h1>
     <p class="sub">Every horoscope below is cast from the real sky over your head right now — computed on this device, no filler. The signs show the weather, not a verdict.</p>
     <p class="tagline">Puttin the astro in astrology since 2026</p>
+    <div class="wheel-wrap">
+      <svg id="zodiacWheel" viewBox="0 0 420 420" role="group" aria-label="Zodiac ring: Earth at the center, twelve signs around, today's bodies plotted at their real ecliptic longitudes. Tap a sign."></svg>
+      <p class="wheel-cap" id="wheelCap">🌎 Earth at the center — the GPS node every chart is cast from. Bodies stand on the ring at their real longitudes. <b>Tap a sign</b> to read it.</p>
+      <div class="gps-row">
+        <button id="gpsBtn" type="button">📍 Cast from where I stand</button>
+        <p id="gpsOut" aria-live="polite"></p>
+      </div>
+      <p class="star-credit">Starmap: NASA/Goddard SVS Deep Star Maps 2020 (public domain), by way of Gaia.</p>
+    </div>
     <div class="rule"></div>
   </header>
 
@@ -143,18 +212,18 @@ main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
 (function(){
 "use strict";
 var SIGNS=[
- {name:"Aries",glyph:"♈",dates:"Mar 21 – Apr 19",element:"Fire",mode:"Cardinal",ruler:"Mars",modern:null,theme:"beginning, appetite, the first push"},
- {name:"Taurus",glyph:"♉",dates:"Apr 20 – May 20",element:"Earth",mode:"Fixed",ruler:"Venus",modern:null,theme:"keeping, building, what the hands can hold"},
- {name:"Gemini",glyph:"♊",dates:"May 21 – Jun 20",element:"Air",mode:"Mutable",ruler:"Mercury",modern:null,theme:"messages, learning, the two roads"},
- {name:"Cancer",glyph:"♋",dates:"Jun 21 – Jul 22",element:"Water",mode:"Cardinal",ruler:"Moon",modern:null,theme:"home, memory, the tide that returns"},
- {name:"Leo",glyph:"♌",dates:"Jul 23 – Aug 22",element:"Fire",mode:"Fixed",ruler:"Sun",modern:null,theme:"the heart on stage, generosity, play"},
- {name:"Virgo",glyph:"♍",dates:"Aug 23 – Sep 22",element:"Earth",mode:"Mutable",ruler:"Mercury",modern:null,theme:"the work in the details, sorting wheat from chaff"},
- {name:"Libra",glyph:"♎",dates:"Sep 23 – Oct 22",element:"Air",mode:"Cardinal",ruler:"Venus",modern:null,theme:"the other across the table, balance struck fair"},
- {name:"Scorpio",glyph:"♏",dates:"Oct 23 – Nov 21",element:"Water",mode:"Fixed",ruler:"Mars",modern:"Pluto",theme:"depth, shared stores, what is buried and what it feeds"},
- {name:"Sagittarius",glyph:"♐",dates:"Nov 22 – Dec 21",element:"Fire",mode:"Mutable",ruler:"Jupiter",modern:null,theme:"the arrow aimed far, law and pilgrimage"},
- {name:"Capricorn",glyph:"♑",dates:"Dec 22 – Jan 19",element:"Earth",mode:"Cardinal",ruler:"Saturn",modern:null,theme:"the long climb, the ledger kept true"},
- {name:"Aquarius",glyph:"♒",dates:"Jan 20 – Feb 18",element:"Air",mode:"Fixed",ruler:"Saturn",modern:"Uranus",theme:"the commons, the future carried in a jar"},
- {name:"Pisces",glyph:"♓",dates:"Feb 19 – Mar 20",element:"Water",mode:"Mutable",ruler:"Jupiter",modern:"Neptune",theme:"the deep water, mercy, dreams that dissolve borders"}
+ {name:"Aries",glyph:"♈︎",dates:"Mar 21 – Apr 19",element:"Fire",mode:"Cardinal",ruler:"Mars",modern:null,theme:"beginning, appetite, the first push"},
+ {name:"Taurus",glyph:"♉︎",dates:"Apr 20 – May 20",element:"Earth",mode:"Fixed",ruler:"Venus",modern:null,theme:"keeping, building, what the hands can hold"},
+ {name:"Gemini",glyph:"♊︎",dates:"May 21 – Jun 20",element:"Air",mode:"Mutable",ruler:"Mercury",modern:null,theme:"messages, learning, the two roads"},
+ {name:"Cancer",glyph:"♋︎",dates:"Jun 21 – Jul 22",element:"Water",mode:"Cardinal",ruler:"Moon",modern:null,theme:"home, memory, the tide that returns"},
+ {name:"Leo",glyph:"♌︎",dates:"Jul 23 – Aug 22",element:"Fire",mode:"Fixed",ruler:"Sun",modern:null,theme:"the heart on stage, generosity, play"},
+ {name:"Virgo",glyph:"♍︎",dates:"Aug 23 – Sep 22",element:"Earth",mode:"Mutable",ruler:"Mercury",modern:null,theme:"the work in the details, sorting wheat from chaff"},
+ {name:"Libra",glyph:"♎︎",dates:"Sep 23 – Oct 22",element:"Air",mode:"Cardinal",ruler:"Venus",modern:null,theme:"the other across the table, balance struck fair"},
+ {name:"Scorpio",glyph:"♏︎",dates:"Oct 23 – Nov 21",element:"Water",mode:"Fixed",ruler:"Mars",modern:"Pluto",theme:"depth, shared stores, what is buried and what it feeds"},
+ {name:"Sagittarius",glyph:"♐︎",dates:"Nov 22 – Dec 21",element:"Fire",mode:"Mutable",ruler:"Jupiter",modern:null,theme:"the arrow aimed far, law and pilgrimage"},
+ {name:"Capricorn",glyph:"♑︎",dates:"Dec 22 – Jan 19",element:"Earth",mode:"Cardinal",ruler:"Saturn",modern:null,theme:"the long climb, the ledger kept true"},
+ {name:"Aquarius",glyph:"♒︎",dates:"Jan 20 – Feb 18",element:"Air",mode:"Fixed",ruler:"Saturn",modern:"Uranus",theme:"the commons, the future carried in a jar"},
+ {name:"Pisces",glyph:"♓︎",dates:"Feb 19 – Mar 20",element:"Water",mode:"Mutable",ruler:"Jupiter",modern:"Neptune",theme:"the deep water, mercy, dreams that dissolve borders"}
 ];
 var BODIES=[
  {name:"Sun",glyph:"☉",step:1,max:400},
@@ -322,6 +391,7 @@ function goTo(idx){
 function mark(){
  dotBtns.forEach(function(d,i){d.classList.toggle("on",i===current)});
  gridBtns.forEach(function(g,i){g.classList.toggle("sel",i===selected)});
+ wheelWedges.forEach(function(w,i){w.classList.toggle("sel",i===selected)});
 }
 var scrollTick=null;
 track.addEventListener("scroll",function(){
@@ -419,7 +489,119 @@ function select(idx,scroll){
  document.getElementById("detail").innerHTML=html;
  if(scroll)document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
+
+/* ── Ouranos wheel: Earth node, zodiac ring, real longitudes ── */
+var wheelWedges=[];
+(function buildWheel(){
+ var NS="http://www.w3.org/2000/svg",svg=document.getElementById("zodiacWheel");
+ var C=210,R_OUT=196,R_IN=140;
+ var EL={Fire:"#C96A3B",Earth:"#8FA653",Air:"#C9B37A",Water:"#5E93B8"};
+ function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);
+  for(var k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e}
+ /* ecliptic longitude -> screen point: 0° Aries at left horizon, signs
+    run counterclockwise as on a chart (Taurus below-left, Cancer at nadir). */
+ function pt(lon,r){var a=(180+lon)*Math.PI/180;
+  return [C+r*Math.cos(a),C-r*Math.sin(a)]}
+ function arc(lon0,lon1,r){var a=pt(lon0,r),b=pt(lon1,r);
+  return "M"+a[0].toFixed(1)+" "+a[1].toFixed(1)+" A"+r+" "+r+" 0 0 0 "+b[0].toFixed(1)+" "+b[1].toFixed(1)}
+ /* mosaic tile patterns — parchment and gold tesserae, element-tinted */
+ var defs=el("defs",{});
+ Object.keys(EL).forEach(function(name){
+  var pat=el("pattern",{id:"mosaic-"+name,width:16,height:16,patternUnits:"userSpaceOnUse"},defs);
+  el("rect",{x:0,y:0,width:16,height:16,fill:EL[name]+"38"},pat);
+  el("rect",{x:1,y:1,width:6.5,height:6.5,fill:"rgba(245,236,215,.20)",stroke:"rgba(232,201,106,.35)","stroke-width":.6},pat);
+  el("rect",{x:8.5,y:1,width:6.5,height:6.5,fill:EL[name]+"55",stroke:"rgba(232,201,106,.35)","stroke-width":.6},pat);
+  el("rect",{x:1,y:8.5,width:6.5,height:6.5,fill:"rgba(200,152,10,.28)",stroke:"rgba(232,201,106,.35)","stroke-width":.6},pat);
+  el("rect",{x:8.5,y:8.5,width:6.5,height:6.5,fill:"rgba(251,245,232,.13)",stroke:"rgba(232,201,106,.35)","stroke-width":.6},pat);
+ });
+ /* outer gold rims */
+ el("circle",{cx:C,cy:C,r:R_OUT+7,fill:"none",stroke:"rgba(232,201,106,.65)","stroke-width":1.4});
+ el("circle",{cx:C,cy:C,r:R_IN-6,fill:"rgba(4,8,24,.38)",stroke:"rgba(232,201,106,.5)","stroke-width":1});
+ /* sign wedges */
+ SIGNS.forEach(function(s,idx){
+  var lon0=idx*30,lon1=lon0+30;
+  var p0=pt(lon0,R_OUT),p1=pt(lon1,R_OUT),p2=pt(lon1,R_IN),p3=pt(lon0,R_IN);
+  var d="M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+
+   " A"+R_OUT+" "+R_OUT+" 0 0 0 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+
+   " L"+p2[0].toFixed(1)+" "+p2[1].toFixed(1)+
+   " A"+R_IN+" "+R_IN+" 0 0 1 "+p3[0].toFixed(1)+" "+p3[1].toFixed(1)+" Z";
+  var w=el("path",{d:d,"class":"wedge",fill:"url(#mosaic-"+s.element+")",tabindex:"0",role:"button",
+   "aria-label":s.name+" — tap to read today's "+s.name});
+  var title=el("title",{},w);title.textContent=s.glyph+" "+s.name+" · "+s.element+" · ruled by "+s.ruler;
+  function choose(){select(idx,false);goTo(idx);poke();wheelCaption(idx)}
+  w.addEventListener("click",choose);
+  w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
+  wheelWedges.push(w);
+  var g=pt(lon0+15,(R_OUT+R_IN)/2+13);
+  var gt=el("text",{x:g[0],y:g[1],"class":"sign-glyph"});gt.textContent=s.glyph+"\uFE0E";
+  var ab=pt(lon0+15,(R_OUT+R_IN)/2-15);
+  var at=el("text",{x:ab[0],y:ab[1],"class":"sign-abbr"});at.textContent=s.name.slice(0,3).toUpperCase();
+ });
+ /* degree ticks every 10° */
+ for(var lon=0;lon<360;lon+=10){
+  var a=pt(lon,R_IN-6),b=pt(lon,R_IN-(lon%30===0?16:11));
+  el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],"class":"tick"});
+ }
+ /* bodies at real longitude, staggered inward when crowded */
+ var placed=BODIES.map(function(b){return{name:b.name,glyph:b.glyph,lon:lonAt(b.name,now)}})
+  .sort(function(x,y){return x.lon-y.lon});
+ var lastLon=-99,tier=0;
+ placed.forEach(function(b){
+  tier=(b.lon-lastLon<15)?Math.min(tier+1,3):0;lastLon=b.lon;
+  var r=112-tier*24,p=pt(b.lon,r),q=pt(b.lon,R_IN-8);
+  el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],"class":"body-line"});
+  var dot=el("circle",{cx:p[0],cy:p[1],r:13.5,"class":"body-dot"});
+  var t=el("title",{},dot);
+  t.textContent=b.glyph+" "+b.name+" "+fmtDeg(b.lon)+" "+SIGNS[signIdx(b.lon)].name;
+  var gt=el("text",{x:p[0],y:p[1]+1,"class":"body-glyph"});gt.textContent=b.glyph+"\uFE0E";
+ });
+ /* ASC / MC markers, revealed by GPS */
+ var angles=el("g",{id:"angleMarks",style:"display:none"});
+ window.__plotAngles=function(ascLon,mcLon){
+  angles.innerHTML="";angles.style.display="";
+  [[ascLon,"ASC"],[mcLon,"MC"]].forEach(function(m){
+   var p=pt(m[0],R_OUT+7),q=pt(m[0],R_IN-20);
+   el("line",{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:"#6FC3FF","stroke-width":1.6,"stroke-dasharray":"4 3"},angles);
+   var lp=pt(m[0],R_OUT-12);
+   var lt=el("text",{x:lp[0],y:lp[1],"class":"angle-mark"},angles);lt.textContent=m[1];
+  });
+ };
+ /* Earth GPS node at the center */
+ el("circle",{cx:C,cy:C,r:34,"class":"gps-ring"});
+ el("circle",{cx:C,cy:C,r:34,"class":"gps-ring r2"});
+ el("circle",{cx:C,cy:C,r:31,fill:"rgba(8,20,44,.82)",stroke:"rgba(111,195,255,.8)","stroke-width":1.4});
+ var earth=el("text",{x:C,y:C-3,"text-anchor":"middle","dominant-baseline":"central","font-size":"34"});
+ earth.textContent="🌎";
+ var lab=el("text",{x:C,y:C+46,"class":"earth-label"});lab.textContent="EARTH";
+ var sub=el("text",{x:C,y:C+62,"class":"earth-sub",id:"earthSub"});sub.textContent="📍 you are here";
+})();
+function wheelCaption(idx){
+ var s=SIGNS[idx],here=bodiesIn(idx);
+ document.getElementById("wheelCap").innerHTML="🌎 → <b>"+s.glyph+" "+s.name+"</b> · "+
+  (here.length?here.map(function(b){return b.glyph+" "+b.name+" "+fmtDeg(lonAt(b.name,now))}).join(", ")+" standing in it now"
+              :"no body standing in it today — its ruler "+s.ruler+" speaks for it")+
+  ". Slideshow and procession below are set to "+s.name+".";
+}
+document.getElementById("gpsBtn").addEventListener("click",function(){
+ var out=document.getElementById("gpsOut");
+ if(!navigator.geolocation){out.textContent="This browser keeps no GPS — the ring still stands true from Earth in general.";return}
+ out.textContent="Asking the satellites…";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  var lat=pos.coords.latitude,lon=pos.coords.longitude;
+  var c=SkyNow.chartNow(lat,lon);
+  if(c.asc&&window.__plotAngles)window.__plotAngles(c.asc.lon,c.mc.lon);
+  var sub=document.getElementById("earthSub");
+  if(sub)sub.textContent="📍 "+Math.abs(lat).toFixed(2)+"°"+(lat>=0?"N":"S")+" "+Math.abs(lon).toFixed(2)+"°"+(lon>=0?"E":"W");
+  out.innerHTML="Cast from where you stand: <b>"+c.asc.sign+" rising</b> ("+c.asc.degree.toFixed(1)+"°), "+
+   "Midheaven in "+c.mc.sign+" ("+c.mc.degree.toFixed(1)+"°). ASC and MC are marked on the ring. "+
+   "Your position never leaves this device.";
+ },function(){
+  out.textContent="No fix — permission declined or satellites shy. The ring stands anyway; Earth is still the node.";
+ },{timeout:10000,maximumAge:300000});
+});
+
 select(sunIdx,false);
+wheelCaption(sunIdx);
 requestAnimationFrame(function(){goTo(sunIdx)});
 })();
 </script>
