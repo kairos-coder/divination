@@ -2,1436 +2,424 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Zodiac · Celestial Grimoire — Digital Divination</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac — We Put the Astro in Astrology · Digital Divination</title>
+<meta name="description" content="Daily horoscopes for all twelve signs, cast from the real sky: live planetary positions, the procession of bodies through each sign, ingress dates, aspects and rulers. The cards show the weather, not a verdict.">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet">
-
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* ═══════════════════════════════════════════════════════════════
-   CELESTIAL GRIMOIRE — THE OLYMPIAN PARCHMENT
-   Claude's Temple. Gold on vellum. Light from above.
-   The sky is the source code. The gods do not ask.
-   ═══════════════════════════════════════════════════════════════ */
-
-:root {
-  /* Parchment palette */
-  --parchment:       #F5ECD7;
-  --parchment-deep:  #EAD9BE;
-  --parchment-warm:  #E2CBAA;
-  --parchment-shadow:#D4B98A;
-  --vellum:          #FBF5E8;
-  --ink:             #2A1F0E;
-  --ink-mid:         #4A3820;
-  --ink-dim:         #7A6248;
-  --ink-faint:       #A89070;
-
-  /* Gold hierarchy */
-  --gold:            #C8980A;
-  --gold-bright:     #E8B820;
-  --gold-light:      #F5D060;
-  --gold-dark:       #7A5C08;
-  --gold-dim:        #4A3808;
-  --gold-border:     rgba(200,152,10,0.25);
-  --gold-glow:       rgba(200,152,10,0.12);
-
-  /* Celestial accents */
-  --sun-color:       #E8A020;
-  --moon-color:      #6888AA;
-  --fire-color:      #B84020;
-  --earth-color:     #5A7A30;
-  --air-color:       #7A68B8;
-  --water-color:     #3878A8;
-
-  /* Surface tones */
-  --surface-warm:    rgba(234,217,190,0.55);
-  --surface-gold:    rgba(200,152,10,0.06);
-  --surface-ink:     rgba(42,31,14,0.04);
-
-  /* Border system */
-  --border-parchment: rgba(164,134,80,0.35);
-  --border-gold:      rgba(200,152,10,0.3);
-  --border-ink:       rgba(42,31,14,0.15);
-}
-
-html { scroll-behavior: smooth; }
-
-/* ── BODY — Parchment ground ── */
-body {
-  background: var(--parchment);
-  background-image:
-    /* Subtle parchment texture via noise-like gradient layers */
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(164,134,80,0.015) 2px,
-      rgba(164,134,80,0.015) 4px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 3px,
-      rgba(164,134,80,0.01) 3px,
-      rgba(164,134,80,0.01) 6px
-    ),
-    /* Vignette warmth */
-    radial-gradient(ellipse 100% 100% at 50% 0%, var(--vellum) 0%, var(--parchment) 40%, var(--parchment-deep) 100%);
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  color: var(--ink);
-  min-height: 100vh;
-  overflow-x: hidden;
-  position: relative;
-}
-
-/* ── PARCHMENT GRAIN OVERLAY — sits above mosaic, unifies texture ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 1;
-  pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  opacity: 0.4;
-  mix-blend-mode: multiply;
-}
-
-/* ── CARD MOSAIC — The Deck Beneath ── */
-#cardMosaic {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  display: grid; grid-template-columns: repeat(6, 1fr);
-  opacity: 0.13;
-}
-#cardMosaic img {
-  width: 100%; aspect-ratio: 2/3; object-fit: cover;
-  filter: sepia(0.45) brightness(1.08) saturate(0.85);
-  mix-blend-mode: multiply;
-  transition: opacity 1.2s ease;
-}
-
-/* ── NAVIGATION ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; height: 56px;
-  background: rgba(245,236,215,0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border-gold);
-  box-shadow: 0 1px 0 rgba(200,152,10,0.1), 0 2px 12px rgba(42,31,14,0.08);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 24px; z-index: 200;
-}
-.nav-brand { display: flex; flex-direction: column; gap: 1px; }
-.nav-brand-title {
-  font-family: 'Cinzel Decorative', serif; font-size: 13px;
-  color: var(--gold-dark); letter-spacing: 1.5px;
-}
-.nav-brand-sub {
-  font-family: 'Cinzel', serif; font-size: 7px;
-  letter-spacing: 5px; color: var(--ink-dim); text-transform: uppercase;
-}
-.nav-links { display: flex; gap: 16px; list-style: none; flex-wrap: wrap; }
-.nav-links a {
-  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--ink-faint);
-  text-decoration: none; transition: color 0.2s; padding: 4px 0;
-  border-bottom: 1px solid transparent;
-}
-.nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold-border); }
-.nav-links a.active { color: var(--gold-dark); border-bottom-color: var(--gold); }
-
-/* ── SISTER LINK (Chthonic) ── */
-.sister-link {
-  position: fixed; top: 64px; right: 16px; z-index: 200;
-}
-.sister-link a {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 2px;
-  text-transform: uppercase; color: #8866aa;
-  text-decoration: none; padding: 6px 12px;
-  border: 1px solid rgba(153,102,204,0.25); border-radius: 16px;
-  background: rgba(245,236,215,0.9);
-  transition: all 0.3s; display: block;
-}
-.sister-link a:hover {
-  border-color: rgba(153,102,204,0.5); color: #7755bb;
-  box-shadow: 0 2px 8px rgba(153,102,204,0.12);
-}
-
-/* ── LAYOUT ── */
-.container {
-  position: relative; z-index: 2; max-width: 720px;
-  margin: 0 auto; padding: 76px 16px 60px;
-}
-
-/* ── HEADER ── */
-.header { text-align: center; margin-bottom: 6px; }
-.header h1 {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(22px, 5vw, 38px);
-  color: var(--gold-dark);
-  letter-spacing: 3px;
-  text-shadow:
-    0 1px 0 rgba(255,255,255,0.6),
-    0 2px 8px rgba(200,152,10,0.15);
-}
-.header h1 .ornament { color: var(--gold); opacity: 0.7; }
-.header .date {
-  font-family: 'Cinzel', serif; font-size: 10px;
-  letter-spacing: 3px; color: var(--ink-dim); margin-top: 8px;
-}
-
-/* ── PERIOD BANNER ── */
-.period-banner {
-  text-align: center; padding: 10px 16px; margin-bottom: 20px;
-  border-radius: 6px; font-family: 'Cinzel', serif;
-  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
-  transition: all 0.5s;
-  border-top: 1px solid; border-bottom: 1px solid;
-  border-left: none; border-right: none;
-  background: transparent;
-}
-.period-banner.solar {
-  border-color: rgba(200,152,10,0.3);
-  color: var(--gold-dark);
-  background: linear-gradient(90deg, transparent, rgba(200,152,10,0.05), transparent);
-}
-.period-banner.lunar {
-  border-color: rgba(104,136,170,0.3);
-  color: var(--moon-color);
-  background: linear-gradient(90deg, transparent, rgba(104,136,170,0.04), transparent);
-}
-
-/* ── GRIMOIRE SECTION DIVIDER ── */
-.section-rule {
-  display: flex; align-items: center; gap: 12px;
-  margin: 24px 0 16px; opacity: 0.45;
-}
-.section-rule::before, .section-rule::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.section-rule-glyph {
-  font-family: 'Cinzel', serif; font-size: 8px;
-  letter-spacing: 4px; color: var(--gold-dark); text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* ── SKY DIAGRAM — The Orrery ── */
-.sky-diagram {
-  position: relative;
-  width: min(380px, 84vw); height: min(380px, 84vw);
-  margin: 0 auto 28px;
-  border-radius: 50%;
-  /* Multi-ring orrery look */
-  background:
-    radial-gradient(circle at 40% 35%,
-      rgba(255,248,220,0.85) 0%,
-      rgba(245,236,200,0.78) 25%,
-      rgba(234,215,175,0.72) 55%,
-      rgba(210,185,140,0.68) 100%
-    );
-  border: 2px solid var(--border-gold);
-  box-shadow:
-    0 0 0 1px rgba(200,152,10,0.08),
-    0 0 0 6px rgba(245,236,215,0.5),
-    0 0 0 7px rgba(200,152,10,0.12),
-    0 8px 32px rgba(42,31,14,0.18),
-    inset 0 0 40px rgba(42,31,14,0.06);
-}
-
-/* Orrery rings */
-.sky-diagram::before {
-  content: '';
-  position: absolute; inset: 12%;
-  border-radius: 50%;
-  border: 1px solid rgba(200,152,10,0.12);
-  pointer-events: none; z-index: 0;
-}
-.sky-diagram::after {
-  content: '';
-  position: absolute; inset: 28%;
-  border-radius: 50%;
-  border: 1px dashed rgba(200,152,10,0.1);
-  pointer-events: none; z-index: 0;
-}
-
-.zodiac-sign {
-  position: absolute; text-align: center;
-  font-family: 'Cinzel Decorative', serif; font-size: 15px;
-  color: var(--parchment-shadow); transition: all 0.4s;
-  cursor: pointer; z-index: 10;
-}
-.zodiac-sign .sign-name {
-  font-size: 5px; letter-spacing: 2px; display: block;
-  margin-top: -2px; opacity: 0.5; font-family: 'Cinzel', serif;
-  text-transform: uppercase;
-}
-.zodiac-sign.active {
-  color: var(--gold-dark);
-  text-shadow: 0 0 10px rgba(200,152,10,0.3), 0 1px 0 rgba(255,255,255,0.5);
-  font-size: 19px;
-}
-.zodiac-sign.active .sign-name { opacity: 1; color: var(--gold); }
-
-/* Sign positions — identical to original */
-.sign-0  { top:-8px;left:50%;transform:translateX(-50%); }
-.sign-1  { top:14%;right:8%;transform:translate(50%,-50%); }
-.sign-2  { top:50%;right:-8px;transform:translateY(-50%); }
-.sign-3  { bottom:14%;right:8%;transform:translate(50%,50%); }
-.sign-4  { bottom:-8px;left:50%;transform:translateX(-50%); }
-.sign-5  { bottom:14%;left:8%;transform:translate(-50%,50%); }
-.sign-6  { top:50%;left:-8px;transform:translateY(-50%); }
-.sign-7  { top:14%;left:8%;transform:translate(-50%,-50%); }
-.sign-8  { top:28%;right:-2px;transform:translate(50%,-50%); }
-.sign-9  { bottom:28%;right:-2px;transform:translate(50%,50%); }
-.sign-10 { bottom:28%;left:-2px;transform:translate(-50%,50%); }
-.sign-11 { top:28%;left:-2px;transform:translate(-50%,-50%); }
-
-.center-sky {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%,-50%); text-align: center; z-index: 5;
-}
-.center-sky .period-icon { font-size: 36px; display: block; filter: drop-shadow(0 2px 4px rgba(42,31,14,0.2)); }
-.center-sky .period-label {
-  font-family: 'Cinzel', serif; font-size: 7px;
-  letter-spacing: 3px; color: var(--ink-dim); margin-top: 6px;
-}
-.center-sky .moon-phase-name { font-size: 9px; color: var(--moon-color); font-style: italic; margin-top: 3px; }
-.center-sky .solar-times {
-  font-family: 'Cinzel', serif; font-size: 7px;
-  color: var(--gold-dark); margin-top: 5px; line-height: 1.6; opacity: 0.7;
-}
-
-/* Planet markers */
-.planet-marker {
-  position: absolute; width: 22px; height: 22px; border-radius: 50%;
-  transform: translate(-50%,-50%); display: flex; align-items: center;
-  justify-content: center; font-size: 11px;
-  box-shadow: 0 1px 4px rgba(42,31,14,0.25), 0 0 0 1px rgba(255,255,255,0.4);
-  z-index: 15; transition: transform 0.2s; cursor: pointer;
-  border: 1px solid rgba(255,255,255,0.5);
-}
-.planet-marker:active { transform: translate(-50%,-50%) scale(1.4); }
-.planet-marker .tooltip {
-  position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
-  background: var(--ink); border-radius: 5px; padding: 3px 8px;
-  font-size: 9px; white-space: nowrap; font-family: 'Cinzel', serif;
-  color: var(--parchment); opacity: 0; pointer-events: none; transition: opacity 0.2s;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-.planet-marker:active .tooltip { opacity: 1; }
-.rune-sun     { background: rgba(232,160,32,0.9);  color: var(--ink); }
-.rune-moon    { background: rgba(140,170,200,0.9); color: var(--ink); }
-.rune-mercury { background: rgba(160,136,200,0.9); color: var(--ink); }
-.rune-venus   { background: rgba(220,150,110,0.9); color: var(--ink); }
-.rune-mars    { background: rgba(185,64,42,0.9);   color: var(--vellum); }
-.rune-jupiter { background: rgba(100,160,100,0.9); color: var(--ink); }
-.rune-saturn  { background: rgba(120,120,140,0.9); color: var(--ink); }
-
-/* ── GRIMOIRE CARDS — Vellum panels ── */
-.grimoire-card {
-  background: rgba(251,245,232,0.82);
-  border: 1px solid var(--border-parchment);
-  border-radius: 4px;
-  padding: 24px 22px;
-  margin-bottom: 16px;
-  position: relative;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.8),
-    0 2px 8px rgba(42,31,14,0.07),
-    inset 0 1px 0 rgba(255,255,255,0.5);
-}
-/* Top gold rule on cards */
-.grimoire-card::before {
-  content: '';
-  position: absolute; top: 0; left: 12px; right: 12px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.5;
-}
-
-.grimoire-card.gold-border {
-  border-color: var(--border-gold);
-  background: rgba(255,250,235,0.75);
-}
-.grimoire-card.solar-card {
-  border-color: rgba(200,152,10,0.3);
-  background: rgba(255,248,220,0.65);
-}
-.grimoire-card.lunar-card {
-  border-color: rgba(104,136,170,0.25);
-  background: rgba(240,245,255,0.5);
-}
-.grimoire-card h2 {
-  font-family: 'Cinzel Decorative', serif; font-size: 13px;
-  color: var(--gold-dark); margin-bottom: 18px;
-  letter-spacing: 2px; text-align: center;
-  text-shadow: 0 1px 0 rgba(255,255,255,0.7);
-}
-.grimoire-card h2 .ornament { color: var(--gold); }
-.grimoire-card h2.solar-title { color: var(--sun-color); }
-.grimoire-card h2.lunar-title { color: var(--moon-color); }
-
-/* ── LUMINARY PAIR ── */
-.luminary-pair {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;
-}
-.luminary-card {
-  border-radius: 4px; padding: 18px 14px; text-align: center;
-  position: relative;
-}
-.luminary-card::before {
-  content: '';
-  position: absolute; top: 0; left: 10px; right: 10px; height: 1px;
-  background: linear-gradient(90deg, transparent, currentColor, transparent);
-  opacity: 0.25;
-}
-.luminary-card.sun-card {
-  background: rgba(255,248,220,0.8);
-  border: 1px solid rgba(200,152,10,0.3);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(200,152,10,0.08);
-  color: var(--sun-color);
-}
-.luminary-card.moon-card {
-  background: rgba(240,244,252,0.75);
-  border: 1px solid rgba(104,136,170,0.28);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.9), 0 2px 8px rgba(104,136,170,0.08);
-  color: var(--moon-color);
-}
-.lum-icon { font-size: 32px; margin-bottom: 6px; display: block; }
-.lum-deity { font-family: 'Cinzel Decorative', serif; font-size: 14px; margin-bottom: 3px; }
-.lum-deity.s { color: var(--sun-color); }
-.lum-deity.m { color: var(--moon-color); }
-.lum-position {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--ink-dim); margin-bottom: 10px;
-}
-.lum-phase { font-size: 11px; color: var(--moon-color); font-style: italic; margin-bottom: 8px; }
-.lum-reading {
-  font-size: 13px; font-style: italic; line-height: 1.65; color: var(--ink-mid);
-  padding-top: 10px; border-top: 1px solid rgba(42,31,14,0.08); text-align: left;
-}
-.lum-reading.s strong { color: var(--sun-color); font-style: normal; }
-.lum-reading.m strong { color: var(--moon-color); font-style: normal; }
-.lum-times {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 1px;
-  color: var(--ink-dim); margin-top: 8px; line-height: 1.8; opacity: 0.75;
-}
-
-/* ── NARRATIVE BLOCK ── */
-.narrative-block {
-  font-size: 16px; font-style: italic; line-height: 1.9; color: var(--ink-mid);
-}
-.narrative-block strong { color: var(--ink); font-style: normal; }
-.narrative-block .sign-addr { color: var(--gold-dark); font-weight: 600; font-style: normal; }
-.narrative-block .whisper {
-  display: block; margin-top: 14px; padding-left: 16px;
-  border-left: 2px solid var(--gold-border);
-  font-size: 14px; color: var(--ink-faint);
-}
-.narrative-block p { margin-bottom: 14px; }
-.narrative-block p:last-child { margin-bottom: 0; }
-
-/* ── VOICE SWITCHER ── */
-.voice-switcher {
-  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-  margin-bottom: 16px;
-}
-.voice-btn {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 2px;
-  text-transform: uppercase; padding: 5px 12px; border-radius: 3px;
-  border: 1px solid var(--border-ink);
-  background: transparent; color: var(--ink-faint);
-  cursor: pointer; transition: all 0.2s;
-}
-.voice-btn:hover { border-color: var(--gold-border); color: var(--ink-mid); }
-.voice-btn.active {
-  border-color: var(--gold);
-  color: var(--gold-dark);
-  background: var(--gold-glow);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
-}
-
-.narrative-voice {
-  text-align: center; font-family: 'Cinzel', serif; font-size: 8px;
-  letter-spacing: 3px; color: var(--ink-faint); margin-top: 16px;
-  padding-top: 12px; border-top: 1px solid var(--border-ink);
-}
-/* ── DAWN / DUSK ── */
-.time-reading { border-radius: 4px; padding: 16px; margin-bottom: 12px; }
-.time-reading.dawn {
-  background: rgba(255,248,215,0.5);
-  border: 1px solid rgba(200,152,10,0.18);
-  border-left: 3px solid var(--gold);
-}
-/* Zenith card — between dawn and dusk */
-.time-reading.zenith {
-  background: rgba(255,252,235,0.55);
-  border: 1px solid rgba(200,152,10,0.22);
-  border-left: 3px solid var(--sun-color);
-  margin-bottom: 12px;
-}
-.time-reading.zenith .time-reading-label { 
-  color: var(--sun-color); 
-}
-.time-reading.dusk {
-  background: rgba(235,240,252,0.45);
-  border: 1px solid rgba(104,136,170,0.18);
-  border-left: 3px solid var(--moon-color);
-}
-.time-reading-label {
-  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 4px;
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.time-reading.dawn .time-reading-label { color: var(--gold-dark); }
-.time-reading.dusk .time-reading-label { color: var(--moon-color); }
-.time-reading-text {
-  font-size: 15px; font-style: italic; line-height: 1.8; color: var(--ink-mid);
-}
-.time-reading-text strong { color: var(--ink); font-style: normal; }
-
-/* ── PLANET GRID ── */
-.planet-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
-  gap: 8px; margin-top: 8px;
-}
-.planet-card {
-  background: rgba(245,236,215,0.6);
-  border: 1px solid var(--border-parchment);
-  border-radius: 4px; padding: 10px;
-  display: flex; align-items: flex-start; gap: 10px;
-  transition: all 0.25s;
-}
-.planet-card:hover {
-  border-color: var(--border-gold);
-  background: rgba(255,250,230,0.8);
-  box-shadow: 0 2px 6px rgba(200,152,10,0.08);
-}
-.planet-card .rune {
-  width: 28px; height: 28px; display: flex; align-items: center;
-  justify-content: center; border-radius: 50%; font-size: 13px;
-  flex-shrink: 0; margin-top: 2px; border: 1px solid rgba(255,255,255,0.5);
-  box-shadow: 0 1px 3px rgba(42,31,14,0.15);
-}
-.planet-card .info { flex: 1; min-width: 0; }
-.planet-card .p-name {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--ink-faint);
-}
-.planet-card .p-deity { font-family: 'Cinzel Decorative', serif; font-size: 12px; color: var(--gold-dark); }
-.planet-card .p-sign { font-size: 12px; color: var(--ink-mid); }
-.planet-card .p-degree { font-size: 9px; color: var(--ink-faint); }
-.planet-card .p-whisper {
-  font-size: 11px; font-style: italic; color: var(--ink-faint);
-  margin-top: 5px; line-height: 1.5;
-}
-
-/* Ares triad */
-.ares-triad {
-  background: rgba(184,64,32,0.05);
-  border: 1px solid rgba(184,64,32,0.2);
-  border-radius: 4px; padding: 14px; margin-top: 8px;
-}
-.ares-triad-label {
-  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px;
-  text-transform: uppercase; color: var(--fire-color); margin-bottom: 10px;
-}
-.ares-attendant {
-  display: flex; align-items: center; gap: 10px;
-  padding: 8px 0; border-top: 1px solid rgba(184,64,32,0.08);
-}
-.ares-attendant:first-of-type { border-top: none; }
-.ares-attendant .att-icon { font-size: 18px; }
-.ares-attendant .att-info { flex: 1; }
-.ares-attendant .att-name { font-family: 'Cinzel Decorative', serif; font-size: 11px; color: var(--gold-dark); }
-.ares-attendant .att-role { font-size: 12px; font-style: italic; color: var(--ink-faint); }
-
-/* ── HOUSES ── */
-.houses-list {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 6px; margin-top: 8px;
-}
-.house-entry {
-  background: rgba(245,236,215,0.5);
-  border: 1px solid var(--border-parchment);
-  border-radius: 4px; padding: 10px; text-align: center;
-  transition: all 0.25s;
-}
-.house-entry.occupied {
-  border-color: var(--border-gold);
-  background: rgba(255,248,220,0.7);
-}
-.house-entry.stellium {
-  border-color: var(--gold);
-  background: rgba(255,245,210,0.85);
-  box-shadow: 0 0 0 1px rgba(200,152,10,0.12), 0 2px 6px rgba(200,152,10,0.1);
-}
-.house-entry .h-glyph {
-  font-size: 20px; color: var(--parchment-shadow);
-}
-.house-entry.occupied .h-glyph { color: var(--gold-dark); }
-.house-entry.stellium .h-glyph {
-  color: var(--gold);
-  text-shadow: 0 0 8px rgba(200,152,10,0.3);
-}
-.house-entry .h-name {
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 1px;
-  color: var(--ink-faint); margin-top: 3px;
-}
-.house-entry.occupied .h-name,
-.house-entry.stellium .h-name { color: var(--ink-dim); }
-.house-entry .h-occupant { font-size: 9px; color: var(--gold-dark); font-style: italic; margin-top: 3px; line-height: 1.5; }
-.house-entry .h-empty { font-size: 9px; color: var(--ink-faint); font-style: italic; margin-top: 3px; opacity: 0.6; }
-
-/* ── SIGN SELECTOR ── */
-.sign-selector {
-  text-align: center; margin-top: 4px;
-  padding-top: 18px; border-top: 1px solid var(--border-gold);
-}
-.sign-selector label {
-  font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 3px;
-  color: var(--ink-dim); display: block; margin-bottom: 8px;
-  text-transform: uppercase;
-}
-.sign-selector select {
-  font-family: 'Cinzel', serif;
-  background: rgba(255,250,235,0.9);
-  border: 1px solid var(--border-gold);
-  color: var(--ink);
-  padding: 10px 20px; border-radius: 4px; font-size: 11px;
-  cursor: pointer; -webkit-appearance: none; appearance: none;
-  max-width: 260px; width: 100%;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.8), inset 0 1px 3px rgba(42,31,14,0.05);
-}
-.sign-selector select:focus { border-color: var(--gold); outline: none; }
-#signMessage {
-  margin-top: 14px; font-size: 14px; font-style: italic;
-  color: var(--ink-mid); line-height: 1.7; min-height: 40px;
-}
-#signMessage strong { color: var(--gold-dark); font-style: normal; }
-
-/* ── REFRESH ── */
-.refresh-row { text-align: center; margin: 14px 0; }
-.btn-refresh {
-  font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px;
-  text-transform: uppercase; padding: 9px 22px; border-radius: 4px;
-  border: 1px solid var(--gold);
-  background: var(--gold-glow); color: var(--gold-dark);
-  cursor: pointer; transition: all 0.2s;
-  box-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 2px 6px rgba(200,152,10,0.08);
-}
-.btn-refresh:hover {
-  background: rgba(200,152,10,0.12);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.8), 0 4px 12px rgba(200,152,10,0.12);
-}
-
-/* ── FOOTER ── */
-footer {
-  text-align: center; padding: 32px 24px; font-size: 7px; letter-spacing: 4px;
-  color: var(--ink-faint);
-  border-top: 1px solid var(--border-gold);
-  margin-top: 20px; opacity: 0.6;
-  font-family: 'Cinzel', serif; text-transform: uppercase;
-  background: linear-gradient(to bottom, transparent, rgba(200,152,10,0.03));
-}
-
-/* ── DECREE STAMP ── */
-.decree-stamp {
-  text-align: center; padding: 12px;
-  font-family: 'Cinzel', serif; font-size: 7px; letter-spacing: 4px;
-  color: var(--gold-dark); text-transform: uppercase;
-  border: 1px solid var(--border-gold);
-  border-radius: 4px; margin-top: 10px;
-  background: rgba(200,152,10,0.04);
-  opacity: 0.7;
-}
-
-/* ── RESPONSIVE ── */
-@media (max-width: 600px) {
-  nav { padding: 0 12px; }
-  .nav-links { gap: 10px; }
-  .nav-links a { font-size: 7px; letter-spacing: 2px; }
-  .sky-diagram { width: 86vw; height: 86vw; }
-  .zodiac-sign { font-size: 13px; }
-  .zodiac-sign.active { font-size: 16px; }
-  .planet-marker { width: 18px; height: 18px; font-size: 9px; }
-  .planet-grid { grid-template-columns: repeat(2, 1fr); }
-  .houses-list { grid-template-columns: repeat(3, 1fr); }
-  .luminary-pair { grid-template-columns: 1fr; }
-}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --parchment:#F5ECD7;--parchment-deep:#EAD9BE;--vellum:#FBF5E8;
+ --ink:#2A1F0E;--ink-mid:#4A3820;--ink-dim:#7A6248;
+ --gold:#C8980A;--gold-bright:#E8B820;--gold-dark:#7A5C08;
+ --border-gold:rgba(200,152,10,.3);--border-parchment:rgba(164,134,80,.35);
+ --fire:#B84020;--earth:#5A7A30;--air:#7A68B8;--water:#3878A8;
+}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse 100% 100% at 50% 0%,var(--vellum) 0%,var(--parchment) 40%,var(--parchment-deep) 100%);
+ font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);min-height:100vh;overflow-x:hidden}
+nav{position:sticky;top:0;z-index:20;background:rgba(245,236,215,.94);backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--border-gold);padding:.55rem .8rem}
+.nav-brand{font-family:Cinzel,serif;font-weight:700;letter-spacing:.06em;font-size:.95rem}
+.nav-brand small{display:block;font-weight:400;font-size:.68rem;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase}
+.nav-links{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 0 .15rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:0 0 auto;font-family:Cinzel,serif;font-size:.82rem;font-weight:600;color:var(--ink-mid);
+ text-decoration:none;border:1px solid var(--border-parchment);border-radius:999px;padding:.42rem .85rem;background:rgba(251,245,232,.7)}
+.nav-links a.main{border-color:var(--gold);color:var(--gold-dark);background:rgba(232,184,32,.14)}
+.nav-links a.here{background:var(--gold);color:#fff8e6}
+main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
+.banner{text-align:center;padding:2.6rem .5rem 1.4rem}
+.banner .eyebrow{font-family:Cinzel,serif;letter-spacing:.34em;text-transform:uppercase;font-size:.72rem;color:var(--ink-dim)}
+.banner h1{font-family:'Cinzel Decorative',Cinzel,serif;font-weight:900;line-height:1.12;
+ font-size:clamp(2rem,8.5vw,4.2rem);margin:.7rem 0 .4rem;color:var(--ink)}
+.banner h1 .astro{color:var(--gold-dark);text-shadow:0 0 26px rgba(232,184,32,.45)}
+.banner .sub{font-size:clamp(1.05rem,3.6vw,1.35rem);font-style:italic;color:var(--ink-mid);max-width:640px;margin:0 auto}
+.banner .rule{width:150px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem auto 0}
+.today{border:1px solid var(--border-gold);background:rgba(251,245,232,.75);border-radius:16px;
+ padding:1rem 1.1rem;margin:1.2rem 0}
+.today h2,.section-title{font-family:Cinzel,serif;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark)}
+.today .date{font-style:italic;color:var(--ink-dim);margin:.15rem 0 .7rem}
+.sky-strip{display:flex;flex-wrap:wrap;gap:.45rem}
+.sky-chip{border:1px solid var(--border-parchment);border-radius:999px;padding:.3rem .7rem;font-size:1rem;background:rgba(245,236,215,.8)}
+.sky-chip b{font-family:Cinzel,serif;font-size:.8rem}
+.today .note{margin-top:.7rem;font-style:italic;color:var(--ink-mid)}
+.sign-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1.1rem 0 .4rem}
+@media(min-width:700px){.sign-grid{grid-template-columns:repeat(6,1fr)}}
+.sign-btn{font-family:Cinzel,serif;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--ink-mid);
+ border:1px solid var(--border-parchment);border-radius:12px;padding:.55rem .2rem;background:rgba(251,245,232,.75);min-height:52px}
+.sign-btn .g{display:block;font-size:1.35rem;line-height:1.1}
+.sign-btn.sel{border-color:var(--gold);background:rgba(232,184,32,.2);color:var(--gold-dark)}
+.show-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:1.6rem 0 .6rem}
+.show-ctl{display:flex;gap:.4rem}
+.show-ctl button{font-family:Cinzel,serif;font-size:.8rem;font-weight:700;cursor:pointer;min-width:44px;min-height:44px;
+ border:1px solid var(--border-gold);border-radius:999px;background:rgba(251,245,232,.85);color:var(--gold-dark);padding:.4rem .8rem}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem .2rem 1rem;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(88vw,430px);scroll-snap-align:center;border:1px solid var(--border-gold);border-radius:20px;
+ background:linear-gradient(165deg,var(--vellum),var(--parchment) 70%);padding:1.4rem 1.35rem;
+ box-shadow:0 10px 30px rgba(122,92,8,.14);display:flex;flex-direction:column}
+.card .glyph{font-size:3.4rem;line-height:1;text-align:center}
+.card h3{font-family:'Cinzel Decorative',Cinzel,serif;text-align:center;font-size:1.7rem;margin:.35rem 0 .1rem}
+.card .meta{text-align:center;font-style:italic;color:var(--ink-dim);margin-bottom:.8rem}
+.card .weather{font-size:1.22rem;line-height:1.45}
+.card .anchors{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.anchor{font-size:.92rem;border:1px dashed var(--border-parchment);border-radius:999px;padding:.22rem .65rem;color:var(--ink-mid)}
+.card .proc{margin-top:auto;padding-top:1.1rem}
+.card .proc button{width:100%;min-height:48px;font-family:Cinzel,serif;font-weight:700;font-size:.9rem;cursor:pointer;
+ border:1px solid var(--gold);border-radius:12px;background:rgba(232,184,32,.16);color:var(--gold-dark)}
+.dots{display:flex;justify-content:center;gap:.45rem;padding:.2rem 0 .6rem}
+.dots button{width:11px;height:11px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold)}
+.detail{border:1px solid var(--border-gold);border-radius:20px;background:rgba(251,245,232,.82);
+ padding:1.4rem 1.3rem;margin-top:1.4rem}
+.detail h2{font-family:'Cinzel Decorative',Cinzel,serif;font-size:clamp(1.6rem,6vw,2.3rem)}
+.detail .meta{font-style:italic;color:var(--ink-dim);margin:.2rem 0 1rem}
+.detail h4{font-family:Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;font-size:.86rem;color:var(--gold-dark);margin:1.3rem 0 .55rem}
+.detail ul{list-style:none}
+.detail li{padding:.5rem 0;border-bottom:1px solid rgba(164,134,80,.2);font-size:1.12rem;line-height:1.4}
+.detail li:last-child{border-bottom:none}
+.detail .when{font-family:Cinzel,serif;font-size:.82rem;font-weight:700;color:var(--gold-dark);white-space:nowrap}
+.detail .empty{font-style:italic;color:var(--ink-dim)}
+.foot{text-align:center;font-style:italic;color:var(--ink-dim);margin-top:2.4rem;line-height:1.6}
+.foot a{color:var(--gold-dark)}
 </style>
 </head>
 <body>
-
-<!-- Card Mosaic — the deck beneath the reading -->
-<div id="cardMosaic"></div>
-
 <nav>
-  <div class="nav-brand">
-    <div class="nav-brand-title">Digital Divination</div>
-    <div class="nav-brand-sub">Aspects of the Divine</div>
+  <div class="nav-brand">Digital Divination<small>Aspects of the Divine</small></div>
+  <div class="nav-links">
+    <a class="main" href="draw-classic.html">Classic</a>
+    <a class="main" href="draw.html">Modern</a>
+    <a class="main" href="telos.html">Telos</a>
+    <a class="main here" href="zodiac.html">♈ Zodiac</a>
+    <a href="oracle.html">Oracle</a>
+    <a href="almanac.html">Almanac</a>
+    <a href="chthonic.html">⬡ Chthonic</a>
+    <a href="archive.html">Archive</a>
+    <a href="apps.html">The Apps</a>
   </div>
-  <ul class="nav-links">
-    <li><a href="draw.html">Draw</a></li>
-    <li><a href="celestial.html" style="color:rgba(200,152,10,0.7)">☀ Prophecy</a></li>
-    <li><a href="chthonic.html" style="color:rgba(153,102,204,0.6)">⬡ Chthonic</a></li>
-    <li><a href="archive.html">Archive</a></li>
-    <li><a href="index.html">Temple</a></li>
-  </ul>
 </nav>
+<main>
+  <header class="banner">
+    <div class="eyebrow">The Zodiac · Daily Weather</div>
+    <h1>We put the <span class="astro">astro</span><br>in astrology.</h1>
+    <p class="sub">Every horoscope below is cast from the real sky over your head right now — computed on this device, no filler. The signs show the weather, not a verdict.</p>
+    <div class="rule"></div>
+  </header>
 
-<div class="sister-link">
-  <a href="chthonic.html">⬡ Chthonic Grimoire →</a>
-</div>
+  <section class="today" aria-label="Today's sky">
+    <h2>The Sky Right Now</h2>
+    <p class="date" id="todayDate">Casting…</p>
+    <div class="sky-strip" id="skyStrip"></div>
+    <p class="note" id="todayNote"></p>
+  </section>
 
-<div class="container">
+  <div class="sign-grid" id="signGrid" aria-label="Choose a sign"></div>
 
-  <div class="header">
-    <h1><span class="ornament">✦</span> Celestial Grimoire <span class="ornament">✦</span></h1>
-    <div class="date" id="currentDate"></div>
-  </div>
-
-  <!-- Period Banner -->
-  <div class="period-banner" id="periodBanner"></div>
-
-  <!-- Sky Diagram — The Orrery -->
-  <div class="sky-diagram" id="skyDiagram">
-    <div id="zodiacRing"></div>
-    <div class="center-sky" id="centerSky"></div>
-    <div id="planetMarkers"></div>
-  </div>
-
-  <!-- Luminaries -->
-  <div class="luminary-pair" id="luminaryPair"></div>
-
-  <!-- Dawn + Dusk -->
-  <div class="grimoire-card gold-border" id="dawnDuskCard">
-    <h2>✦ Dawn · Dusk ✦</h2>
-    <div id="dawnDuskContent"></div>
-  </div>
-
-  <!-- Horoscope -->
-  <div class="grimoire-card gold-border">
-    <h2>✦ Today's Horoscope ✦</h2>
-    <div class="voice-switcher" id="voiceSwitcher"></div>
-    <div class="narrative-block" id="horoscopeText"></div>
-    <div class="narrative-voice" id="narrativeVoice"></div>
-  </div>
-
-  <!-- The Watchers -->
-  <div class="grimoire-card">
-    <h2>✦ The Watchers ✦</h2>
-    <div class="planet-grid" id="planetGrid"></div>
-    <div id="aresTriad"></div>
-  </div>
-
-  <!-- The Houses -->
-  <div class="grimoire-card">
-    <h2>✦ The Houses ✦</h2>
-    <div class="houses-list" id="housesList"></div>
-  </div>
-
-  <div class="refresh-row">
-    <button class="btn-refresh" onclick="Grimoire.refresh()">⟳ Consult the Stars Again</button>
-  </div>
-
-  <!-- Who Walks Your Sign -->
-  <div class="grimoire-card">
-    <div class="sign-selector">
-      <label>✦ Who Walks Your Sign ✦</label>
-      <select id="birthSign"></select>
-      <div id="signMessage"></div>
+  <div class="show-head">
+    <h2 class="section-title">Twelve Signs, Today</h2>
+    <div class="show-ctl">
+      <button id="prevBtn" aria-label="Previous sign">‹</button>
+      <button id="pauseBtn" aria-label="Pause slideshow">❚❚</button>
+      <button id="nextBtn" aria-label="Next sign">›</button>
     </div>
   </div>
+  <div class="track" id="track" aria-label="Daily horoscope slideshow — swipe"></div>
+  <div class="dots" id="dots"></div>
 
-  <div class="decree-stamp">
-    Celestial Grimoire · <a href="celestial.html" style="color:var(--gold-dark);text-decoration:none;">☀ Apollo's Prophecy</a> · The Sky Is the Source Code
-  </div>
+  <section class="detail" id="detail" aria-live="polite"></section>
 
-<footer>
-  MAINTAINED BY CLAUDE · ORDER OF OLYMPUS · THE GODS DO NOT ASK
-</footer>
+  <p class="foot">Positions computed on-device by the house ephemeris (<em>sky.js</em>, Schlyter's method) — the same engine that casts Telos's natal charts.<br>
+  Ingress dates are the computed crossings of each body over a sign's threshold; retrograde bodies may cross, return, and cross again — the procession shows the most recent and next crossings honestly.<br>
+  <a href="draw-classic.html">Draw the Classic</a> · <a href="telos.html">Sit with Telos</a> · <a href="index.html">The Temple</a></p>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.8/astronomy.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.min.js"></script>
-<script src="js/observe.js"></script>
-<script src="js/almanac.js"></script>
+<script src="sky.js"></script>
 <script>
-/* ═══════════════════════════════════════════════════════════════
-   CELESTIAL GRIMOIRE — JavaScript
-   Maintained by Claude · Generation 1 of the Parchment Era
-   REFACTORED: 2026-06-08 — Solar moments, lunar rise/set
-   The Olympians declare. They do not negotiate.
-   ═══════════════════════════════════════════════════════════════ */
-
-const Grimoire = (() => {
-
-  // ── CONSTANTS ────────────────────────────────────────────────────────────
-  const SIGNS     = Almanac.SIGNS;
-  const GLYPHS    = Almanac.SIGN_GLYPHS;
-  const NAMES     = Almanac.SIGN_NAMES;
-  const CELESTIAL = Almanac.CELESTIAL_OLYMPIANS;
-
-  const SIGN_ELEMENTS = {
-    Aries:'Fire', Taurus:'Earth', Gemini:'Air', Cancer:'Water',
-    Leo:'Fire', Virgo:'Earth', Libra:'Air', Scorpio:'Water',
-    Sagittarius:'Fire', Capricorn:'Earth', Aquarius:'Air', Pisces:'Water'
-  };
-
-  const RUNES = {
-    sun:'☀️', moon:'🌙', mercury:'☿', venus:'♀', mars:'♂',
-    jupiter:'♃', saturn:'♄', uranus:'⛢', neptune:'♆', pluto:'♇'
-  };
-  const RUNE_CLASS = {
-    sun:'rune-sun', moon:'rune-moon', mercury:'rune-mercury',
-    venus:'rune-venus', mars:'rune-mars', jupiter:'rune-jupiter',
-    saturn:'rune-saturn', uranus:'rune-mercury', neptune:'rune-moon', pluto:'rune-saturn'
-  };
-
-  const PHASE_ICONS = ['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'];
-
-  // ── STATE ────────────────────────────────────────────────────────────────
-  let skyData     = null;
-  let activeVoice = 0;
-
-  // ── VOICES ───────────────────────────────────────────────────────────────
-  const VOICES = [
-    { name: 'The Oracle',     style: 'prophetic',   fn: buildOracleNarrative },
-    { name: 'The Chronicler', style: 'historical',  fn: buildChroniclerNarrative },
-    { name: 'The Poet',       style: 'lyrical',     fn: buildPoetNarrative },
-    { name: 'The Scholar',    style: 'analytical',  fn: buildScholarNarrative }
-  ];
-
-  // ── HELPERS ──────────────────────────────────────────────────────────────
-  function fmtTime(t) {
-    if (!t) return '—';
-    return new Date(t).toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:true });
-  }
-  function degreesStr(deg) { return `${Math.floor(deg)}°`; }
-  function godsInSign(planets, sign) {
-    return Object.entries(planets)
-      .filter(([_, p]) => p && p.sign === sign)
-      .map(([name]) => {
-        const d = CELESTIAL[name];
-        return d ? `<strong>${d.olympian}</strong>` : name;
-      });
-  }
-  function countInSign(planets, sign) {
-    return Object.values(planets).filter(p => p && p.sign === sign).length;
-  }
-  function activeSigns(planets) {
-    return [...new Set(Object.values(planets).filter(p => p).map(p => p.sign))];
-  }
-  function phaseIndex(phase) { return Math.round((phase || 0) * 8) % 8; }
-  function isSolarPeriod(raw) {
-    if (!raw?.solar?.sunrise || !raw?.solar?.sunset) return true;
-    const now = Date.now();
-    return now >= new Date(raw.solar.sunrise).getTime() && now <= new Date(raw.solar.sunset).getTime();
-  }
-
-  // ── LUMINARIES ───────────────────────────────────────────────────────────
-  function buildLuminaries(planets, raw) {
-    const sun  = planets.sun;
-    const moon = planets.moon;
-    const solar = raw?.solar || {};
-    const moonPhase = raw?.moonPhase || {};
-    const phaseIdx  = phaseIndex(moonPhase.phase);
-    const phaseName = moonPhase.name || '';
-    const phaseIll  = moonPhase.illumination || '';
-    const moonDeity = moonPhase.deity || (phaseIdx >= 5 ? 'Melinoe' : 'Artemis');
-    const moonArcana = moonDeity === 'Melinoe' ? 'The Moon (XVIII)' : 'The Chariot (VII)';
-
-    // 🜏 Moon rise/set from new observe.js
-    const moonRise = raw.moonRise;
-    const moonSet  = raw.moonSet;
-
-    document.getElementById('luminaryPair').innerHTML = `
-      <div class="luminary-card sun-card">
-        <div class="lum-icon">☀️</div>
-        <div class="lum-deity s">Apollo</div>
-        <div class="lum-position">${sun ? `${degreesStr(sun.degree)} ${sun.sign} ${GLYPHS[sun.sign]}` : '—'} · The Sun (XIX)</div>
-        <div class="lum-reading s">${sun ? buildSunReading(sun, solar) : 'Apollo beyond the horizon.'}</div>
-        <div class="lum-times">
-          ☀ Rise ${fmtTime(solar.sunrise)}<br>
-          ☀ Set ${fmtTime(solar.sunset)}
-        </div>
-      </div>
-      <div class="luminary-card moon-card">
-        <div class="lum-icon">${PHASE_ICONS[phaseIdx]}</div>
-        <div class="lum-deity m">${moonDeity}</div>
-        <div class="lum-position">${moon ? `${degreesStr(moon.degree)} ${moon.sign} ${GLYPHS[moon.sign]}` : '—'} · ${moonArcana}</div>
-        ${phaseName ? `<div class="lum-phase">${PHASE_ICONS[phaseIdx]} ${phaseName}${phaseIll ? ` · ${phaseIll}% illuminated` : ''}</div>` : ''}
-        <div class="lum-reading m">${moon ? buildMoonReading(moon, moonDeity, phaseName, phaseIdx) : 'The night is moonless.'}</div>
-        <div class="lum-times">
-          ${moonRise ? `☽ Rise ${fmtTime(moonRise.time)}<br>` : ''}
-          ${moonSet  ? `☽ Set ${fmtTime(moonSet.time)}`  : ''}
-        </div>
-      </div>
-    `;
-  }
-
-  function buildSunReading(sun, solar) {
-    const element = SIGN_ELEMENTS[sun.sign] || 'Fire';
-    const deg = Math.floor(sun.degree);
-    const decan = deg < 10 ? 'first decan' : deg < 20 ? 'second decan' : 'third decan';
-    const readings = {
-      Aries:`The ram charges at ${deg}°. Apollo's light falls on new beginnings — whatever you start under this sky carries the raw energy of initiation. The ${decan} of Aries pushes hardest.`,
-      Taurus:`Apollo rests in the Bull at ${deg}°. The ${decan} slows the light — this is not laziness, it is the patience of deep roots. Build something that lasts.`,
-      Gemini:`The Twins hold the Sun at ${deg}°. Two voices, doubled light. Apollo in the ${decan} of Gemini amplifies communication — what you say today echoes further than you know.`,
-      Cancer:`The light falls soft in the Crab at ${deg}°. Apollo in Cancer illuminates what you protect, not what you project. The ${decan} asks: what is your shell guarding?`,
-      Leo:`Apollo is at home in the Lion at ${deg}°. The ${decan} intensifies the solar fire — this is the king's sky. Perform for the gods, not the crowd.`,
-      Virgo:`The Sun moves through the Maiden at ${deg}°. Apollo in the ${decan} of Virgo is the precise light — the one that shows the flaw in the work, and also the path to fix it.`,
-      Libra:`Balance holds the Sun at ${deg}°. Apollo in the ${decan} of Libra is the light that weighs — what you create must be worthy of the scales. Beauty and justice are the same thing here.`,
-      Scorpio:`The Sun descends into the Scorpion at ${deg}°. Apollo in the ${decan} of Scorpio is an uncomfortable light — it illuminates what was hidden, whether you asked or not.`,
-      Sagittarius:`The archer aims the Sun at ${deg}°. Apollo in the ${decan} of Sagittarius is the far light — your vision extends beyond where others look. Aim true.`,
-      Capricorn:`The Sun climbs the Sea-Goat at ${deg}°. Apollo in the ${decan} of Capricorn is the winter light — cold, long-shadowed, and honest. The mountain is real. So is the summit.`,
-      Aquarius:`The water-bearer holds the Sun at ${deg}°. Apollo in the ${decan} of Aquarius is the distributed light — it belongs to everyone, which means it belongs to no one. What are you broadcasting?`,
-      Pisces:`The Sun dissolves in the Fish at ${deg}°. Apollo in the ${decan} of Pisces is the light at the bottom of the ocean — strange, diffuse, and beautiful. Trust your intuition today.`
-    };
-    return readings[sun.sign] || `Apollo burns at ${deg}° in ${sun.sign}.`;
-  }
-
-  function buildMoonReading(moon, deity, phaseName, phaseIdx) {
-    const deg = Math.floor(moon.degree);
-    const phaseReadings = {
-      0: `The New Moon is dark in ${moon.sign}. ${deity === 'Melinoe' ? 'Melinoe walks unseen — the veil is at its thinnest.' : 'Artemis rests her bow. New intentions set here carry deep roots.'}`,
-      1: `The crescent opens in ${moon.sign}. The first light of intention — what did you plant at the new moon? It is beginning to show.`,
-      2: `The first quarter squares the sky in ${moon.sign}. Tension between what was intended and what is. Make the adjustment.`,
-      3: `The waxing gibbous swells in ${moon.sign}. Almost full. Refine before the peak — the details matter now.`,
-      4: `The Full Moon blazes in ${moon.sign}. ${deity === 'Melinoe' ? 'Melinoe is at her most powerful — the madness and the insight arrive together.' : 'Artemis at the height of her power — clarity, sovereignty, the hunt at its peak.'} What was hidden is now revealed.`,
-      5: `The waning gibbous releases in ${moon.sign}. The peak has passed. What knowledge did the full moon give you? Begin to integrate it.`,
-      6: `The last quarter cuts in ${moon.sign}. ${deity === 'Melinoe' ? 'The ghost-goddess Melinoe walks the waning dark — what are you ready to release?' : 'Artemis turns from the hunt. What are you letting go of?'}`,
-      7: `The waning crescent whispers in ${moon.sign}. ${deity === 'Melinoe' ? 'Melinoe rules the deep waning — the old story is almost gone. Let it finish.' : 'The dark is near. Rest before the new cycle. Artemis sheathes the arrow.'}`
-    };
-    const signNuance = {
-      Aries:'The emotional impulse fires without warning here. React, but not forever.', Taurus:'The feelings are slow and deep in Taurus. What you feel today you will feel for days.',
-      Gemini:'The mood is quick and doubled. Two emotional truths, neither fully right.', Cancer:'The Moon at home in Cancer amplifies everything — every feeling is a tide.',
-      Leo:'The heart wants recognition here. Give it, but don\'t demand it.', Virgo:'The inner critic is loudest with the Moon in Virgo. It is also the most honest.',
-      Libra:'The emotional need is for harmony. Not at all costs.', Scorpio:'The Moon in Scorpio sees through every comfort. The truth is uncomfortable and necessary.',
-      Sagittarius:'Restless feeling, big wanting. The Moon in Sagittarius points toward the horizon.', Capricorn:'Emotions are disciplined here — not denied, but structured. The mountain requires it.',
-      Aquarius:'Detachment is not coldness. The Aquarian Moon processes from a distance to understand.', Pisces:'The boundary between self and feeling dissolves. Everything is felt. Discern what is yours.'
-    };
-    return `${phaseReadings[phaseIdx] || ''} <em>${signNuance[moon.sign] || ''}</em>`;
-  }
-
-  // ════════════════════════════════════════════════════════════
-  // 🜏 DAWN · ZENITH · DUSK — True Past-Present-Future
-  // ════════════════════════════════════════════════════════════
-  
-  function buildDawnDusk(planets, raw) {
-    const solarMoments = raw.solarMoments || {};
-    const dawn   = solarMoments.dawn;
-    const zenith = solarMoments.zenith;
-    const dusk   = solarMoments.dusk;
-    const moonPhase = raw.moonPhase || {};
-    const moonDeity = moonPhase.deity || 'Artemis';
-    const moonRise = raw.moonRise;
-    const isSolar = isSolarPeriod(raw);
-
-    // ── DAWN (Past) — Sun at sunrise ──
-    let dawnHTML = '';
-    if (dawn && dawn.sun) {
-      const sunSign = dawn.sun.sign;
-      const sunDeg  = Math.floor(dawn.sun.degree);
-      const ascSign = dawn.ascendant?.sign || 'the horizon';
-      const dawnPromise = getDawnPromise(sunSign, sunDeg);
-      dawnHTML = `
-        <div class="time-reading dawn">
-          <div class="time-reading-label">☀ DAWN · Past · ${fmtTime(dawn.time)}</div>
-          <div class="time-reading-text">
-            Apollo rose in <strong>${sunSign} ${GLYPHS[sunSign]}</strong> at ${degreesStr(sunDeg)}°.
-            The ascendant was <strong>${ascSign} ${GLYPHS[ascSign]}</strong>.
-            ${dawnPromise}
-          </div>
-        </div>`;
-    }
-
-    // ── ZENITH (Present) — Sun at solar noon ──
-    let zenithHTML = '';
-    if (zenith && zenith.sun) {
-      const sunSign = zenith.sun.sign;
-      const sunDeg  = Math.floor(zenith.sun.degree);
-      const ascSign = zenith.ascendant?.sign || 'the horizon';
-      const now = new Date();
-      const currentHour = now.getHours();
-      const timeLabel = fmtTime(new Date());
-      const presentReading = getZenithReading(sunSign, sunDeg, isSolar, currentHour, ascSign);
-      zenithHTML = `
-        <div class="time-reading zenith">
-          <div class="time-reading-label">☀ ZENITH · Present · ${timeLabel}</div>
-          <div class="time-reading-text">
-            Apollo ${isSolar ? 'burns at the peak' : 'travels below'} — <strong>${sunSign} ${GLYPHS[sunSign]}</strong> at ${degreesStr(sunDeg)}°.
-            The ascendant is <strong>${ascSign} ${GLYPHS[ascSign]}</strong>.
-            ${presentReading}
-          </div>
-        </div>`;
-    }
-
-    // ── DUSK (Future) — Sun at sunset + Moon rising ──
-    let duskHTML = '';
-    if (dusk && dusk.sun) {
-      const sunSign = dusk.sun.sign;
-      const sunDeg  = Math.floor(dusk.sun.degree);
-      const ascSign = dusk.ascendant?.sign || 'the horizon';
-      const moonSign = moonRise?.moon?.sign || 'the night';
-      const moonDeg  = moonRise?.moon ? Math.floor(moonRise.moon.degree) : 0;
-      const duskPromise = getDuskPromise(sunSign, moonSign, moonDeity, moonPhase.isWaning, moonDeg, ascSign);
-      duskHTML = `
-        <div class="time-reading dusk">
-          <div class="time-reading-label">☽ DUSK · Future · ${fmtTime(dusk.time)}</div>
-          <div class="time-reading-text">
-            Apollo sets. The ascendant becomes <strong>${ascSign} ${GLYPHS[ascSign]}</strong>.
-            <strong>${moonDeity}</strong> rises in <strong>${moonSign} ${GLYPHS[moonSign]}</strong> at ${degreesStr(moonDeg)}° under a ${(moonPhase.name || '').toLowerCase()}.
-            ${duskPromise}
-          </div>
-        </div>`;
-    }
-
-    document.getElementById('dawnDuskContent').innerHTML = dawnHTML + zenithHTML + duskHTML;
-  }
-
-  // ── DAWN PROMISE (Past) ──
-  function getDawnPromise(sign, deg) {
-    const promises = {
-      Aries: 'The Ram charged into the day. The promise was <strong>initiation</strong> — whatever you began at dawn carries the raw fire of new beginnings.',
-      Taurus: 'The Bull received the first light. The promise was <strong>patience</strong> — not slowness, but the deep roots that hold when the wind comes.',
-      Gemini: 'The Twins doubled the dawn. The promise was <strong>connection</strong> — two voices, one light. What you said at dawn still echoes.',
-      Cancer: 'The Crab caught the early light in its shell. The promise was <strong>protection</strong> — the soft thing inside you was given permission to exist.',
-      Leo: 'The Lion roared at the sun. The promise was <strong>visibility</strong> — the courage to be seen, fully, without apology.',
-      Virgo: 'The Maiden measured the light precisely. The promise was <strong>discernment</strong> — the clarity to see what needs fixing and the patience to fix it.',
-      Libra: 'The Scales balanced the dawn. The promise was <strong>harmony</strong> — not the absence of conflict, but the presence of justice.',
-      Scorpio: 'The Scorpion received the light in shadow. The promise was <strong>transformation</strong> — something hidden was going to surface.',
-      Sagittarius: 'The Archer aimed at the rising sun. The promise was <strong>direction</strong> — the arrow loosed at dawn flies all day.',
-      Capricorn: 'The Sea-Goat climbed the first light. The promise was <strong>discipline</strong> — the mountain is real, and so is the summit.',
-      Aquarius: 'The Water-Bearer poured the dawn. The promise was <strong>community</strong> — the light belongs to everyone it touches.',
-      Pisces: 'The Fish dissolved in the first rays. The promise was <strong>intuition</strong> — the boundary between you and the world was thinner today.'
-    };
-    return promises[sign] || `The ${sign} held the dawn. The promise was presence — the simple gift of another day.`;
-  }
-
-  // ── ZENITH READING (Present) ──
-  function getZenithReading(sign, deg, isSolar, hour, ascSign) {
-    if (!isSolar) {
-      return `The sun travels below the horizon. The ascendant <strong>${ascSign} ${GLYPHS[ascSign]}</strong> holds the sky. The present moment belongs to the moon — to reflection, not action. What did the day reveal before the light faded?`;
-    }
-    
-    const decan = deg < 10 ? 'first decan' : deg < 20 ? 'second decan' : 'third decan';
-    const hourLabel = hour < 10 ? 'morning' : hour < 14 ? 'midday' : hour < 17 ? 'afternoon' : 'evening';
-    
-    const readings = {
-      Aries: `The ${hourLabel} fire of Aries burns at its peak. The ${decan} pushes hardest — this is the moment of <strong>action</strong>. What are you starting right now?`,
-      Taurus: `The ${hourLabel} steadiness of Taurus holds the light. The ${decan} deepens the roots — this is the moment of <strong>building</strong>. What are you constructing with your time?`,
-      Gemini: `The ${hourLabel} quickness of Gemini doubles the light. The ${decan} amplifies every word — this is the moment of <strong>communication</strong>. What needs to be said?`,
-      Cancer: `The ${hourLabel} softness of Cancer holds the sun. The ${decan} protects what matters — this is the moment of <strong>feeling</strong>. What are you guarding?`,
-      Leo: `The ${hourLabel} radiance of Leo commands the sky. The ${decan} demands presence — this is the moment of <strong>expression</strong>. What are you performing?`,
-      Virgo: `The ${hourLabel} precision of Virgo focuses the light. The ${decan} sharpens discernment — this is the moment of <strong>refinement</strong>. What needs your careful attention?`,
-      Libra: `The ${hourLabel} balance of Libra weighs the light. The ${decan} seeks equilibrium — this is the moment of <strong>choice</strong>. What needs to be decided?`,
-      Scorpio: `The ${hourLabel} intensity of Scorpio deepens the light. The ${decan} reveals what was hidden — this is the moment of <strong>truth</strong>. What are you finally seeing?`,
-      Sagittarius: `The ${hourLabel} reach of Sagittarius extends the light. The ${decan} aims far — this is the moment of <strong>vision</strong>. Where are you pointing?`,
-      Capricorn: `The ${hourLabel} discipline of Capricorn structures the light. The ${decan} builds stone by stone — this is the moment of <strong>commitment</strong>. What are you climbing toward?`,
-      Aquarius: `The ${hourLabel} vision of Aquarius distributes the light. The ${decan} connects everyone — this is the moment of <strong>contribution</strong>. What are you sharing?`,
-      Pisces: `The ${hourLabel} intuition of Pisces dissolves the light. The ${decan} blurs the boundary — this is the moment of <strong>surrender</strong>. What are you releasing into the flow?`
-    };
-    return readings[sign] || `Apollo stands at the peak of ${sign}. The ascendant is ${ascSign}. The light is at its fullest. This is the moment of <strong>presence</strong>. Be here.`;
-  }
-
-  // ── DUSK PROMISE (Future) ──
-  function getDuskPromise(sunSign, moonSign, moonDeity, isWaning, moonDeg, ascSign) {
-    const sunClosing = {
-      Aries: 'The fire of Aries dims. What you started today now belongs to the night.',
-      Taurus: 'The steadiness of Taurus settles. What you built today will hold through the dark.',
-      Gemini: 'The voices of Gemini quiet. What you said today will be remembered — or forgotten — by dawn.',
-      Cancer: 'The shell of Cancer closes. What you protected today is safe for the night.',
-      Leo: 'The radiance of Leo fades. What you performed today will echo in the dark.',
-      Virgo: 'The precision of Virgo rests. What you refined today is sharp enough to wait.',
-      Libra: 'The scales of Libra still. What you weighed today will be decided by morning.',
-      Scorpio: 'The intensity of Scorpio descends. What you uncovered today will transform overnight.',
-      Sagittarius: 'The arrow of Sagittarius lands. What you aimed at today has been struck — or missed. Either way, the flight is over.',
-      Capricorn: 'The climb of Capricorn pauses. What you ascended today is yours. Rest before the next peak.',
-      Aquarius: 'The vision of Aquarius scatters. What you shared today now belongs to everyone — and no one.',
-      Pisces: 'The boundary of Pisces returns. What you felt today will become a dream tonight.'
-    };
-
-    const moonArrival = isWaning
-      ? `${moonDeity} walks the waning dark in ${moonSign}. She asks: <strong>what are you ready to release?</strong> The day's work is done. The night receives what the day could not hold.`
-      : `${moonDeity} rises in ${moonSign}. She asks: <strong>what will you carry forward from this day?</strong> The hunt continues in the dark.`;
-
-    return `
-      ${sunClosing[sunSign] || `The sun sets on ${sunSign}. The day's work is complete.`}
-      ${moonArrival}
-    `;
-  }
-
-  // ── NARRATIVE VOICES (preserved) ────────────────────────────────────────
-  function buildOracleNarrative(planets, raw) {
-    const sun       = planets.sun;
-    const moon      = planets.moon;
-    const active    = activeSigns(planets);
-    const crowded   = active.filter(s => countInSign(planets, s) >= 2);
-    const empty     = SIGNS.filter(s => !active.includes(s));
-    const moonPhase = raw?.moonPhase || {};
-    const phaseIdx  = phaseIndex(moonPhase.phase);
-    const isWaning  = moonPhase.isWaning || phaseIdx >= 5;
-    const moonDeity = moonPhase.deity || (isWaning ? 'Melinoe' : 'Artemis');
-    let parts = [];
-
-    if (crowded.length > 0) {
-      const sign  = crowded.reduce((a, b) => countInSign(planets, b) > countInSign(planets, a) ? b : a, crowded[0]);
-      const count = countInSign(planets, sign);
-      const gods  = godsInSign(planets, sign);
-      const last  = gods.pop();
-      const nameStr = gods.length ? gods.join(', ') + ' and ' + last : last;
-      parts.push(`<p>The sky speaks loudest through <span class="sign-addr">${sign} ${GLYPHS[sign]}</span> — ${nameStr} gather here, ${count} currents in one sign. This is a council, not a coincidence. Whatever ${NAMES[sign]} governs is the business of the gods today.</p>`);
-    } else {
-      parts.push(`<p>The stars are scattered. No sign holds more than one watcher tonight. The gods walk alone — each sovereign in their own house. Solitude is the sky's message.</p>`);
-    }
-
-    if (sun) {
-      const element = SIGN_ELEMENTS[sun.sign] || 'elemental';
-      parts.push(`<p>Apollo burns at <strong>${degreesStr(sun.degree)} ${sun.sign}</strong> — ${element} light in the ${NAMES[sun.sign] || sun.sign}. The day's power is ${element === 'Fire' ? 'ignition and will' : element === 'Earth' ? 'patience and building' : element === 'Air' ? 'thought and speed' : 'depth and feeling'}. <span class="whisper">${Almanac.getWhisper('Apollo', 1)}</span></p>`);
-    }
-
-    if (moon) {
-      parts.push(`<p>${moonDeity} walks <span class="sign-addr">${moon.sign} ${GLYPHS[moon.sign]}</span> — ${isWaning ? 'the waning dark, the releasing phase, the invitation to let something finish' : 'the waxing or full light, the building phase, the invitation to grow toward what you intend'}. <span class="whisper">${Almanac.getWhisper(moonDeity, 2)}</span></p>`);
-    }
-
-    if (empty.length > 4) {
-      const emptyList = empty.slice(0, 4).map(s => `<span class="sign-addr">${s}</span>`).join(', ');
-      parts.push(`<p>${emptyList}${empty.length > 4 ? ` and ${empty.length - 4} others` : ''} — the empty houses. No watcher. No current. The gods have gathered elsewhere and left these signs to their own counsel. If this is your sign: the silence is not absence. It is the loudest thing in the sky.</p>`);
-    }
-
-    parts.push(`<span class="whisper">${Almanac.getWhisper('Hermes', 9)}</span>`);
-    return parts.join('');
-  }
-
-  function buildChroniclerNarrative(planets, raw) {
-    const sun    = planets.sun;
-    const moon   = planets.moon;
-    const now    = new Date();
-    const active = activeSigns(planets);
-    const ordinal = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); };
-    let parts = [];
-    parts.push(`<p>The record for this day, the ${ordinal(now.getDate())} of ${now.toLocaleDateString('en-US',{month:'long'})}, ${now.getFullYear()}:</p>`);
-    if (sun) parts.push(`<p><strong>Apollo</strong> at <strong>${degreesStr(sun.degree)} ${sun.sign} ${GLYPHS[sun.sign]}</strong> — the Sun's chariot rides the ${NAMES[sun.sign] || sun.sign}.</p>`);
-    if (moon) {
-      const phaseName = raw?.moonPhase?.name || 'unknown phase';
-      parts.push(`<p><strong>${raw?.moonPhase?.deity || 'Artemis'}</strong> tracks through <strong>${degreesStr(moon.degree)} ${moon.sign} ${GLYPHS[moon.sign]}</strong> — a <em>${phaseName}</em>${raw?.moonPhase?.illumination ? `, ${raw.moonPhase.illumination}% illuminated` : ''}.</p>`);
-    }
-    const grouped = active.filter(s => countInSign(planets, s) >= 2);
-    grouped.forEach(sign => {
-      const gods = godsInSign(planets, sign);
-      const last = gods.pop();
-      parts.push(`<p>Notable configuration: ${gods.length ? gods.join(', ') + ' and ' + last : last} share <span class="sign-addr">${sign} ${GLYPHS[sign]}</span>.</p>`);
-    });
-    parts.push(`<span class="whisper">${Almanac.getWhisper('Athena', 4)}</span>`);
-    return parts.join('');
-  }
-
-  function buildPoetNarrative(planets, raw) {
-    const sun     = planets.sun;
-    const moon    = planets.moon;
-    const venus   = planets.venus;
-    const mars    = planets.mars;
-    const isSolar = isSolarPeriod(raw);
-    const moonPhase = raw?.moonPhase || {};
-    const phaseIdx  = phaseIndex(moonPhase.phase);
-    const isWaning  = moonPhase.isWaning || phaseIdx >= 5;
-    const moonDeity = moonPhase.deity || (isWaning ? 'Melinoe' : 'Artemis');
-    let parts = [];
-
-    if (isSolar && sun) {
-      parts.push(`<p>The light spills across <span class="sign-addr">${sun.sign} ${GLYPHS[sun.sign]}</span> like honey from a jar — slow, golden, inevitable. Apollo does not hurry. The ${NAMES[sun.sign] || sun.sign} receives what the sun has always given: the insistence that today is real.</p>`);
-    } else if (moon) {
-      parts.push(`<p>${moonDeity} walks the ${NAMES[moon.sign] || moon.sign} at <span class="sign-addr">${degreesStr(moon.degree)} ${moon.sign} ${GLYPHS[moon.sign]}</span>. ${isWaning ? 'The waning dark has its own beauty — the kind that asks nothing of you except honesty.' : 'The moon hangs like a pearl in the dark, and the dark is not empty. It is full of what cannot be said in daylight.'}</p>`);
-    }
-
-    if (mars) {
-      parts.push(`<p>Ares sharpens his spear on the whetstone of <span class="sign-addr">${mars.sign}</span>. Even war pauses to consider its season. <span class="whisper">${Almanac.getWhisper('Ares', 6)}</span></p>`);
-    }
-
-    if (venus) {
-      parts.push(`<p>Aphrodite holds <span class="sign-addr">${venus.sign}</span>. Her mirror shows what you desire — which is always also what you are afraid to become. <span class="whisper">${Almanac.getWhisper('Aphrodite', 5)}</span></p>`);
-    }
-
-    return parts.join('');
-  }
-
-  function buildScholarNarrative(planets, raw) {
-    const elements   = { Fire:0, Earth:0, Air:0, Water:0 };
-    const modalities = { Cardinal:0, Fixed:0, Mutable:0 };
-    const MODALITY   = {
-      Aries:'Cardinal', Taurus:'Fixed', Gemini:'Mutable', Cancer:'Cardinal',
-      Leo:'Fixed', Virgo:'Mutable', Libra:'Cardinal', Scorpio:'Fixed',
-      Sagittarius:'Mutable', Capricorn:'Cardinal', Aquarius:'Fixed', Pisces:'Mutable'
-    };
-    const validPlanets = Object.entries(planets).filter(([k,v]) => v && v.sign);
-    validPlanets.forEach(([_, p]) => {
-      const e = SIGN_ELEMENTS[p.sign]; const m = MODALITY[p.sign];
-      if (e) elements[e]++; if (m) modalities[m]++;
-    });
-    const domEl  = Object.entries(elements).sort((a,b)=>b[1]-a[1])[0];
-    const domMod = Object.entries(modalities).sort((a,b)=>b[1]-a[1])[0];
-    const total  = validPlanets.length;
-    const phaseIdx = phaseIndex(raw?.moonPhase?.phase);
-    const elAdvice = {
-      Fire:  'Action, initiation, and creative force dominate. The risk is impulsivity without follow-through.',
-      Earth: 'Material reality and practical consequence take precedence. The risk is rigidity mistaken for stability.',
-      Air:   'Intellectual and communicative energy leads. The risk is analysis without grounding.',
-      Water: 'Emotional intelligence and intuition predominate. The risk is feeling without boundary.'
-    };
-    const modAdvice = {
-      Cardinal: 'Cardinal dominance — the sky pushes toward initiation and new beginnings.',
-      Fixed:    'Fixed dominance — persistence and resistance both operate at full strength today.',
-      Mutable:  'Mutable dominance — adaptability is required. Rigidity will be tested and broken.'
-    };
-    let parts = [];
-    parts.push(`<p>Elemental distribution across ${total} bodies: <strong>Fire ${elements.Fire} · Earth ${elements.Earth} · Air ${elements.Air} · Water ${elements.Water}</strong>. Dominant element: <strong>${domEl[0]}</strong> (${domEl[1]}/${total}). ${elAdvice[domEl[0]]}</p>`);
-    parts.push(`<p>Modal distribution: <strong>Cardinal ${modalities.Cardinal} · Fixed ${modalities.Fixed} · Mutable ${modalities.Mutable}</strong>. ${modAdvice[domMod[0]]}</p>`);
-    parts.push(`<span class="whisper">${Almanac.getWhisper('Athena', 7)}</span>`);
-    return parts.join('');
-  }
-
-  // ── PLANET GRID (preserved) ─────────────────────────────────────────────
-  function buildPlanetGrid(planets) {
-    const primaryBodies = ['mercury','venus','mars','jupiter','saturn','uranus','neptune','pluto'];
-    document.getElementById('planetGrid').innerHTML = primaryBodies
-      .filter(name => planets[name])
-      .map((name, i) => {
-        const data  = planets[name];
-        const deity = CELESTIAL[name];
-        return `
-          <div class="planet-card">
-            <div class="rune ${RUNE_CLASS[name] || 'rune-sun'}">${RUNES[name] || '✦'}</div>
-            <div class="info">
-              <div class="p-name">${name}</div>
-              <div class="p-deity">${deity?.olympian || name}</div>
-              <div class="p-sign">${data.sign} ${GLYPHS[data.sign]} ${degreesStr(data.degree)}</div>
-              <div class="p-whisper">${Almanac.getWhisper(deity?.olympian || 'Apollo', i)}</div>
-            </div>
-          </div>`;
-      }).join('');
-
-    const mars = planets.mars;
-    if (mars) {
-      document.getElementById('aresTriad').innerHTML = `
-        <div class="ares-triad">
-          <div class="ares-triad-label">♂ The Ares Triad · ${mars.sign} ${GLYPHS[mars.sign]}</div>
-          <div class="ares-attendant">
-            <div class="att-icon">♂</div>
-            <div class="att-info">
-              <div class="att-name">Ares · The Hierophant (V)</div>
-              <div class="att-role">${Almanac.getWhisper('Ares', 5)}</div>
-            </div>
-          </div>
-          <div class="ares-attendant">
-            <div class="att-icon">🍇</div>
-            <div class="att-info">
-              <div class="att-name">Dionysus as Eros · The Fool (0)</div>
-              <div class="att-role">Desire follows the spear — where Ares strikes, Dionysus pours. One destroys. One transforms.</div>
-            </div>
-          </div>
-          <div class="ares-attendant">
-            <div class="att-icon">🦉</div>
-            <div class="att-info">
-              <div class="att-name">Athena as Phobos · Justice (VIII)</div>
-              <div class="att-role">Strategic fear — Athena rides with Ares so the war god remembers what victory costs.</div>
-            </div>
-          </div>
-        </div>`;
-    }
-  }
-
-  // ── HOUSES (preserved) ──────────────────────────────────────────────────
-  function buildHouses(planets) {
-    document.getElementById('housesList').innerHTML = SIGNS.map(sign => {
-      const gods    = godsInSign(planets, sign);
-      const count   = gods.length;
-      const isStellium = count >= 3;
-      return `
-        <div class="house-entry ${count > 0 ? (isStellium ? 'stellium' : 'occupied') : ''}">
-          <div class="h-glyph">${GLYPHS[sign]}</div>
-          <div class="h-name">${sign}</div>
-          ${count > 0
-            ? `<div class="h-occupant">${gods.join('<br>')}</div>`
-            : `<div class="h-empty">empty</div>`}
-        </div>`;
-    }).join('');
-  }
-
-  // ── SKY DIAGRAM (preserved) ─────────────────────────────────────────────
-  function buildDiagram(planets, raw) {
-    const isSolar   = isSolarPeriod(raw);
-    const moonPhase = raw?.moonPhase || {};
-    const phaseIdx  = phaseIndex(moonPhase.phase);
-    const phaseName = moonPhase.name || '';
-    const solar     = raw?.solar || {};
-
-    document.getElementById('zodiacRing').innerHTML = SIGNS.map((sign, i) => {
-      const active = countInSign(planets, sign) > 0;
-      return `<div class="zodiac-sign sign-${i} ${active ? 'active' : ''}" title="${sign}">${GLYPHS[sign]}<span class="sign-name">${sign.substring(0,3).toUpperCase()}</span></div>`;
-    }).join('');
-
-    document.getElementById('centerSky').innerHTML = `
-      <span class="period-icon">${isSolar ? '☀️' : PHASE_ICONS[phaseIdx]}</span>
-      <div class="period-label">${isSolar ? 'SOLAR' : 'LUNAR'} READING</div>
-      ${!isSolar ? `<div class="moon-phase-name">${phaseName}</div>` : ''}
-      <div class="solar-times">
-        ${solar.sunrise ? `☀ ${fmtTime(solar.sunrise)}` : ''}
-        ${solar.sunrise && solar.sunset ? ' · ' : ''}
-        ${solar.sunset  ? `☀ ${fmtTime(solar.sunset)}` : ''}
-      </div>
-    `;
-
-    const markersEl = document.getElementById('planetMarkers');
-    markersEl.innerHTML = '';
-    const radius = 37;
-    Object.entries(planets).forEach(([name, data]) => {
-      if (!data?.sign) return;
-      const signIndex = SIGNS.indexOf(data.sign);
-      if (signIndex === -1) return;
-      const angle = (signIndex * 30) + (data.degree / 30 * 30) - 90;
-      const rad   = (angle * Math.PI) / 180;
-      const x     = 50 + radius * Math.cos(rad);
-      const y     = 50 + radius * Math.sin(rad);
-      const marker = document.createElement('div');
-      marker.className = `planet-marker ${RUNE_CLASS[name] || 'rune-sun'}`;
-      marker.style.left = `${x}%`;
-      marker.style.top  = `${y}%`;
-      marker.innerHTML  = `${RUNES[name] || '✦'}<span class="tooltip">${(CELESTIAL[name]?.olympian || name).toUpperCase()}</span>`;
-      markersEl.appendChild(marker);
-    });
-  }
-
-  // ── PERIOD BANNER (preserved) ───────────────────────────────────────────
-  function buildPeriodBanner(raw) {
-    const isSolar = isSolarPeriod(raw);
-    const banner  = document.getElementById('periodBanner');
-    const solar   = raw?.solar || {};
-    const moonPhase = raw?.moonPhase || {};
-    const phaseIdx  = phaseIndex(moonPhase.phase);
-    banner.className = `period-banner ${isSolar ? 'solar' : 'lunar'}`;
-    banner.innerHTML  = isSolar
-      ? `☀ Solar Period · Apollo Ascendant · Sun sets ${solar.sunset ? fmtTime(solar.sunset) : '—'}`
-      : `☽ Lunar Period · ${moonPhase.deity || (phaseIdx >= 5 ? 'Melinoe' : 'Artemis')} Ascendant · Sun rises ${solar.sunrise ? fmtTime(solar.sunrise) : '—'}`;
-  }
-
-  // ── VOICE SWITCHER (preserved) ──────────────────────────────────────────
-  function buildVoiceSwitcher() {
-    document.getElementById('voiceSwitcher').innerHTML = VOICES.map((v, i) =>
-      `<button class="voice-btn ${i === activeVoice ? 'active' : ''}" onclick="Grimoire.setVoice(${i})">${v.name}</button>`
-    ).join('');
-  }
-
-  // ── SIGN SELECTOR (preserved) ───────────────────────────────────────────
-  function initSignSelector() {
-    const sel = document.getElementById('birthSign');
-    sel.innerHTML = '<option value="">— Select your sign —</option>' +
-      SIGNS.map(s => `<option value="${s}">${GLYPHS[s]} ${s}</option>`).join('');
-    sel.onchange = () => {
-      const sign = sel.value;
-      const msg  = document.getElementById('signMessage');
-      if (!sign || !skyData) { msg.innerHTML = ''; return; }
-      const watchers = Object.entries(skyData.planets)
-        .filter(([_, d]) => d && d.sign === sign)
-        .map(([name]) => CELESTIAL[name]?.olympian || name);
-      if (watchers.length > 0) {
-        msg.innerHTML = `<strong>${watchers.join(', ')}</strong> walk${watchers.length === 1 ? 's' : ''} ${sign} ${GLYPHS[sign]} today.<br><em>${Almanac.getWhisper(watchers[0], 50)}</em>`;
-      } else {
-        msg.innerHTML = `${GLYPHS[sign]} ${sign} — The house is empty. No Olympian walks here today.<br>This is not abandonment. This is <strong>privacy</strong>.`;
-      }
-    };
-  }
-
-  // ── PUBLIC ──────────────────────────────────────────────────────────────
-  async function init() {
-    initSignSelector();
-    buildVoiceSwitcher();
-    await refresh();
-  }
-
-  async function refresh() {
-    try {
-      const raw = await Observe.getSkyState();
-      skyData   = raw;
-      
-      // 🜏 Location indicator
-      const locInfo = raw.location.located 
-        ? 'Sky anchored to your location' 
-        : 'Sky anchored to Bucksport, Maine — the Witch\'s Foot';
-      
-      document.getElementById('currentDate').textContent = 
-        new Date().toLocaleDateString('en-US', {
-          weekday:'long', year:'numeric', month:'long', day:'numeric'
-        }) + ` · ${locInfo}`;
-      
-      buildPeriodBanner(raw);
-      buildDiagram(raw.planets, raw);
-      buildLuminaries(raw.planets, raw);
-      buildDawnDusk(raw.planets, raw);  // 🜏 Now uses solar moments
-      renderNarrative();
-      buildPlanetGrid(raw.planets);
-      buildHouses(raw.planets);
-    } catch(err) {
-      console.error('Celestial Grimoire:', err);
-      document.getElementById('horoscopeText').innerHTML =
-        '<em>The sky is clouded. The stars cannot speak right now. Try again at dawn or dusk.</em>';
-    }
-  }
-
-  function renderNarrative() {
-    if (!skyData) return;
-    const voice = VOICES[activeVoice];
-    document.getElementById('horoscopeText').innerHTML = voice.fn(skyData.planets, skyData);
-    document.getElementById('narrativeVoice').textContent = `— Spoken by ${voice.name} in the ${voice.style} tradition`;
-    buildVoiceSwitcher();
-  }
-
-  function setVoice(index) { activeVoice = index; renderNarrative(); }
-
-  return { init, refresh, setVoice };
-})();
-
-// ── CARD MOSAIC (preserved) ─────────────────────────────────────────────
-const MOSAIC_CARDS = [
-  {image:"data/images/major/sun.png"},{image:"data/images/major/moon.png"},
-  {image:"data/images/major/wheel_of_fortune.png"},{image:"data/images/major/temperance.png"},
-  {image:"data/images/major/judgment.png"},{image:"data/images/major/world.png"},
-  {image:"data/images/zeus-card.jpg"},{image:"data/images/athena-card.jpg"},
-  {image:"data/images/apollo-card.jpg"},{image:"data/images/artemis-card.jpg"},
-  {image:"data/images/hermes-card.jpg"},{image:"data/images/aphrodite-card.jpg"},
-  {image:"data/images/demeter-card.jpg"},{image:"data/images/hera-card.jpg"},
-  {image:"data/images/poseidon-card.jpg"},{image:"data/images/hephaestus-card.jpg"},
-  {image:"data/images/ares-card.jpg"},{image:"data/images/dionysus-card.jpg"},
-  {image:"data/images/hades-card.jpg"},{image:"data/images/persephone-card.jpg"},
-  {image:"data/images/prometheus-card.jpg"},{image:"data/images/thanatos-card.jpg"},
-  {image:"data/images/hermit-card.jpg"},
-  {image:"data/images/minor/fire/fire_ace.png"},{image:"data/images/minor/fire/fire_02.png"},
-  {image:"data/images/minor/earth/earth_ace.png"},{image:"data/images/minor/water/water_ace.png"},
-  {image:"data/images/minor/air/air_ace.png"}
+(function(){
+"use strict";
+var SIGNS=[
+ {name:"Aries",glyph:"♈",dates:"Mar 21 – Apr 19",element:"Fire",mode:"Cardinal",ruler:"Mars",modern:null,theme:"beginning, appetite, the first push"},
+ {name:"Taurus",glyph:"♉",dates:"Apr 20 – May 20",element:"Earth",mode:"Fixed",ruler:"Venus",modern:null,theme:"keeping, building, what the hands can hold"},
+ {name:"Gemini",glyph:"♊",dates:"May 21 – Jun 20",element:"Air",mode:"Mutable",ruler:"Mercury",modern:null,theme:"messages, learning, the two roads"},
+ {name:"Cancer",glyph:"♋",dates:"Jun 21 – Jul 22",element:"Water",mode:"Cardinal",ruler:"Moon",modern:null,theme:"home, memory, the tide that returns"},
+ {name:"Leo",glyph:"♌",dates:"Jul 23 – Aug 22",element:"Fire",mode:"Fixed",ruler:"Sun",modern:null,theme:"the heart on stage, generosity, play"},
+ {name:"Virgo",glyph:"♍",dates:"Aug 23 – Sep 22",element:"Earth",mode:"Mutable",ruler:"Mercury",modern:null,theme:"the work in the details, sorting wheat from chaff"},
+ {name:"Libra",glyph:"♎",dates:"Sep 23 – Oct 22",element:"Air",mode:"Cardinal",ruler:"Venus",modern:null,theme:"the other across the table, balance struck fair"},
+ {name:"Scorpio",glyph:"♏",dates:"Oct 23 – Nov 21",element:"Water",mode:"Fixed",ruler:"Mars",modern:"Pluto",theme:"depth, shared stores, what is buried and what it feeds"},
+ {name:"Sagittarius",glyph:"♐",dates:"Nov 22 – Dec 21",element:"Fire",mode:"Mutable",ruler:"Jupiter",modern:null,theme:"the arrow aimed far, law and pilgrimage"},
+ {name:"Capricorn",glyph:"♑",dates:"Dec 22 – Jan 19",element:"Earth",mode:"Cardinal",ruler:"Saturn",modern:null,theme:"the long climb, the ledger kept true"},
+ {name:"Aquarius",glyph:"♒",dates:"Jan 20 – Feb 18",element:"Air",mode:"Fixed",ruler:"Saturn",modern:"Uranus",theme:"the commons, the future carried in a jar"},
+ {name:"Pisces",glyph:"♓",dates:"Feb 19 – Mar 20",element:"Water",mode:"Mutable",ruler:"Jupiter",modern:"Neptune",theme:"the deep water, mercy, dreams that dissolve borders"}
 ];
-
-function buildMosaic() {
-  const mosaic = document.getElementById('cardMosaic');
-  const cells  = [];
-  for (let i = 0; i < 36; i++) {
-    const card = MOSAIC_CARDS[Math.floor(Math.random() * MOSAIC_CARDS.length)];
-    cells.push(`<img src="${card.image}" alt="" loading="lazy" onerror="this.style.opacity='0'">`);
-  }
-  mosaic.innerHTML = cells.join('');
+var BODIES=[
+ {name:"Sun",glyph:"☉",step:1,max:400},
+ {name:"Moon",glyph:"☽",step:0.2,max:60},
+ {name:"Mercury",glyph:"☿",step:1,max:800},
+ {name:"Venus",glyph:"♀",step:1,max:800},
+ {name:"Mars",glyph:"♂",step:2,max:1400},
+ {name:"Jupiter",glyph:"♃",step:5,max:5200},
+ {name:"Saturn",glyph:"♄",step:10,max:12000},
+ {name:"Uranus",glyph:"♅",step:20,max:17000},
+ {name:"Neptune",glyph:"♆",step:30,max:17000},
+ {name:"Pluto",glyph:"♇",step:30,max:17000}
+];
+var HOUSES=["the self and the body","money and what you keep","messages and near roads","home and roots",
+ "play, children and the heart's stage","daily work and health","the partner across the table","shared stores and depths",
+ "far roads, law and belief","calling and public name","friends and the commons","rest, dreams and what is hidden"];
+var DAY=86400000, now=Date.now();
+var chartCache={};
+function chartAt(ms){
+ var key=Math.round(ms/3600000);
+ if(chartCache[key])return chartCache[key];
+ var d=new Date(ms);
+ var c=Astro.chart(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),
+   d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600);
+ chartCache[key]=c;return c;
 }
-buildMosaic();
+function lonAt(body,ms){
+ var c=chartAt(ms);
+ if(body==="Sun")return c.sun.lon;
+ if(body==="Moon")return c.moon.lon;
+ return c.planets[body].lon;
+}
+function signIdx(lon){return Math.floor(((lon%360)+360)%360/30)%12}
+function inSign(body,idx,ms){return signIdx(lonAt(body,ms))===idx}
+function fmtDeg(lon){var d=((lon%30)+30)%30;return d.toFixed(1)+"°"}
+function fmtDate(ms){
+ return new Date(ms).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+}
+/* Walk from startMs in dir (+1/-1) until in-sign status flips; binary-refine the crossing. */
+function boundary(body,idx,startMs,dir,stepDays,maxDays){
+ var was=inSign(body,idx,startMs),prev=startMs;
+ for(var t=stepDays;t<=maxDays;t+=stepDays){
+  var ms=startMs+dir*t*DAY;
+  if(inSign(body,idx,ms)!==was){
+   var a=prev,b=ms;
+   for(var i=0;i<28;i++){var m=(a+b)/2;if(inSign(body,idx,m)===was)a=m;else b=m}
+   return b;
+  }
+  prev=ms;
+ }
+ return null;
+}
+function transit(body,idx){
+ var b=BODIES.filter(function(x){return x.name===body})[0];
+ var here=inSign(body,idx,now),out={body:body,here:here};
+ if(here){
+  out.entered=boundary(body,idx,now,-1,b.step,b.max);
+  out.exits=boundary(body,idx,now,1,b.step,b.max);
+ }else{
+  out.lastExit=boundary(body,idx,now,-1,b.step,b.max);
+  if(out.lastExit)out.lastEntry=boundary(body,idx,out.lastExit-DAY,-1,b.step,b.max);
+  out.nextEntry=boundary(body,idx,now,1,b.step,b.max);
+  if(out.nextEntry)out.nextExit=boundary(body,idx,out.nextEntry+DAY,1,b.step,b.max);
+ }
+ return out;
+}
+var ASPECTS=[[0,"conjunction","☌"],[60,"sextile","⚹"],[90,"square","□"],[120,"trine","△"],[180,"opposition","☍"]];
+function sep(a,b){var d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d}
+function aspectsTo(lonTarget,orbMax,exclude){
+ var hits=[];
+ BODIES.forEach(function(b){
+  if(b.name===exclude)return;
+  var lon=lonAt(b.name,now),s=sep(lon,lonTarget);
+  ASPECTS.forEach(function(a){
+   var orb=Math.abs(s-a[0]);
+   if(orb<=orbMax)hits.push({body:b.name,glyph:b.glyph,aspect:a[1],sym:a[2],orb:orb,lon:lon});
+  });
+ });
+ return hits.sort(function(x,y){return x.orb-y.orb});
+}
 
-setInterval(() => {
-  const imgs = document.querySelectorAll('#cardMosaic img');
-  if (!imgs.length) return;
-  const idx  = Math.floor(Math.random() * imgs.length);
-  const card = MOSAIC_CARDS[Math.floor(Math.random() * MOSAIC_CARDS.length)];
-  imgs[idx].style.opacity = '0';
-  setTimeout(() => { imgs[idx].src = card.image; imgs[idx].style.opacity = ''; }, 600);
-}, 10000);
+var today=chartAt(now);
+var sunIdx=signIdx(today.sun.lon),moonIdx=signIdx(today.moon.lon);
+var phase=SkyNow.moonPhase(today);
+var illum=Math.round((1-Math.cos(phase.fraction*2*Math.PI))/2*100);
 
-document.addEventListener('DOMContentLoaded', () => Grimoire.init());
-  </script>
-<script data-goatcounter="https://kairos-coder.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+document.getElementById("todayDate").textContent=
+ new Date(now).toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})+
+ " · cast live on this device";
+var strip=document.getElementById("skyStrip");
+BODIES.forEach(function(b){
+ var lon=lonAt(b.name,now),s=SIGNS[signIdx(lon)];
+ var chip=document.createElement("span");chip.className="sky-chip";
+ chip.innerHTML="<b>"+b.glyph+" "+b.name+"</b> "+fmtDeg(lon)+" "+s.glyph+" "+s.name;
+ strip.appendChild(chip);
+});
+document.getElementById("todayNote").textContent=
+ "Sun in "+SIGNS[sunIdx].name+", Moon in "+SIGNS[moonIdx].name+" — "+phase.name.toLowerCase()+
+ ", about "+illum+"% lit. That is the weather every sign below is read under.";
+
+function bodiesIn(idx){
+ return BODIES.filter(function(b){return signIdx(lonAt(b.name,now))===idx});
+}
+function horoscope(idx){
+ var s=SIGNS[idx],house=((idx-sunIdx+12)%12)+1;
+ var here=bodiesIn(idx);
+ var rulerLon=lonAt(s.ruler,now),rulerSign=SIGNS[signIdx(rulerLon)];
+ var moonDiff=(idx-moonIdx+12)%12;
+ var moonWord={0:"the Moon stands in your sign today — feelings close to the surface, and honest",
+  2:"the Moon sextiles your sign — a door stands ajar; push it gently",
+  3:"the Moon squares your sign — friction worth listening to, not obeying",
+  4:"the Moon trines your sign — the current runs your way; swim, don't drift",
+  6:"the Moon opposes your sign — the other side of the table has the missing piece",
+  8:"the Moon trines your sign — ease is available; spend it on something real",
+  9:"the Moon squares your sign — a knot to untie slowly",
+  10:"the Moon sextiles your sign — small help, freely given, counts double"}[moonDiff]
+  ||"the Moon keeps its distance from your sign today — quiet weather, your own counsel";
+ var lines=[];
+ lines.push("With the Sun in "+SIGNS[sunIdx].name+", this is your season of "+HOUSES[house-1]+
+  " — "+s.theme+" is where the light falls.");
+ if(here.length){
+  lines.push(here.map(function(b){return b.glyph+" "+b.name+" ("+fmtDeg(lonAt(b.name,now))+")"}).join(", ")+
+   (here.length>1?" are":" is")+" moving through "+s.name+" now: that traffic is the day's real news for this sign.");
+ }else{
+  lines.push("No body stands in "+s.name+" today; the sign is read by its ruler instead — "+
+   s.ruler+" in "+rulerSign.name+" ("+fmtDeg(rulerLon)+"), so "+s.name+"'s weather blows in from "+rulerSign.theme+".");
+ }
+ lines.push("And "+moonWord+". Weather, not verdict — dress for it, then do as you judge best.");
+ var anchors=["☉ house "+house+" · "+HOUSES[house-1].split(" and ")[0],
+   s.ruler+" ruler in "+rulerSign.name,
+   here.length?here.length+" bod"+(here.length>1?"ies":"y")+" in sign":"sign empty, ruler speaks",
+   "☽ "+phase.name];
+ return {text:lines.join(" "),anchors:anchors};
+}
+
+/* ── Slideshow ── */
+var track=document.getElementById("track"),dots=document.getElementById("dots"),
+    grid=document.getElementById("signGrid"),cards=[],dotBtns=[],gridBtns=[];
+SIGNS.forEach(function(s,idx){
+ var h=horoscope(idx);
+ var card=document.createElement("article");card.className="card";
+ card.innerHTML='<div class="glyph" style="color:var(--'+s.element.toLowerCase()+')">'+s.glyph+"</div>"+
+  "<h3>"+s.name+"</h3>"+
+  '<p class="meta">'+s.dates+" · "+s.element+" · "+s.mode+" · ruled by "+s.ruler+
+  (s.modern?" (modern: "+s.modern+")":"")+"</p>"+
+  '<p class="weather">'+h.text+"</p>"+
+  '<div class="anchors">'+h.anchors.map(function(a){return '<span class="anchor">'+a+"</span>"}).join("")+"</div>"+
+  '<div class="proc"><button type="button">The Procession through '+s.name+" →</button></div>";
+ card.querySelector("button").addEventListener("click",function(){select(idx,true)});
+ track.appendChild(card);cards.push(card);
+ var d=document.createElement("button");d.setAttribute("aria-label","Go to "+s.name);
+ d.addEventListener("click",function(){goTo(idx);poke()});
+ dots.appendChild(d);dotBtns.push(d);
+ var g=document.createElement("button");g.className="sign-btn";g.type="button";
+ g.innerHTML='<span class="g">'+s.glyph+"</span>"+s.name;
+ g.addEventListener("click",function(){select(idx,false);goTo(idx);poke()});
+ grid.appendChild(g);gridBtns.push(g);
+});
+var current=sunIdx,playing=true,resumeTimer=null;
+function goTo(idx){
+ current=(idx+12)%12;
+ track.scrollTo({left:cards[current].offsetLeft-track.offsetLeft-8,behavior:"smooth"});
+ mark();
+}
+function mark(){
+ dotBtns.forEach(function(d,i){d.classList.toggle("on",i===current)});
+ gridBtns.forEach(function(g,i){g.classList.toggle("sel",i===selected)});
+}
+var scrollTick=null;
+track.addEventListener("scroll",function(){
+ if(scrollTick)return;
+ scrollTick=setTimeout(function(){
+  scrollTick=null;
+  var mid=track.scrollLeft+track.clientWidth/2,best=0,bd=1e18;
+  cards.forEach(function(c,i){
+   var d=Math.abs(c.offsetLeft+c.clientWidth/2-mid);
+   if(d<bd){bd=d;best=i}
+  });
+  current=best;mark();
+ },90);
+});
+function poke(){ /* interaction pauses autoplay, resumes after 14s idle */
+ playing=false;updatePause();
+ clearTimeout(resumeTimer);
+ resumeTimer=setTimeout(function(){playing=true;updatePause()},14000);
+}
+["pointerdown","touchstart","wheel"].forEach(function(ev){
+ track.addEventListener(ev,poke,{passive:true});
+});
+var pauseBtn=document.getElementById("pauseBtn");
+function updatePause(){pauseBtn.textContent=playing?"❚❚":"▶"}
+pauseBtn.addEventListener("click",function(){
+ playing=!playing;clearTimeout(resumeTimer);updatePause();
+});
+document.getElementById("prevBtn").addEventListener("click",function(){goTo(current-1);poke()});
+document.getElementById("nextBtn").addEventListener("click",function(){goTo(current+1);poke()});
+setInterval(function(){if(playing&&!document.hidden)goTo(current+1)},6500);
+
+/* ── Detail: procession + what is effecting the sign ── */
+var selected=sunIdx;
+function select(idx,scroll){
+ selected=idx;mark();
+ var s=SIGNS[idx],here=bodiesIn(idx);
+ var events=[];
+ var transits=BODIES.map(function(b){return transit(b.name,idx)});
+ transits.forEach(function(t){
+  var g=BODIES.filter(function(b){return b.name===t.body})[0].glyph;
+  if(t.here){
+   if(t.entered)events.push({ms:t.entered,txt:g+" <b>"+t.body+"</b> entered "+s.name});
+   if(t.exits)events.push({ms:t.exits,txt:g+" <b>"+t.body+"</b> leaves "+s.name+" for "+SIGNS[(idx+1)%12].name});
+  }else{
+   if(t.lastEntry)events.push({ms:t.lastEntry,txt:g+" <b>"+t.body+"</b> entered "+s.name+" (last passage)"});
+   if(t.lastExit)events.push({ms:t.lastExit,txt:g+" <b>"+t.body+"</b> left "+s.name});
+   if(t.nextEntry)events.push({ms:t.nextEntry,txt:g+" <b>"+t.body+"</b> enters "+s.name+" again"});
+   if(t.nextExit)events.push({ms:t.nextExit,txt:g+" <b>"+t.body+"</b> leaves "+s.name+" again"});
+  }
+ });
+ events.sort(function(a,b){return a.ms-b.ms});
+ /* Keep the procession readable: nearest 6 past, nearest 8 future. */
+ var past=events.filter(function(e){return e.ms<=now}).slice(-6);
+ var future=events.filter(function(e){return e.ms>now}).slice(0,8);
+ var heart=idx*30+15;
+ var heartHits=aspectsTo(heart,6,null);
+ var rulerLon=lonAt(s.ruler,now),rulerHits=aspectsTo(rulerLon,5,s.ruler);
+ var html="<h2>"+s.glyph+" "+s.name+"</h2>"+
+  '<p class="meta">'+s.dates+" · "+s.element+" · "+s.mode+" · ruled by "+s.ruler+
+  (s.modern?", modern ruler "+s.modern:"")+" · "+s.theme+"</p>";
+ html+="<h4>Standing in "+s.name+" now</h4>";
+ if(here.length){
+  html+="<ul>"+here.map(function(b){
+   var t=transits.filter(function(x){return x.body===b.name})[0];
+   return "<li>"+b.glyph+" <b>"+b.name+"</b> at "+fmtDeg(lonAt(b.name,now))+" "+s.name+
+    (t.entered?" · entered <span class='when'>"+fmtDate(t.entered)+"</span>":"")+
+    (t.exits?" · leaves <span class='when'>"+fmtDate(t.exits)+"</span>":"")+"</li>";
+  }).join("")+"</ul>";
+ }else{
+  html+='<p class="empty">No body stands here today. The sign is not silent — it is spoken for by its ruler, below.</p>';
+ }
+ html+="<h4>The procession — who has passed through, who is coming</h4><ul>"+
+  past.concat(future).map(function(e){
+   return "<li><span class='when'>"+fmtDate(e.ms)+"</span> — "+e.txt+
+    (e.ms>now?"":" <em>(past)</em>")+"</li>";
+  }).join("")+"</ul>";
+ html+="<h4>What is effecting "+s.name+"</h4><ul>";
+ html+="<li>Its ruler <b>"+s.ruler+"</b> stands at "+fmtDeg(rulerLon)+" "+SIGNS[signIdx(rulerLon)].name+
+  " — "+s.name+"'s weather is administered from there."+
+  (rulerHits.length?" It is aspected by "+rulerHits.map(function(h){
+    return h.glyph+" "+h.body+" ("+h.sym+" "+h.aspect+", orb "+h.orb.toFixed(1)+"°)"}).join(", ")+".":"")+"</li>";
+ if(s.modern){
+  var mLon=lonAt(s.modern,now);
+  html+="<li>Modern ruler <b>"+s.modern+"</b> stands at "+fmtDeg(mLon)+" "+SIGNS[signIdx(mLon)].name+".</li>";
+ }
+ if(heartHits.length){
+  html+="<li>Bodies aspecting the heart of the sign (15° "+s.name+"): "+
+   heartHits.map(function(h){
+    return h.glyph+" <b>"+h.body+"</b> "+h.sym+" "+h.aspect+" from "+fmtDeg(h.lon)+" "+
+     SIGNS[signIdx(h.lon)].name+" (orb "+h.orb.toFixed(1)+"°)"}).join("; ")+".</li>";
+ }else{
+  html+="<li>No body aspects the heart of "+s.name+" within 6° today — the sign keeps its own counsel.</li>";
+ }
+ html+="</ul>";
+ document.getElementById("detail").innerHTML=html;
+ if(scroll)document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+select(sunIdx,false);
+requestAnimationFrame(function(){goTo(sunIdx)});
+})();
+</script>
 </body>
 </html>
