@@ -35,6 +35,7 @@ main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
  font-size:clamp(2rem,8.5vw,4.2rem);margin:.7rem 0 .4rem;color:var(--ink)}
 .banner h1 .astro{color:var(--gold-dark);text-shadow:0 0 26px rgba(232,184,32,.45)}
 .banner .sub{font-size:clamp(1.05rem,3.6vw,1.35rem);font-style:italic;color:var(--ink-mid);max-width:640px;margin:0 auto}
+.banner .tagline{font-family:Cinzel,serif;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--gold-dark);margin-top:.9rem}
 .banner .rule{width:150px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.2rem auto 0}
 .today{border:1px solid var(--border-gold);background:rgba(251,245,232,.75);border-radius:16px;
  padding:1rem 1.1rem;margin:1.2rem 0}
@@ -106,6 +107,7 @@ main{max-width:1060px;margin:0 auto;padding:0 1rem 4rem}
     <div class="eyebrow">The Zodiac · Daily Weather</div>
     <h1>We put the <span class="astro">astro</span><br>in astrology.</h1>
     <p class="sub">Every horoscope below is cast from the real sky over your head right now — computed on this device, no filler. The signs show the weather, not a verdict.</p>
+    <p class="tagline">Puttin the astro in astrology since 2026</p>
     <div class="rule"></div>
   </header>
 
@@ -314,7 +316,7 @@ SIGNS.forEach(function(s,idx){
 var current=sunIdx,playing=true,resumeTimer=null;
 function goTo(idx){
  current=(idx+12)%12;
- track.scrollTo({left:cards[current].offsetLeft-track.offsetLeft-8,behavior:"smooth"});
+ track.scrollTo({left:cards[current].offsetLeft-(track.clientWidth-cards[current].clientWidth)/2,behavior:"smooth"});
  mark();
 }
 function mark(){
