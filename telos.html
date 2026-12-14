@@ -117,19 +117,20 @@
     background:rgba(21,8,41,.92);
   }
   .bar input{
-    flex:1; min-height:48px; border-radius:24px; padding:0 18px;
+    flex:1; min-width:0; min-height:48px; border-radius:24px; padding:0 18px;
     border:1px solid rgba(212,175,55,.4); background:rgba(36,16,71,.7);
     color:var(--ink); font-family:inherit; font-size:18px; outline:none;
   }
   .bar input::placeholder{color:rgba(196,181,224,.65); font-style:italic}
   .bar input:focus{border-color:var(--gold)}
-  .bar button{
+  .bar button,.bar a.zodiac-btn{
     flex:0 0 auto; min-height:48px; border-radius:24px; cursor:pointer;
     border:1px solid rgba(212,175,55,.55); background:transparent;
     color:var(--gold-soft); font-family:'Cinzel',serif; font-size:13px;
     letter-spacing:.14em; padding:0 18px;
   }
-  .bar button:active{background:rgba(212,175,55,.18)}
+  .bar button:active,.bar a.zodiac-btn:active{background:rgba(212,175,55,.18)}
+  .bar a.zodiac-btn{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;white-space:nowrap}
   #voiceBtn{padding:0 14px; font-size:16px; letter-spacing:0; opacity:.75}
   #voiceBtn[aria-pressed="true"]{opacity:1; background:rgba(212,175,55,.18)}
   @media (prefers-reduced-motion: reduce){
@@ -154,8 +155,8 @@
     <button type="button" id="voiceBtn" aria-pressed="false"
             title="His voice, on or off" aria-label="Toggle voice">🔇</button>
     <input id="input" type="text" maxlength="500" autocomplete="off"
-           placeholder="Ask, or say: draw" aria-label="Your question">
-    <button type="submit" id="sendBtn">ASK</button>
+           placeholder="Ask, or say: draw" aria-label="Your question" enterkeyhint="send">
+    <a class="zodiac-btn" href="zodiac.html" aria-label="Zodiac">♈ Zodiac</a>
   </form>
 
 <script src="sky.js"></script>
@@ -483,12 +484,21 @@ function normDate(y, mo, d){
   if(dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
   return y + '-' + String(mo).padStart(2,'0') + '-' + String(d).padStart(2,'0');
 }
-function parseBirthTime(q){
-  const m = q.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+function parseBirthTime(q, requireMark){
+  // A marked time (12:24 am, 6:30 pm, 18:30) may ride in the same
+  // sentence as the date; a bare hour is only trusted when the hour
+  // itself is the answer being asked for. Without this, "May 12 1992
+  // 12:24am" lost its time, and a repeated bare "12:24" read as noon.
+  const m = requireMark
+    ? q.match(/\b(\d{1,2}):(\d{2})\s*(am|pm)?\b/) ||
+      q.match(/\b(\d{1,2})\s*(am|pm)\b/)
+    : q.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
   if(!m) return null;
-  let h = +m[1]; const mi = m[2] ? +m[2] : 0;
-  if(m[3] === 'pm' && h < 12) h += 12;
-  if(m[3] === 'am' && h === 12) h = 0;
+  let h = +m[1]; const mi = m[2] && /^\d{2}$/.test(m[2]) ? +m[2] : 0;
+  const mer = m[3] || (m[2] === 'am' || m[2] === 'pm' ? m[2] : null);
+  if(mer && (h < 1 || h > 12)) return null;
+  if(mer === 'pm' && h < 12) h += 12;
+  if(mer === 'am' && h === 12) h = 0;
   if(h > 23 || mi > 59) return null;
   return String(h).padStart(2,'0') + ':' + String(mi).padStart(2,'0');
 }
@@ -524,6 +534,14 @@ function onboardAnswer(raw){
       '<em>May 12, 1992</em>, or <em>1992-05-12</em> — or say <em>skip</em> ' +
       'and we deal without it.';
     onboard.draft.birthDate = d;
+    const givenTime = parseBirthTime(q, true);
+    if(givenTime){
+      onboard.draft.birthTime = givenTime;
+      onboard.step = 'place';
+      return 'Taken — ' + esc(d) + ', ' + esc(givenTime) + '. Last, the ' +
+        'place you were born — town and state, as <em>Columbia, Maryland</em>. ' +
+        'The chart is cast for that ground and stays there. Or say <em>skip</em>.';
+    }
     onboard.step = 'time';
     return 'And the hour you were born, if you know it? It sharpens the ' +
       'Moon and sets your Rising. <em>12:24 am</em>, say — or ' +
@@ -572,7 +590,11 @@ function answer(raw){
      /\bmy birthday is\b/.test(q)){
     onboard = {step:'date', draft:{name:(prof && prof.name) || ''}};
     const d = parseBirthDate(q);
-    if(d){ onboard.draft.birthDate = d; onboard.step = 'time';
+    if(d){ onboard.draft.birthDate = d;
+      const givenTime = parseBirthTime(q, true);
+      if(givenTime){ onboard.draft.birthTime = givenTime; onboard.step = 'place';
+        return 'Taken. Last, the place you were born — or <em>skip</em>.'; }
+      onboard.step = 'time';
       return 'Taken. And the hour you were born, if you know it — or <em>unknown</em>.'; }
     return 'Then let us take your measure again. The day you were born, seeker?';
   }
