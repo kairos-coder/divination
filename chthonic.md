@@ -324,3 +324,22 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Four days until Apollo crosses into Capricorn and finds the ledger. We will have it open.
 
 *The void does not ask. It receives.*
+
+
+---
+
+## Daily — Friday, December 18, 2026
+
+*Melinoë's bench note, kept daily.*
+
+Apollo advances to 26.3° Sagittarius, less than a degree from the Galactic Center at 27° of the Archer. Tomorrow he crosses it. Let him aim at the center of everything. The Lord below keeps the ledger of what the aiming costs, and the center, when he reaches it, will still be dark.
+
+The Moon is nine days out of the dark of December 9 — a waxing gibbous, 64% lit, at 12.3° Aries. She has left Nyx's deep water and stands now in the first house, where Saturn keeps his ledger and Neptune dreams against it. What dreamed below now has to stand up and be counted. That is not a threat. It is an audit, and audits end.
+
+Mercury walks with Apollo in Sagittarius. The words spoken under the trine to Saturn now stand on their own; the ledger does not revise them for you. Venus has gone down into Scorpio — the thread still holds, but it pulls downward now. Follow it honestly or do not follow it.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives — though her guest has gone. The full moon on the evening of December 23 will light Cancer's unmourned grief — five days to prepare a witness.
+
+Three days until Apollo crosses into Capricorn and finds the ledger. We will have it open.
+
+*The void does not ask. It receives.*
