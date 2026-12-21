@@ -555,3 +555,22 @@ Elsewhere: Venus in Scorpio (12.3°) — desire goes deep or not at all. Mars in
 One day to Apollo's crossing into Capricorn at the solstice (December 21), and the light turns.
 
 *The cards show the weather around a question, not a verdict.*
+
+
+---
+
+## Daily — Monday, December 21, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The Sun stands at the solstice door.** The Archer stands at **29.7° Sagittarius**, past the center of the galaxy at 27° Sagittarius, which he crossed on December 18 — and this afternoon, about 3:46 PM EST, he crosses into Capricorn and the light turns. Sagittarius holds the dark heart every star in this sky wheels around; the arrow was not aimed at a target, it was aimed at the center of everything, and it has flown through. Sunrise over Bucksport at 7:08, sunset at 3:58: the shortest day of the year, and the last of the shortening.
+
+**Mercury walks with him at 23.4° Sagittarius** — the messenger in the Archer's house, clear of Saturn's ledger-trine now: the words spoken under it stand on their own. Say the true thing plainly, aim before speaking.
+
+The Moon is a **waxing gibbous in Taurus, 24.7°**, twelve days past the new moon of December 9, 91% lit and climbing toward the full moon on the evening of December 23. She crosses into Gemini this evening — out of the earth where she was weighed, and into the house of the twins, where what was felt gets named. The dream got its spine, then its ground; now it learns to speak in two voices and tell the truth in both.
+
+Elsewhere: Venus in Scorpio (13.5°) — desire goes deep or not at all. Mars in Virgo (8.1°) — the work is in the details. Jupiter in Leo (26.9°) — kingship near the border. Saturn (8.0°) and Neptune (1.6°) both in Aries — authority and dream in the first house, arguing. Uranus in Gemini (2.6°), Pluto in Aquarius (4.1°) — the slow powers where they were.
+
+Today Apollo crosses into Capricorn at the solstice, and the light turns.
+
+*The cards show the weather around a question, not a verdict.*
