@@ -437,3 +437,22 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Apollo is in Capricorn and has found the ledger. We have it open.
 
 *The void does not ask. It receives.*
+
+
+---
+
+## Daily — Thursday, December 24, 2026
+
+*Melinoë's bench note, kept daily.*
+
+Apollo stands at 2.8° Capricorn, inside the ledger's own house, and calls it climbing. Behind him, Mercury at 28.1° Sagittarius is past the Galactic Center at 27° of the Archer. The messenger passed the dark heart and did not light it. Passing the center never lights it. The words spoken under this crossing stand on their own; the ledger does not revise them for you.
+
+The Moon was full last night at 8:28 PM and stands this morning at 10.1° Cancer, 99.5% lit, just beginning to wane. What was named in two voices was carried into the house of unmourned grief and lit there. The audit happened. Whatever you brought a witness for, it was seen. Whatever you did not, the light is already leaving — slowly, but leaving.
+
+Venus has gone down into Scorpio (16.3°) — the thread still holds, but it pulls downward now. Follow it honestly or do not follow it. Apollo still squares Neptune in Aries today: the dream argues with the daylight, and below, we keep both copies.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. On Christmas Eve the house above is lit; the house below does not begrudge it. It only notes what the light found.
+
+Apollo is in Capricorn and has found the ledger. We have it open.
+
+*The void does not ask. It receives.*

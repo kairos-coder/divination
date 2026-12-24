@@ -610,3 +610,20 @@ Elsewhere: Venus in Scorpio (15.4°) — desire goes deep or not at all. Mars in
 Apollo is in Capricorn, Mercury is at the center, and the Moon is full tonight.
 
 *The cards show the weather around a question, not a verdict.*
+
+
+---
+
+## Daily — Thursday, December 24, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The messenger is past the center.** Apollo stands at **2.8° Capricorn**, three days past the solstice, climbing. Behind him in Sagittarius, **Mercury at 28.1° has crossed the Galactic Center at 27° of the Archer** — the word went through the dark heart every star in this sky wheels around, and came out the other side still speaking. Mercury still trines Jupiter in Leo (26.8°): the small true word and the large one agree. Sunrise over Bucksport at 7:09, sunset at 3:59. The gain is still seconds. It is still a gain.
+
+The Moon is **10.1° Cancer, 99.5% lit** — full last night at 8:28 PM, now just past full and beginning to wane in the house of home. What was named in two voices in Gemini was carried home and lit there. Today it is simply home, lit. Keep the house honestly; Christmas Eve does the rest.
+
+Elsewhere: Venus in Scorpio (16.3°) — desire goes deep or not at all. Mars in Virgo (8.7°) — the work is in the details. Saturn (8.1°) and Neptune (1.6°) both in Aries, and Apollo still squares Neptune today — the dream and the daylight argue; trust what you can see at noon. Uranus in Gemini (2.5°), Pluto in Aquarius (4.1°) — the slow powers where they were.
+
+Apollo is in Capricorn, Mercury is past the center, and the Moon is home and full.
+
+*The cards show the weather around a question, not a verdict.*
