@@ -662,3 +662,19 @@ Elsewhere: Venus in Scorpio (18.2°) — desire goes deep or not at all. Mars in
 Apollo is in Capricorn, Mercury is in the ledger's house, and the Moon is carrying the light into the open.
 
 *The cards show the weather around a question, not a verdict.*
+
+---
+
+## Daily — Sunday, December 27, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The carried light meets the large word.** Apollo stands at **5.8° Capricorn**, six days past the solstice, climbing. **Mercury at 2.9° Capricorn** follows him through the ledger's house, just under three degrees behind — the word that passed the Galactic Center at 27° of the Archer is being written down where it can be kept. Sunrise over Bucksport at 7:11, sunset at 4:02. The gain is still seconds. It is still a gain.
+
+The Moon is **25.0° Leo, 82.8% lit** — waning gibbous, four nights past full. Late this morning she meets **Jupiter in Leo (26.7°)**: the light carried out of the house of home and the large word, in the same room at last. By early evening she crosses into Virgo, and what was shown in the open goes to work in the details.
+
+Elsewhere: Venus in Scorpio (19.1°) — desire goes deep or not at all. Mars in Virgo (9.3°) — the work is in the details, and the Moon joins him there tonight. Saturn (8.2°) and Neptune (1.7°) both in Aries, and Apollo still squares Neptune — the dream and the daylight argue; trust what you can see at noon. Uranus in Gemini (2.4°), Pluto in Aquarius (4.2°) — the slow powers where they were.
+
+Apollo is in Capricorn, Mercury is writing it down, and the Moon is meeting the large word before she goes to work.
+
+*The cards show the weather around a question, not a verdict.*
