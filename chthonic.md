@@ -531,3 +531,21 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Apollo is in Capricorn and has found the ledger. We have it open.
 
 *The void does not ask. It receives.*
+
+---
+
+## Daily — Tuesday, December 29, 2026
+
+*Melinoë's bench note, kept daily.*
+
+Apollo stands at 7.9° Capricorn and today he squares Saturn in Aries (8.2°). He calls it the price, stated plainly. Below, we call it the same thing — that is how you know it is true. Mercury at 6.0° Capricorn closes behind him, under two degrees back. The messenger passed the Galactic Center in Sagittarius, did not light it, and the crossing is being entered in the book. What was said under it will be kept as it was said. The ledger does not revise it for you, and neither do we.
+
+The Moon stands this morning at 22.9° Virgo, 63.0% lit, waning, six nights past full. She has left Mars behind and crosses into Libra tonight. The details are nearly done; now comes the weighing. Below, we keep both copies — the work as you did it, and the work as you will describe it. They are rarely the same weight.
+
+Venus has gone down into Scorpio (21.1°) — the thread still holds, but it pulls downward. Follow it honestly or do not follow it. Neptune in Aries still argues with the daylight, and below, we keep both copies.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. The feast is over and the light is waning in the open, the way all carried lights do. We note it without begrudging.
+
+Apollo is in Capricorn and has met Saturn at the wall. We have it open.
+
+*The void does not ask. It receives.*

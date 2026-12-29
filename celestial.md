@@ -694,3 +694,19 @@ Elsewhere: Venus in Scorpio (20.1°) — desire goes deep or not at all. Jupiter
 Apollo is in Capricorn, Mercury is writing it down, and the Moon has gone to work.
 
 *The cards show the weather around a question, not a verdict.*
+
+---
+
+## Daily — Tuesday, December 29, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The climb meets the wall, and the wall is fair.** Apollo stands at **7.9° Capricorn**, eight days past the solstice, and today he squares **Saturn in Aries (8.2°)** — the ledger's house against the first fire. This is not punishment. It is the price of the thing, stated plainly, in daylight. Pay it or put it down; both are honest. **Mercury at 6.0° Capricorn** is closing behind him, under two degrees back — the word that passed the Galactic Center at 27° of the Archer is nearly caught up to the light that carries it. Sunrise over Bucksport at 7:11, sunset at 4:03. The gain is still seconds. It is still a gain.
+
+The Moon is **22.9° Virgo, 63.0% lit** — waning gibbous, six nights past full. She has left Mars behind in Virgo (9.6°) and crosses into Libra tonight: the work done in order now goes to be weighed, and shared, and answered for. Finish the list before you ask for the verdict.
+
+Elsewhere: Venus in Scorpio (21.1°) — desire goes deep or not at all. Jupiter in Leo (26.6°), the large word, holding. Neptune in Aries (1.7°) still argues with the daylight; Uranus in Gemini (2.4°), Pluto in Aquarius (4.3°) — the slow powers where they were.
+
+Apollo squares Saturn, Mercury is writing it down, and the Moon goes to the scales tonight.
+
+*The cards show the weather around a question, not a verdict.*
