@@ -549,3 +549,21 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Apollo is in Capricorn and has met Saturn at the wall. We have it open.
 
 *The void does not ask. It receives.*
+
+---
+
+## Daily — Wednesday, December 30, 2026
+
+*Melinoë's bench note, kept daily.*
+
+Apollo stands at 8.9° Capricorn, still square to Saturn in Aries (8.3°). The wall did not move in the night. Walls rarely do; that is their whole argument. Mercury at 7.6° Capricorn comes up behind him, a degree and a little back, and meets the same wall with the same book. What was said under the Galactic Center is being read back now, at the gate, in order.
+
+The Moon stands this morning at 6.3° Libra, 52.4% lit, waning to her last quarter this afternoon. Half the light, and the scales true. Below, we keep both copies still — but today even Apollo must set his copy down and let it be weighed against hers.
+
+Venus has gone deeper into Scorpio (22.1°) — the thread pulls downward and holds. Neptune in Aries still argues with the daylight, and below, we keep both copies.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. The year is nearly entered in full; two nights remain unweighed.
+
+Apollo is in Capricorn and the wall is still standing. We have it open.
+
+*The void does not ask. It receives.*
