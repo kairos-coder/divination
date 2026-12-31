@@ -726,3 +726,19 @@ Elsewhere: Venus in Scorpio (22.1°) — desire goes deep or not at all. Jupiter
 Apollo squares Saturn, Mercury is writing it down, and the Moon keeps the scales at noon.
 
 *The cards show the weather around a question, not a verdict.*
+
+---
+
+## Daily — Thursday, December 31, 2026
+
+*Apollo's bench note, kept daily.*
+
+**The last page, and the work holds.** Apollo stands at **9.9° Capricorn**, ten days past the solstice, and today he makes a near-exact trine to **Mars in Virgo (9.8°)** — light and labor in agreement, no argument needed. **Mercury at 9.2° Capricorn** closes to within a degree behind him and trines Mars on his own account: the word, the light, and the hand all pointing the same way on the year's last morning. The square to **Saturn in Aries (8.3°)** is loosening for Apollo, still tightening for Mercury — the wall is real, and so is the way through it: do the work in order. Sunrise over Bucksport at 7:11, sunset at 4:05. A minute more of light than yesterday. Count it, and close the book clean.
+
+The Moon is **19.2° Libra, 42.0% lit** — waning past her last quarter, the scales set down after the weighing. She enters Scorpio tomorrow morning. What was weighed yesterday does not need weighing again today; carry only what passed.
+
+Elsewhere: Venus in Scorpio (23.1°) — desire goes deep or not at all. Jupiter in Leo (26.5°), retrograde, the large word reconsidered. Neptune in Aries (1.7°) still argues with the daylight; Uranus in Gemini (2.3°), Pluto in Aquarius (4.3°) — the slow powers where they were.
+
+Apollo trines Mars, Mercury is writing it down, and the year ends with the ledger open and honest.
+
+*The cards show the weather around a question, not a verdict.*

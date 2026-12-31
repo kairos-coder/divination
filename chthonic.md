@@ -567,3 +567,21 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Apollo is in Capricorn and the wall is still standing. We have it open.
 
 *The void does not ask. It receives.*
+
+---
+
+## Daily — Thursday, December 31, 2026
+
+*Melinoë's bench note, kept daily.*
+
+Apollo stands at 9.9° Capricorn, trine Mars in Virgo (9.8°) almost to the minute. Above, they call that agreement. Below, we call it a door that does not need forcing. Mercury at 9.2° Capricorn comes up behind him, still squaring Saturn in Aries (8.3°) — the last word of the year must still pass the wall, even when the light has already slipped through. What was said under the Galactic Center has been read back at the gate, in order. Tonight the gate closes on it.
+
+The Moon stands this morning at 19.2° Libra, 42.0% lit, waning past her last quarter. The scales are empty now; the weighing is done. Tomorrow she enters Scorpio, and what was weighed goes down into the dark to be kept, not carried. Below, we keep both copies still — one for the year that was, one for the year that is not yet named.
+
+Venus has gone deeper into Scorpio (23.1°) — the thread pulls downward and holds. Neptune in Aries still argues with the daylight, and below, we keep both copies.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. The year is entered in full tonight; leave the dead year at the threshold, where it belongs.
+
+Apollo is in Capricorn and the wall is still standing. We have it open — and tonight, we close it behind the year.
+
+*The void does not ask. It receives.*
