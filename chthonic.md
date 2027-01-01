@@ -585,3 +585,21 @@ The empty houses stand as named. Thanatos in Taurus still waits for what you are
 Apollo is in Capricorn and the wall is still standing. We have it open — and tonight, we close it behind the year.
 
 *The void does not ask. It receives.*
+
+---
+
+## Daily — Friday, January 1, 2027
+
+*Melinoë's bench note, kept daily.*
+
+Apollo stands at 10.5° Capricorn, and Mercury at 10.5° Capricorn passes through his light today, exact at about 12:10 PM EST. Above, they call that the word made clear. Below, we note what it costs: a messenger inside the sun cannot be read while he is there. The trine to Mars in Virgo (9.6°) holds — the hand keeps working while the word is hidden. The square to Saturn in Aries (8.0°) loosens; the wall is still standing, but the gate we closed behind the old year is not the gate we face now.
+
+The Moon stands this morning at 1.5° Scorpio, 32.3% lit, waning, entered Scorpio early today. What was weighed in Libra has come down into the dark to be kept, not carried. She goes toward Venus in Scorpio (23.7°) — the thread pulls downward and holds. The new moon comes January 7. Below, we keep both copies still — one for the year that was, one for the year not yet named.
+
+Neptune in Aries (1.3°) still argues with the daylight, and below, we keep both copies.
+
+The empty houses stand as named. Thanatos in Taurus still waits for what you are holding that is already dead. Nyx in Pisces still receives. The dead year was left at the threshold last night; do not go back for it this morning.
+
+Apollo is in Capricorn and Mercury is in his light. We have it open — and the first page is already written below.
+
+*The void does not ask. It receives.*

@@ -742,3 +742,19 @@ Elsewhere: Venus in Scorpio (23.1°) — desire goes deep or not at all. Jupiter
 Apollo trines Mars, Mercury is writing it down, and the year ends with the ledger open and honest.
 
 *The cards show the weather around a question, not a verdict.*
+
+---
+
+## Daily — Friday, January 1, 2027
+
+*Apollo's bench note, kept daily.*
+
+**The first page, and the word sits in the light.** Apollo stands at **10.5° Capricorn**, eleven days past the solstice, and **Mercury at 10.5° Capricorn** reaches exact conjunction with him today at about 12:10 PM EST — the messenger inside the light itself, no shadow between the word and its source. Both still trine **Mars in Virgo (9.6°)**: light, word, and hand in agreement, as they were on the year's last morning. The square to **Saturn in Aries (8.0°)** keeps loosening — the wall stands, but it is no longer the nearest thing. Sunrise over Bucksport at 7:11, sunset at 4:06. The light is coming back a minute at a time. Count it, and open the book clean.
+
+The Moon is **1.5° Scorpio, 32.3% lit** — waning, entered Scorpio early this morning, the scales set down and the weighing gone below to be kept. She moves toward Venus in Scorpio over the next day. The new moon comes January 7; until then, carry less each night.
+
+Elsewhere: Venus in Scorpio (23.7°) — desire goes deep or not at all. Jupiter in Leo (26.0°), retrograde, the large word reconsidered. Neptune in Aries (1.3°) still argues with the daylight; Uranus in Gemini (1.9°), retrograde, and Pluto in Aquarius (4.0°) — the slow powers where they were.
+
+Apollo and Mercury stand as one at noon, Mars agrees from Virgo, and the year opens with the ledger honest.
+
+*The cards show the weather around a question, not a verdict.*
